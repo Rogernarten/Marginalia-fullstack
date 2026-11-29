@@ -1,5 +1,6 @@
 import { clerk } from "@clerk/testing/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { select } from "./select";
 
 // Project v1's core task, as a new reader does it: open a chapter, select a word, choose
 // AI explain, read what it means in that sentence, save it, and find it in the notebook with
@@ -13,33 +14,6 @@ const WORD = "entailed";
 const card = (page: Page) => page.locator('section[aria-labelledby="explain-heading"]');
 const saves = (r: { url(): string; request(): { method(): string } }) =>
   r.url().includes("/rest/v1/saved_words") && r.request().method() === "POST";
-
-/**
- * Select `phrase` in the chapter's text the way a reader would, with a real DOM selection.
- * Re-renders right after load (the notebook arriving) replace the text and drop a selection
- * made too early, so select again until it holds.
- */
-async function select(page: Page, phrase: string) {
-  await expect(async () => {
-    await page.locator(`[data-chapter="${CHAPTER}"]`).evaluate((root, phrase) => {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const at = node.textContent?.indexOf(phrase) ?? -1;
-        if (at < 0) continue;
-        const range = document.createRange();
-        range.setStart(node, at);
-        range.setEnd(node, at + phrase.length);
-        const selection = window.getSelection()!;
-        selection.removeAllRanges();
-        selection.addRange(range);
-        return;
-      }
-      throw new Error(`"${phrase}" isn't in the text`);
-    }, phrase);
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(phrase);
-  }).toPass({ timeout: 15_000 });
-}
 
 test("signed out, /api/explain says so and calls nothing", async ({ request }) => {
   const res = await request.post("/api/explain", { data: { chapter: CHAPTER, paragraph: 0, selection: WORD } });
@@ -63,7 +37,7 @@ test("select a word, explain it, save it, find it in the notebook", async ({ pag
   }
 
   await page.goto(`/read/${CHAPTER}`);
-  await select(page, WORD);
+  await select(page, CHAPTER, WORD);
   await page.getByRole("button", { name: "AI explain", exact: true }).click();
 
   await expect(card(page).getByRole("heading", { name: `“${WORD}”` })).toBeVisible();

@@ -39,7 +39,7 @@ pick up where they stopped and keep a weekly reading goal. Flows live in `flows.
 
 ## Data model
 
-Three tables, all in Supabase. Each row belongs to one person: `user_id` is the Clerk user id
+Three reader tables, all in Supabase, and `explain_usage` (below). Each row belongs to one person: `user_id` is the Clerk user id
 (text like `user_2x…`, not a uuid), filled in by the database from the signed-in session with
 `default (auth.jwt() ->> 'sub')`. The app never sends `user_id` itself.
 
@@ -90,6 +90,14 @@ Time is added with a `security invoker` function, `add_reading_seconds(day, seco
 does `insert … on conflict do update set seconds = seconds + excluded.seconds`, so two devices
 reading on the same day add up instead of overwriting each other.
 
+**`explain_usage`**: AI explain's per-reader limit, 10 a minute and 100 a day (UTC). One row
+per reader: `user_id` (text, pk), `minute_start`, `minute_count`, `day`, `day_count`. Unlike the
+reader tables, readers have no privileges on it and it has no policies: only
+`count_explanation()`, a `security definer` function, reads or writes it, and only the caller's
+own row. The server calls it with the reader's Clerk token before each explanation
+([migration](supabase/migrations/20261129025424_create_explain_usage.sql)). The limits are in
+that function; changing one is a new migration.
+
 Stays out of Supabase: the half-typed add-word form (`draft`, localStorage, cleared on sign-out),
 the book and the hints (static files), and Wikipedia results that weren't saved.
 
@@ -103,9 +111,10 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 
 ## Row-level security
 
-- RLS is on for every table. Each table has four policies (select, insert, update, delete) for
-  the `authenticated` role, all `(select auth.jwt() ->> 'sub') = user_id`. Signed-out (`anon`)
-  requests match no policy and see nothing.
+- RLS is on for every table. Each reader table has four policies (select, insert, update,
+  delete) for the `authenticated` role, all `(select auth.jwt() ->> 'sub') = user_id`.
+  Signed-out (`anon`) requests match no policy and see nothing. `explain_usage` has no policies
+  and no grants on purpose: a reader who could write it could reset their own limit.
 - Table privileges: `anon` has none; `authenticated` has only select, insert, update and delete.
   Supabase's defaults grant more (`truncate` skips RLS), so a new table revokes the rest.
 - Clerk is connected through Supabase's third-party auth; the Supabase client sends the Clerk
@@ -118,6 +127,8 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - Select words → the toolbar's **AI explain** → `POST /api/explain` → `lib/explain/server.ts`
   (signed-in only; the selection must be in that paragraph; cached per passage with
   `"use cache: remote"`) → `lib/explain/core.ts` (the model and its two tools).
+- Before that, `lib/explain/limit.ts` counts the explanation against the reader's limit, cached
+  or not: 429 when they're over, 503 when the count can't be checked (no count, no model call).
 - `core.ts` imports nothing from Next, so the evals (`evals/run.mjs`, run with Node) test the
   same code. Keep it that way: take what it needs from the caller.
 - The model never sees text after the reader's paragraph, and `search_book_so_far` never
