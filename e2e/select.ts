@@ -1,7 +1,8 @@
 import { expect, type Page } from "@playwright/test";
 
 /**
- * Select `phrase` in a chapter's text the way a reader would, with a real DOM selection.
+ * Select `phrase` in a chapter's text the way a reader would, with a real DOM selection, on
+ * screen.
  * Re-renders right after load (the notebook arriving) replace the text and drop a selection
  * made too early, so select again until it holds.
  */
@@ -15,6 +16,8 @@ export async function select(page: Page, chapter: number, phrase: string) {
         const range = document.createRange();
         range.setStart(node, at);
         range.setEnd(node, at + phrase.length);
+        // A reader sees what they select: bring it to the middle of the screen first.
+        node.parentElement?.scrollIntoView({ block: "center" });
         const selection = window.getSelection()!;
         selection.removeAllRanges();
         selection.addRange(range);

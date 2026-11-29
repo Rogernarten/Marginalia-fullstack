@@ -49,7 +49,7 @@ Three reader tables, all in Supabase, and `explain_usage` (below). Each row belo
 |---|---|---|
 | `id` | uuid, pk | `default gen_random_uuid()` |
 | `user_id` | text, not null | owner |
-| `phrase` | text, not null | as the reader saved it |
+| `phrase` | text, not null | as the reader saved it: a word, a phrase or a whole line, 1–600 characters ([migration](supabase/migrations/20261129040000_allow_longer_saved_phrases.sql)) |
 | `phrase_key` | text, not null | `normalize(phrase)` from `lib/text.ts`; `unique (user_id, phrase_key)` so "already in your notebook" works on every device |
 | `chapter` | smallint, not null | 1–61 |
 | `paragraph` | int, not null | ≥ 0, index into the chapter |
@@ -61,7 +61,7 @@ Three reader tables, all in Supabase, and `explain_usage` (below). Each row belo
 | `wiki_description` | text, null | one line, shown first |
 | `wiki_extract` | text, null | plain-text summary, shown under "More" |
 | `wiki_url` | text, null | link back to the article (attribution) |
-| `explanation` | jsonb, null | set when saved from Explain: `{ kind, meaning, background, sources }`, at most 4000 characters ([migration](supabase/migrations/20261117190000_add_explanation_to_saved_words.sql), applied in the SQL Editor, so it isn't in `list_migrations`) |
+| `explanation` | jsonb, null | set when saved from Explain: `{ kind, meaning, background, sources }`, plus `terms` for a line, at most 4000 characters ([migration](supabase/migrations/20261117190000_add_explanation_to_saved_words.sql), applied in the SQL Editor, so it isn't in `list_migrations`) |
 | `saved_at` | timestamptz, not null | `default now()` |
 
 The Wikipedia fields are a copy taken when the word is saved, so the notebook never calls
@@ -127,6 +127,10 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - Select words → the toolbar's **AI explain** → `POST /api/explain` → `lib/explain/server.ts`
   (signed-in only; the selection must be in that paragraph; cached per passage with
   `"use cache: remote"`) → `lib/explain/core.ts` (the model and its two tools).
+- Two shapes, decided in code, not by the model (`isLine` in `lib/explain/shared.ts`): a word or
+  phrase (under 12 words) gets one gloss; a line (12 words or more, up to 600 characters) gets
+  its gist, then at most three words in it glossed (`terms`). Each has its own prompt and output
+  schema in `core.ts`. A glossed phrase that isn't in the selection is dropped, like a made-up source.
 - Before that, `lib/explain/limit.ts` counts the explanation against the reader's limit, cached
   or not: 429 when they're over, 503 when the count can't be checked (no count, no model call).
 - `core.ts` imports nothing from Next, so the evals (`evals/run.mjs`, run with Node) test the
@@ -134,8 +138,10 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - The model never sees text after the reader's paragraph, and `search_book_so_far` never
   searches ahead. Sources are only ids a tool returned; anything else is dropped.
 - The model is chosen by the evals. After changing the prompt, tools or model, run
-  `npm run eval` and compare with `evals/runs/`, and bump `VERSION` in `server.ts` so cached
-  explanations aren't served from the old prompt.
+  `npm run eval` before and after, `npm run eval -- --compare BEFORE.json AFTER.json`, and bump
+  `VERSION` in `server.ts` so cached explanations aren't served from the old prompt. One run
+  moves by about ±5 of the 64 word cases with nothing changed, so a smaller difference needs
+  more than one run.
 - `ANTHROPIC_API_KEY` is server-only. `DEEPSEEK_API_KEY` is the eval judge's, local only.
 
 ## Rules for v2 (any text, not just one book)
