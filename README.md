@@ -15,6 +15,26 @@ The proposal set the core task:
 > understand, reads an explanation that fits that sentence without leaving the page, and saves
 > it to their notebook.
 
+## Project v2 (in progress, due 1 December)
+
+The plan is in [issues #1–7](https://github.com/Rogernarten/Marginalia-fullstack/issues).
+What Changed since v1 goes here when v2 ships.
+
+### Security Pass
+
+| Check | Status | How it was checked |
+|---|---|---|
+| Every API route checks sign-in | ✅ `/api/explain`, `/api/lookup` | Both return 401 before any work when signed out; e2e test for `/api/explain` |
+| Every table has row-level security and only the grants it needs | ✅ `saved_words`, `reader_state`, `reading_days` | Four own-rows policies each; `authenticated` has select, insert, update, delete only ([migration](supabase/migrations/20261027193545_limit_reader_table_privileges.sql)); privacy e2e test |
+| Keys out of the repo | ✅ | No `.env` file tracked; no key-shaped string in the git history (searched for Anthropic, Supabase secret, Clerk secret and JWT prefixes) |
+| Agents can't read `.env` | ✅ | Deny rules in [`.claude/settings.json`](.claude/settings.json) |
+| Only the Supabase publishable key reaches the browser | ✅ | The code reads only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; no service role key anywhere |
+| Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation; selection ≤ 200 characters, two paragraphs of context |
+| Rate limit on model calls | ❌ to do ([#2](https://github.com/Rogernarten/Marginalia-fullstack/issues/2)) | |
+| Spending limits | ✅ Anthropic monthly limit; DeepSeek prepaid | To check again before the fair |
+| Anthropic key replaced | ⏳ | It was pasted in a chat with the agent; replacing it in Vercel and `.env.local` |
+| Security review of the whole project, fresh session | ⏳ | Last step before the fair |
+
 ## Project v1: AI explain in the margin
 
 ### The core task, start to finish

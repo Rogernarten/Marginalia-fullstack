@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# evals that quote copyrighted text (Marcuse): kept on this machine only
+/evals/local/
