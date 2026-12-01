@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@clerk/nextjs";
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cx } from "@/components/ui/cx";
 import { Notice } from "@/components/ui/notice";
@@ -186,6 +186,15 @@ export function Reader({
     }
     if (isOpen) headingRef.current?.focus();
   }, [activeId, isOpen, wide]);
+
+  // Next keeps a page mounted but hidden (<Activity>) after navigating away, and a modal dialog
+  // left open makes the next page inert: tapping Create an account in the sheet led to a sign-up
+  // form nobody could type in. Close it when this page is hidden; the effect above opens it again
+  // if the reader comes back with the note still open.
+  useLayoutEffect(() => {
+    const dialog = sheet.current;
+    return () => dialog?.close();
+  }, [wide]);
 
   // Esc closes the margin note wherever focus is (the dialog handles Esc itself).
   useEffect(() => {
