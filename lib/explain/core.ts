@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Lookup } from "../wikipedia-fetch";
 import { isLine } from "./shared.ts";
+import { offLimits } from "./spoilers.ts";
 
 // Explain the words a reader selected, as they are used in this sentence. Shared by
 // app/api/explain (cached Wikipedia, the book from disk) and the evals in scripts/ (plain
@@ -65,6 +66,8 @@ export type Trace = {
   droppedSources: string[];
   /** Glossed phrases that aren't in the selection. Dropped from the answer. */
   droppedTerms: string[];
+  /** Wikipedia articles the model asked for and wasn't given: they tell the story (spoilers.ts). */
+  blocked: string[];
   /** "line" when the selection was explained as a whole line. */
   shape: "word" | "line";
   /** The model answered a context note without Wikipedia and was sent back to look it up. */
@@ -198,6 +201,7 @@ export async function explain(passage: Passage, deps: Deps): Promise<ExplainResu
     tools: [],
     droppedSources: [],
     droppedTerms: [],
+    blocked: [],
     sentBack: false,
     ms: 0,
   };
@@ -292,6 +296,14 @@ async function runTool(
     if (found.status === "unavailable") return reply("Wikipedia didn't answer. Explain without it.", true);
     if (found.status === "not_found") return reply(`No Wikipedia article called "${title}".`);
     if (found.status === "ambiguous") return reply(`"${found.title}" has several meanings on Wikipedia; try a more specific title.`);
+    // The book's own article, its characters', its retellings: they'd tell the reader the plot.
+    const why = offLimits(found.page);
+    if (why) {
+      trace.blocked.push(found.page.title);
+      return reply(
+        `Not this one: the "${found.page.title}" article tells the story (${why}), and the reader mustn't learn what happens. Don't look up the book, its author, its characters or its places. Explain from the passage and the book so far.`,
+      );
+    }
     const id = `wikipedia:${found.page.title}`;
     known.set(id, { kind: "wikipedia", title: found.page.title, url: found.page.url });
     return reply(JSON.stringify({ id, title: found.page.title, description: found.page.description, extract: found.page.extract }));

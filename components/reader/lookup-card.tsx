@@ -17,7 +17,7 @@ const QUERY_MAX = 80;
 // Our server gives Wikipedia 5 seconds; this covers the trip to our server too.
 const TIMEOUT_MS = 8000;
 
-type Result = Lookup | { status: "signed_out" };
+type Result = Lookup | { status: "signed_out" } | { status: "tells_the_story"; title: string; url: string };
 
 /**
  * Looks up what the reader selected on Wikipedia, in the margin. For things, customs and
@@ -81,7 +81,15 @@ export function LookupCard({
     started.current = true;
     void run(start.text);
   }, [isSignedIn, start.text]);
-  useEffect(() => () => request.current?.abort(), []);
+  // Closing the card cancels the lookup. React's second mount in development runs this too, so
+  // let the lookup start again then, or the selection would show "Wikipedia isn't answering".
+  useEffect(
+    () => () => {
+      request.current?.abort();
+      started.current = false;
+    },
+    [],
+  );
 
   const signInHref = `/sign-in?redirect_url=${encodeURIComponent(path)}`;
   // Signed out here, or the session ended since (the server answered 401).
@@ -203,6 +211,22 @@ function Answer({
             Try a more specific phrase, such as a full name or a place, or{" "}
             <ExternalLink href={result.url}>see the list on Wikipedia</ExternalLink>.
           </p>
+        </div>
+      );
+    case "tells_the_story":
+      return (
+        <div className="rounded-md bg-paper px-4 py-3">
+          <p className="font-serif text-lg leading-relaxed">
+            Wikipedia’s article on “{result.title}” tells the story of the book, so it isn’t shown here.
+          </p>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
+            Select the words in the text and choose AI explain instead: it only uses the book up to where you are.
+            Or <ExternalLink href={result.url}>read the article on Wikipedia</ExternalLink>, knowing it gives the plot
+            away.
+          </p>
+          <LinkButton variant="secondary" href={ownNote} className="mt-3">
+            + Add it with my note
+          </LinkButton>
         </div>
       );
     case "not_found":

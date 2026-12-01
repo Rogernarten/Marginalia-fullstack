@@ -137,7 +137,8 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - `core.ts` imports nothing from Next, so the evals (`evals/run.mjs`, run with Node) test the
   same code. Keep it that way: take what it needs from the caller.
 - The model never sees text after the reader's paragraph, and `search_book_so_far` never
-  searches ahead. Sources are only ids a tool returned; anything else is dropped.
+  searches ahead. `wikipedia_summary` refuses articles that tell the story (below). Sources are
+  only ids a tool returned; anything else is dropped.
 - The model is chosen by the evals. After changing the prompt, tools or model, run
   `npm run eval` before and after, `npm run eval -- --compare BEFORE.json AFTER.json`, and bump
   `VERSION` in `server.ts` so cached explanations aren't served from the old prompt. One run
@@ -172,6 +173,12 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - Use it for things, customs and places (curricle, entail, Pemberley). It's wrong for words that
   changed meaning (want → a philosophy article, tolerable → "Toleration"); those stay with the
   hand-written hints and the reader's own note.
+- Articles that tell the story are never shown: the book's own, Austen's and her novels', its
+  characters' and places', and retellings (Longbourn, Death Comes to Pemberley). `offLimits` in
+  `lib/explain/spoilers.ts` decides, on the article Wikipedia returns, for both the model's
+  `wikipedia_summary` and the reader's Wiki lookup (`tells_the_story`: the title and a link, never
+  the extract). `npm run eval:off-limits` checks it offline on saved articles
+  (`evals/off-limits-pages.json`); when one lands on the wrong side, add it there and fix the rule.
 - Send a `User-Agent` header that names the app. Show `extract` as plain text; never render
   `extract_html` or use `dangerouslySetInnerHTML`. Always link to `content_urls.desktop.page`.
 - Design every state: loading; found (`200`, `type: "standard"`); several meanings (`200`,

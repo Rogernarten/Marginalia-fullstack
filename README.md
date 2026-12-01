@@ -76,6 +76,55 @@ Darcy to Elizabeth). Telling the model to count its words cut the long ones but 
 49% longer, so that instruction came out. Full case-by-case comparison: `npm run eval --
 --compare evals/runs/20261129-0321-claude-haiku-5-5.json evals/runs/20261129-0335-claude-haiku-5-5.json`.
 
+### No spoilers from Wikipedia ([#6](https://github.com/Rogernarten/Marginalia-fullstack/issues/6))
+
+The evals caught two ways the plot got in through Wikipedia: looking up *Longbourn* returned Jo
+Baker's 2013 novel of that name, whose summary retells the story, and a spoiler case looked up
+*Pride and Prejudice* itself. Now an article that tells the story is never shown: the book's own,
+Austen's and her novels', its characters' and places', and retellings. One rule
+([lib/explain/spoilers.ts](lib/explain/spoilers.ts)) decides, on the article Wikipedia actually
+returns (asking for "Lydia Bennet" gets "Bennet family"), in two places:
+
+- **AI explain's tool** refuses it and tells the model why, and the model answers from the
+  passage instead. In both runs after, it asked for *Longbourn*, was refused, and still passed.
+- **Wiki lookup**, the reader's own: "Wikipedia's article on “Pemberley” tells the story of the
+  book, so it isn't shown here", with AI explain suggested and a link to read it anyway. The
+  server sends only the title and link ([e2e](e2e/wiki-spoilers.spec.ts)).
+
+The model asks for such an article in only one case a run, so the evals alone could easily miss
+the rule breaking. It has its own offline check, `npm run eval:off-limits`, on 79 saved articles: every one the model
+looked up in the eval runs, 15 risky ones (characters, adaptations, *Death Comes to Pemberley*,
+*Bridget Jones's Diary*) and 37 close but fine (Chatsworth House, Gretna Green, Fordyce's
+Sermons, Epistolary novel). 79/79 land on the right side.
+
+Before and after, on the 85 cases in every run, two runs each:
+
+| 85 cases | before (29 Nov, 1 Dec) | with a "don't ask" sentence | refusal only (shipped) |
+|---|---|---|---|
+| pass | 71, 71 | 68, 68 | 70, 74 |
+| flagged as a spoiler | 1, 2 | 3, 4 | 2, 2 |
+| asked for an article that tells the story | 1, 1 (*Longbourn*, shown) | 0, 0 | 1, 1 (*Longbourn*, refused) |
+
+On all 87 cases, against the 1 December run: 73 before, 72 and 75 after; cost per explanation
+$0.00053 → $0.00047–0.00049 (median), latency 3.5 → 3.1–3.2 s. The middle column is a lesson. I
+first also told the model, in the tool's description, not to ask for these articles. It stopped
+asking, but the suite dropped from 71 to 68 in both runs, with twice the spoiler flags, in cases
+that never went near Wikipedia: a sentence about "the plot" in every request seems to have
+nudged the answers toward the story. It came out; the refusal in code is enough, and costs only
+the one wasted call when the model asks.
+
+The five v1 failures this issue started from (`c1-chaise`, `c1-visit`, `c2-circumspection`,
+`c3-boulanger`, `c3-slighted`) mostly don't come back: across the six full runs since 29
+November they pass 27 of the 29 times they were scored (`c1-chaise` and `c1-visit` failed
+together once). They were mostly run-to-run noise, not one cause to fix. What does repeat, in different cases
+each run, is **who said or did what**: Mrs. Bennet given Mr. Bennet's question (`c1-design`),
+who called on whom first (`c2-return-visit`), Darcy's words to Bingley given as to Elizabeth
+(`l5-panegyric`), Mrs. Bennet's list given to Lizzy (`c3-boulanger`, 29 Nov). That's the next
+thing to work on (#9). A second check of each answer for spoilers alone wasn't tried: it adds
+a model call to every explanation, and with 2–3 spoiler flags a run, in different cases each
+time, telling its effect from noise would take several runs there wasn't time for. Moved to
+#9 with the speaker slips.
+
 ### Security Pass
 
 | Check | Status | How it was checked |
@@ -85,7 +134,7 @@ Darcy to Elizabeth). Telling the model to count its words cut the long ones but 
 | Keys out of the repo | ✅ | No `.env` file tracked; no key-shaped string in the git history (searched for Anthropic, Supabase secret, Clerk secret and JWT prefixes) |
 | Agents can't read `.env` | ✅ | Deny rules in [`.claude/settings.json`](.claude/settings.json) |
 | Only the Supabase publishable key reaches the browser | ✅ | The code reads only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; no service role key anywhere |
-| Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation; selection ≤ 200 characters, two paragraphs of context |
+| Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation; selection ≤ 600 characters (a whole sentence), two paragraphs of context |
 | Rate limit on model calls | ✅ 10 a minute, 100 a day per reader | Counted in Supabase by a `security definer` function called with the reader's own token ([migration](supabase/migrations/20261129025424_create_explain_usage.sql)); readers can't read or reset the count. 429 with `Retry-After`, and the card says when it's back. If the count can't be checked, no model call. Tested on a throwaway Postgres (18 checks) and in [e2e](e2e/rate-limit.spec.ts) |
 | Spending limits | ✅ Anthropic monthly limit; DeepSeek prepaid | To check again before the fair |
 | Anthropic key replaced | ⏳ | It was pasted in a chat with the agent; replacing it in Vercel and `.env.local` |
