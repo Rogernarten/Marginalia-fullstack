@@ -1,4 +1,4 @@
-import { LinkButton } from "@/components/ui/button";
+import { LinkButton, TextLink } from "@/components/ui/button";
 import { getNotes } from "@/lib/notes";
 import { KIND_LABEL } from "@/lib/notes/types";
 
@@ -23,6 +23,9 @@ export function Landing() {
           Start Chapter 1 <span aria-hidden="true">→</span>
         </LinkButton>
         <p className="mt-3 font-sans text-sm text-muted">Free to read, no account needed. Three quick steps show you around.</p>
+        <p className="mt-6 font-sans text-sm text-muted">
+          Reading something harder? <TextLink href="/paste">Paste a text of your own</TextLink>, like Hegel or Marcuse.
+        </p>
       </header>
 
       {EXAMPLE && (

@@ -6,8 +6,8 @@ import { cacheLife } from "next/cache";
 import { chapterFile, isChapter } from "@/lib/chapters";
 import { findPhrase } from "@/lib/text";
 import { lookUp, toTitle } from "@/lib/wikipedia";
-import { explain, type Explanation, type Passage } from "./core";
-import { SELECTION_MAX } from "./shared";
+import { explain, type Explanation, type Passage, type TextMeta } from "./core";
+import { cleanLabel, PARAGRAPH_MAX, PASTE_AUTHOR_MAX, PASTE_MAX, PASTE_TITLE_MAX, SELECTION_MAX } from "./shared";
 
 // The app's side of lib/explain/core.ts: checks what the browser sent against the book, and
 // caches each explanation for every reader, so the same selection in the same paragraph
@@ -56,6 +56,57 @@ export async function explainPassage(passage: Passage): Promise<ExplainResult> {
   }
 }
 
+/** A selection in a text the reader pasted (/paste): the text up to their paragraph, never after. */
+export type TextPassage = { text: TextMeta; paragraphs: string[]; passage: Passage };
+
+/**
+ * What the browser sent for a pasted text, or null if it doesn't hold together: a title and an
+ * author, at most PASTE_MAX characters in paragraphs of at most PARAGRAPH_MAX, and a selection
+ * found in the paragraph it says. Anything after that paragraph is dropped here.
+ */
+export async function toTextPassage(input: unknown): Promise<TextPassage | null> {
+  const { title, author, paragraphs, paragraph, selection } = (input ?? {}) as Record<string, unknown>;
+  if (typeof title !== "string" || typeof author !== "string") return null;
+  const text = { title: cleanLabel(title, PASTE_TITLE_MAX), author: cleanLabel(author, PASTE_AUTHOR_MAX) };
+  if (!text.title || !text.author) return null;
+  if (!Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every((p) => typeof p === "string")) return null;
+  if (paragraphs.some((p) => p.length > PARAGRAPH_MAX)) return null;
+  if (paragraphs.reduce((n, p) => n + p.length, 0) > PASTE_MAX) return null;
+  if (typeof paragraph !== "number" || !Number.isInteger(paragraph) || paragraph < 0 || paragraph >= paragraphs.length) return null;
+  if (typeof selection !== "string") return null;
+  const wanted = selection.replace(/\s+/g, " ").trim();
+  if (!wanted || wanted.length > SELECTION_MAX) return null;
+  const upTo = (paragraphs as string[]).slice(0, paragraph + 1);
+  const found = findPhrase([upTo[paragraph]], wanted);
+  if (!found) return null;
+  return { text, paragraphs: upTo, passage: { chapter: 1, paragraph, selection: found.match, sentence: found.sentence } };
+}
+
+/** Not cached: the text is the reader's own, and kept only in their browser. */
+export async function explainText({ text, paragraphs, passage }: TextPassage): Promise<ExplainResult> {
+  try {
+    const result = await explain(passage, { client, model: EXPLAIN_MODEL, chapter: async () => paragraphs, wikipedia, text });
+    // The log says what it cost, never what was pasted.
+    const t = result.trace;
+    console.info(
+      JSON.stringify({
+        event: "explain_text",
+        status: result.status,
+        shape: t.shape,
+        requests: t.requests,
+        inputTokens: t.inputTokens,
+        outputTokens: t.outputTokens,
+        tools: t.tools.map((x) => x.name),
+        ms: t.ms,
+      }),
+    );
+    return result.status === "explained" ? { status: "explained", passage, explanation: result.explanation } : { status: "not_explained" };
+  } catch (e) {
+    console.warn(`[explain_text] ${(e as Error).message ?? ""}`);
+    return { status: "unavailable" };
+  }
+}
+
 const NOT_EXPLAINED = "not_explained";
 // One shared client. The browser waits 30 seconds; this leaves room for a lookup or two.
 const client = new Anthropic({ timeout: 20_000, maxRetries: 1 });
@@ -70,10 +121,7 @@ async function cached(version: string, passage: Passage): Promise<Explanation> {
     client,
     model: EXPLAIN_MODEL,
     chapter: readChapter,
-    wikipedia: (title) => {
-      const t = toTitle(title);
-      return t ? lookUp(t) : Promise.resolve({ status: "not_found" as const });
-    },
+    wikipedia,
   });
   // Shows in Vercel's logs: what each new explanation cost and how long it took.
   const t = result.trace;
@@ -95,6 +143,11 @@ async function cached(version: string, passage: Passage): Promise<Explanation> {
   );
   if (result.status !== "explained") throw new Error(`${NOT_EXPLAINED}: ${result.reason}`);
   return result.explanation;
+}
+
+function wikipedia(title: string) {
+  const t = toTitle(title);
+  return t ? lookUp(t) : Promise.resolve({ status: "not_found" as const });
 }
 
 // The book ships in public/book; next.config.ts traces it into this route's function.

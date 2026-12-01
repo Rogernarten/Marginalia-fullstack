@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Lookup } from "../wikipedia-fetch";
 import { isLine } from "./shared.ts";
-import { offLimits } from "./spoilers.ts";
+import { offLimits, offLimitsForText } from "./spoilers.ts";
 
 // Explain the words a reader selected, as they are used in this sentence. Shared by
 // app/api/explain (cached Wikipedia, the book from disk) and the evals in scripts/ (plain
@@ -25,11 +25,16 @@ export type Passage = {
   sentence: string;
 };
 
+/** A text the reader pasted (/paste), instead of Pride and Prejudice. */
+export type TextMeta = { title: string; author: string };
+
 export type Deps = {
   client: Anthropic;
   model: string;
-  /** Chapter n's paragraphs, Gutenberg text with italics as _like this_. */
+  /** Chapter n's paragraphs, Gutenberg text with italics as _like this_. For a pasted text, chapter 1 is all of it. */
   chapter: (n: number) => Promise<string[]>;
+  /** Set for a pasted text: its own prompts and tool descriptions, with the book's left as they are. */
+  text?: TextMeta;
   /** A Wikipedia summary by human title ("Fee tail"). Never throws. */
   wikipedia: (title: string) => Promise<Lookup>;
   /** Keep every message in the trace, for reading what the model did (the evals' --transcript). */
@@ -120,6 +125,56 @@ Rules:
 // Sent when the model answers a "context" note without having looked it up.
 const LOOK_IT_UP = `This is a context note, so look it up first: call wikipedia_summary with the most likely article title, then answer again in the same JSON, citing the id it returns. If Wikipedia has nothing that fits, give your answer without it.`;
 
+// A pasted text (/paste): the same two shapes and the same rules, for any author. Most of what
+// readers paste is argument, not story, so "what happens next" becomes "where the argument goes".
+const textIntro = (t: TextMeta) =>
+  `You write short notes in the margin of "${t.title}" by ${t.author}, for a modern reader who finds it hard going.`;
+
+const textNever = `- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.`;
+
+const textWikipedia = (what: string) =>
+  `- For a "context" ${what} (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.`;
+
+const systemTextWord = (t: TextMeta) => `${textIntro(t)} The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.
+
+Rules:
+- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.
+${textNever}
+- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.
+- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss ("Picturing in the mind, not showing again.").
+- background: at most TWO short sentences, 40 words in all, that help this reader here, or "" if the meaning says enough. Don't repeat the meaning.
+- kind: "word" for language (terms, special senses, foreign phrases, old idioms); "context" for people, works, events, places, institutions and schools of thought.
+- sources: the ids of what you relied on. "sentence" is the passage itself. Tools return other ids, like "wikipedia:Thucydides" or "book:1:4". List only ids you were given.
+${textWikipedia("note")}
+- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.
+- Most selections need one tool call or none. Answer as soon as you can.`;
+
+const systemTextLine = (t: TextMeta) => `${textIntro(t)} The reader has selected a whole line, a long sentence or most of one, that they find hard to follow. Help them read it: say what it says and how its parts hang together, then gloss only the few words in it that would still stop them.
+
+Rules:
+- Explain only the selection. Never summarize the text or its argument.
+${textNever}
+- meaning: what the whole line says, in at most TWO sentences and 40 words in all. Cover all of it, not one word or clause, and keep it much shorter than the line: don't go clause by clause or rewrite every word. Where the shape is what makes it hard, show it inside those sentences: what "it", "this", "which" refer to; what is set against what ("but", "on the contrary", "on the other hand"); what follows from what ("therefore", "since", "if"); an irony. Never add a sentence about the grammar itself.
+- If the author is giving someone else's view, or one they go on to reject, say so only if the passage shows it.
+- terms: at most ${MAX_TERMS} words or short phrases from the selection that a modern reader still wouldn't understand after reading the meaning (terms of art, special senses, foreign phrases), each glossed for this sentence in at most 12 words. Copy each phrase exactly as it is in the selection. [] if none is needed.
+- background: almost always "". Only if the line can't be followed without a person, a work or an earlier point that neither the meaning nor the terms give, ONE short sentence of at most 25 words. Never repeat a term's gloss.
+- kind: "context" if the line turns on a person, work, event or institution it names; otherwise "word".
+- sources: the ids of what you relied on. "sentence" is the passage itself. Tools return other ids, like "wikipedia:Thucydides" or "book:1:4". List only ids you were given.
+${textWikipedia("line")}
+- Use search_book_so_far when the line refers back to something earlier in the text.
+- Most lines need one tool call or none. Answer as soon as you can.`;
+
+const textTools = (t: TextMeta): Anthropic.Tool[] => [
+  {
+    ...TOOLS[0],
+    description: `The first paragraph of an English Wikipedia article, by title. For people, works, events, places, institutions and schools of thought that "${t.title}" mentions. Returns an id to cite.`,
+  },
+  {
+    ...TOOLS[1],
+    description: `Search "${t.title}" from its first paragraph up to the paragraph before the reader's (you already have that one) for a word, phrase or name, case-insensitive. Never searches ahead. Returns up to ${SEARCH_RESULTS} sentences, the closest to the reader first, each with an id to cite.`,
+  },
+];
+
 const TOOLS: Anthropic.Tool[] = [
   {
     name: "wikipedia_summary",
@@ -190,7 +245,12 @@ const FORMAT_LINE: Anthropic.JSONOutputFormat = {
 export async function explain(passage: Passage, deps: Deps): Promise<ExplainResult> {
   const started = Date.now();
   const shape = isLine(passage.selection) ? "line" : "word";
-  const system = shape === "line" ? SYSTEM_LINE : SYSTEM_WORD;
+  const system = deps.text
+    ? (shape === "line" ? systemTextLine : systemTextWord)(deps.text)
+    : shape === "line"
+      ? SYSTEM_LINE
+      : SYSTEM_WORD;
+  const tools = deps.text ? textTools(deps.text) : TOOLS;
   const format = shape === "line" ? FORMAT_LINE : FORMAT_WORD;
   const trace: Trace = {
     model: deps.model,
@@ -223,7 +283,7 @@ export async function explain(passage: Passage, deps: Deps): Promise<ExplainResu
       model: deps.model,
       max_tokens: 4000,
       system,
-      tools: TOOLS,
+      tools,
       // On the last request, no more tools: answer with what you have.
       ...(last ? { tool_choice: { type: "none" as const } } : {}),
       output_config: { effort: "low", format },
@@ -268,7 +328,9 @@ async function prompt(p: Passage, deps: Deps) {
     .slice(Math.max(0, p.paragraph - CONTEXT_PARAGRAPHS), p.paragraph)
     .map((t) => clip(plain(t), 700));
   return [
-    `Chapter ${p.chapter}, paragraph ${p.paragraph + 1}. The reader has read up to here.`,
+    deps.text
+      ? `Paragraph ${p.paragraph + 1} of "${deps.text.title}". The reader has read up to here.`
+      : `Chapter ${p.chapter}, paragraph ${p.paragraph + 1}. The reader has read up to here.`,
     before.length ? `\nJust before:\n${before.map((t) => `> ${t}`).join("\n")}` : "",
     `\nThe paragraph:\n> ${clip(plain(paragraphs[p.paragraph] ?? ""), 2500)}`,
     `\nThe sentence:\n> ${p.sentence}`,
@@ -297,7 +359,7 @@ async function runTool(
     if (found.status === "not_found") return reply(`No Wikipedia article called "${title}".`);
     if (found.status === "ambiguous") return reply(`"${found.title}" has several meanings on Wikipedia; try a more specific title.`);
     // The book's own article, its characters', its retellings: they'd tell the reader the plot.
-    const why = offLimits(found.page);
+    const why = deps.text ? offLimitsForText(found.page, deps.text) : offLimits(found.page);
     if (why) {
       trace.blocked.push(found.page.title);
       return reply(

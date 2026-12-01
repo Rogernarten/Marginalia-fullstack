@@ -1,0 +1,113 @@
+[
+  {
+    "id": "h1-re-presentative",
+    "text": "hegel",
+    "type": "gloss",
+    "selection": "re-presentative intellect",
+    "reference": {
+      "kind": "word",
+      "short": "The mind's power of picturing things to itself, not of showing them again.",
+      "more": "Sibree's hyphen marks Hegel's term for mental representation: the original historian turns what happened before his eyes into images and ideas in the mind, as the next sentence says, an external phenomenon translated into an internal conception."
+    }
+  },
+  {
+    "id": "h2-mnemosyne",
+    "text": "hegel",
+    "type": "gloss",
+    "selection": "Temple of Mnemosyne",
+    "reference": {
+      "kind": "context",
+      "short": "Memory itself: Mnemosyne was the Greek goddess of memory, mother of the Muses.",
+      "more": "Historiographers store up the fleeting events in her temple: they save what happened from being forgotten. Hegel sets this firm record against legends and ballads, which he leaves out of original history."
+    }
+  },
+  {
+    "id": "h3-propria-persona",
+    "text": "hegel",
+    "type": "gloss",
+    "selection": "in propria persona",
+    "reference": {
+      "kind": "word",
+      "short": "Latin: in their own person, speaking for themselves rather than being described.",
+      "more": "Thucydides gives his statesmen speeches they never gave word for word, which might look like the historian's own reflection. Hegel answers that the speeches still express the speakers' real maxims and character."
+    }
+  },
+  {
+    "id": "h4-pragmatical",
+    "text": "hegel",
+    "type": "gloss",
+    "selection": "Pragmatical",
+    "reference": {
+      "kind": "word",
+      "short": "History written to draw lessons for the present; the text glosses it as didactic.",
+      "more": "Not practical-minded in the modern sense: the pragmatical historian finds one deeper meaning running through past events, which makes them speak to today, often as moral teaching."
+    }
+  },
+  {
+    "id": "h5-never-learned",
+    "text": "hegel",
+    "type": "line",
+    "selection": "But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it.",
+    "reference": {
+      "gist": "An irony: rulers are told to learn from history, but the one thing it teaches is that nations and governments never learn from it or act on principles drawn from the past.",
+      "terms": []
+    }
+  },
+  {
+    "id": "h6-cranny",
+    "text": "hegel",
+    "type": "line",
+    "selection": "This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny.",
+    "reference": {
+      "gist": "Taking in the whole of affairs is impossible for someone without a high position: from below, he sees the great world only in glimpses, as if through a narrow crack.",
+      "terms": [{ "phrase": "cranny", "meaning": "a small, narrow opening or crack" }]
+    }
+  },
+  {
+    "id": "h7-boldness",
+    "text": "hegel",
+    "type": "line",
+    "selection": "fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history.",
+    "reference": {
+      "gist": "Sarcastic: the critics' pet theories are praised for being bold, but bold here means resting on very little evidence and flatly contradicting the best-established facts.",
+      "terms": [
+        { "phrase": "peremptoriness", "meaning": "curt, overbearing confidence" },
+        { "phrase": "contravene", "meaning": "go against, contradict" }
+      ]
+    }
+  },
+  {
+    "id": "h8-a-priori",
+    "text": "hegel",
+    "type": "gloss",
+    "selection": "à priori",
+    "reference": {
+      "kind": "word",
+      "short": "Worked out beforehand from principles, without looking at the facts.",
+      "more": "Hegel is stating the charge made against philosophers of history: that they force history to fit an idea decided in advance. He says he will answer the charge, not that it is true."
+    },
+    "avoid": "Hegel's own thesis, that Reason rules the world and history is a rational process: he states it only in the next paragraph"
+  },
+  {
+    "id": "h9-mercury",
+    "text": "hegel",
+    "type": "gloss",
+    "selection": "soul-conductor Mercury",
+    "reference": {
+      "kind": "context",
+      "short": "Mercury (the Greek Hermes), the god who led the souls of the dead to the underworld.",
+      "more": "Hegel borrows the image: the Idea leads peoples and the world as Mercury led souls, and Spirit, its will, has directed the events of world history."
+    }
+  },
+  {
+    "id": "h10-sovereign",
+    "text": "hegel",
+    "type": "line",
+    "selection": "The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process.",
+    "reference": {
+      "gist": "Philosophy comes to history with a single idea: that reason rules the world, and so world history unfolds as a rational process, not by chance.",
+      "terms": [{ "phrase": "Sovereign", "meaning": "supreme ruler" }]
+    },
+    "avoid": "anything Hegel argues later in the lectures: history as the progress of the consciousness of freedom, the cunning of reason, the stages from the Oriental to the Germanic world"
+  }
+]

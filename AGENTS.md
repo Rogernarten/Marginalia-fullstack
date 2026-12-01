@@ -100,6 +100,7 @@ that function; changing one is a new migration.
 
 Stays out of Supabase: the half-typed add-word form (`draft`, localStorage, cleared on sign-out),
 the first-visit tour's progress (`marginalia:tour`, localStorage, `lib/tour.ts`),
+a pasted text (`marginalia:pasted`, localStorage, `lib/pasted.ts`),
 the book and the hints (static files), and Wikipedia results that weren't saved.
 
 Code: `supabase/migrations/20261027185911_create_marginalia_tables.sql` creates all of this;
@@ -144,6 +145,11 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
   `VERSION` in `server.ts` so cached explanations aren't served from the old prompt. One run
   moves by about ±5 of the 64 word cases with nothing changed, so a smaller difference needs
   more than one run.
+- A pasted text (`/paste` → `POST /api/explain-text` → `explainText` in `server.ts`) uses the
+  same `core.ts` with `deps.text` set: its own two prompts and tool descriptions, the text as
+  chapter 1, and `offLimitsForText` for Wikipedia. The book's prompts stay as they are; a change
+  to either set runs its own evals (`npm run eval` for the book, `npm run eval -- --texts` for
+  `evals/text-cases.json`).
 - `ANTHROPIC_API_KEY` is server-only. `DEEPSEEK_API_KEY` is the eval judge's, local only.
 
 ## Rules for v2 (any text, not just one book)
@@ -155,9 +161,11 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - **Anything prepared ahead** (summaries, indexes, context) uses only text before the reader's place.
 - **A change to the AI** (prompt, tools, model, routing) runs the evals before and after on the
   same cases, and reports what changed case by case, with cost and latency, not just the totals.
-- **Pasted text belongs to the person who pasted it.** Its table has RLS like the others, cached
-  explanations are keyed by its document id, and the model's output is shown as plain text: no
-  images, no links but Wikipedia's.
+- **Pasted text belongs to the person who pasted it.** `/paste` keeps it in their browser only
+  (`lib/pasted.ts`), never in Supabase. `/api/explain-text` gets it only up to the reader's
+  paragraph and never caches or logs it. The model's output is shown as plain text: no images,
+  no links but Wikipedia's. Moving it into Supabase would mean a table with RLS like the others,
+  and a cache keyed by its id.
 - **No copyrighted text in the repo** (Marcuse is; Austen and Baillie's 1910 Hegel aren't). Eval
   cases that quote it live in `evals/local/`, which git ignores.
 - Explanations are rate limited per reader; a new route that calls the model uses the same limit.

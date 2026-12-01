@@ -33,3 +33,42 @@ export function savedCount(phrases: string[]) {
   if (!words) return part(lines, "line");
   return `${part(words, "word")} and ${part(lines, "line")}`;
 }
+
+/* ---------- A pasted text (/paste) ---------- */
+
+/** The most a reader can paste: about ten pages. Only the reader's paragraph and the two before
+ * it go into the prompt; the rest is there for search_book_so_far. */
+export const PASTE_MAX = 30_000;
+export const PASTE_TITLE_MAX = 120;
+export const PASTE_AUTHOR_MAX = 80;
+/** Longer paragraphs are split at sentence ends, so the prompt never has to cut one short. */
+export const PARAGRAPH_MAX = 2_000;
+
+/** Pasted text as paragraphs: split at blank lines, spaces tidied, long ones split at sentences. */
+export function toParagraphs(text: string): string[] {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .flatMap(splitLong);
+}
+
+function splitLong(paragraph: string): string[] {
+  if (paragraph.length <= PARAGRAPH_MAX) return [paragraph];
+  const parts: string[] = [];
+  let rest = paragraph;
+  while (rest.length > PARAGRAPH_MAX) {
+    const window = rest.slice(0, PARAGRAPH_MAX);
+    // The last sentence end in the window; failing that, the last space.
+    const end = Math.max(...[...window.matchAll(/[.!?][”’"')\]]?\s/g)].map((m) => m.index! + m[0].length - 1), -1);
+    const cut = end > PARAGRAPH_MAX / 2 ? end : window.lastIndexOf(" ") > 0 ? window.lastIndexOf(" ") : PARAGRAPH_MAX;
+    parts.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+
+/** A title or author as it goes into the prompt: one line, no quotes to break out of. */
+export const cleanLabel = (s: string, max: number) => s.replace(/[\s"“”<>]+/g, " ").trim().slice(0, max);

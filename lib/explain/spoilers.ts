@@ -56,3 +56,23 @@ export function offLimits(
   if (page.description && FICTION.test(page.description)) return "it's about a work of fiction";
   return null;
 }
+
+/**
+ * The same for a pasted text (/paste), where there's no list of names: an article about one of
+ * the author's works, this one included ("Lectures on the Philosophy of History", "1837 book by
+ * Hegel"), would tell the reader where the argument goes. Articles that merely mention the
+ * author stay allowed: for Hegel, that's every article on dialectic or idealism.
+ */
+export function offLimitsForText(
+  page: { title: string; description: string | null; extract: string },
+  text: { title: string; author: string },
+): string | null {
+  const surname = text.author.trim().split(/\s+/).pop() ?? "";
+  if (surname.length < 3 || !page.description) return null;
+  const work = /\b(book|novel|novella|lectures?|treatise|essay|work|poem|play|dialogue)\b/i.test(page.description);
+  if (work && word(surname).test(page.description)) return `it's about a work by ${text.author}`;
+  if (word(text.title.replace(/^the\s+/i, "")).test(page.title) && word(surname).test(`${page.description}\n${page.extract}`)) {
+    return `it's about ${text.title}`;
+  }
+  return null;
+}

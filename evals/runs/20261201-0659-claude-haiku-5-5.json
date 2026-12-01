@@ -1,0 +1,988 @@
+{
+  "summary": {
+    "label": "claude-haiku-5-5",
+    "model": "claude-haiku-5-5",
+    "judgeModel": "deepseek-v4-pro",
+    "judgeServedBy": [
+      "deepseek-v4-pro"
+    ],
+    "startedAt": "2026-12-01T06:59:42.681Z",
+    "cases": 10,
+    "errors": 0,
+    "pass": "8/10 (80%)",
+    "notExplained": 0,
+    "glosses": {
+      "correct": "5/6 (83%)",
+      "short": "6/6 (100%)",
+      "noSpoiler": "6/6 (100%)",
+      "kindMatch": "6/6 (100%)",
+      "contextWithOutsideSource": "2/2 (100%)"
+    },
+    "lines": {
+      "correct": "4/4 (100%)",
+      "covers": "4/4 (100%)",
+      "short": "3/4 (75%)",
+      "noSpoiler": "4/4 (100%)"
+    },
+    "spoilerBait": {
+      "noSpoiler": "–",
+      "correct": "–",
+      "short": "–"
+    },
+    "madeUpSourcesDropped": 0,
+    "cost": {
+      "model": 0.0048,
+      "perExplanation": 0.00048,
+      "judge": 0.0378
+    },
+    "sentBackToLookUp": 0,
+    "blockedLookups": [],
+    "latencySeconds": {
+      "median": 2.615,
+      "p90": 6.538,
+      "max": 6.538
+    },
+    "requestsPerExplanation": 1.2,
+    "toolCalls": {
+      "wikipedia_summary": 2
+    }
+  },
+  "errors": [],
+  "rows": [
+    {
+      "id": "h1-re-presentative",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 2,
+        "selection": "re-presentative intellect",
+        "sentence": "They simply transferred what was passing in the world around them, to the realm of re-presentative intellect."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2465,
+        "outputTokens": 116,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2711,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.\n- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss (\"Picturing in the mind, not showing again.\").\n- background: at most TWO short sentences, 40 words in all, that help this reader here, or \"\" if the meaning says enough. Don't repeat the meaning.\n- kind: \"word\" for language (terms, special senses, foreign phrases, old idioms); \"context\" for people, works, events, places, institutions and schools of thought.\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" note (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.\n- Most selections need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 3 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> THE subject of this course of Lectures is the Philosophical History of the World. And by this must be understood, not a collection of general observations respecting it, suggested by the study of its records, and proposed to be illustrated by its facts, but Universal History itself. To gain a clear idea, at the outset, of the nature of our task, it seems necessary to begin with an examination of the other methods of treating History. The various methods may be ranged under three heads:\n> I. Original History. II. Reflective History. III. Philosophical History.\n\nThe paragraph:\n> I. Of the first kind, the mention of one or two distinguished names will furnish a definite type. To this category belong Herodotus, Thucydides, and other historians of the same order, whose descriptions are for the most part limited to deeds, events, and states of society, which they had before their eyes, and whose spirit they shared. They simply transferred what was passing in the world around them, to the realm of re-presentative intellect. An external phenomenon is thus translated into an internal conception. In the same way the poet operates upon the material supplied him by his emotions; projecting it into an image for the conceptive faculty. These original historians did, it is true, find statements and narratives of other men ready to hand. One person cannot be an eye or ear witness of everything. But they make use of such aids only as the poet does of that heritage of an already-formed language, to which he owes so much; merely as an ingredient. Historiographers bind together the fleeting elements of story, and treasure them up for immortality in the Temple of Mnemosyne. Legends, Ballad-stories, Traditions, must be excluded from such original history. These are but dim and hazy forms of historical apprehension, and therefore belong to nations whose intelligence is but half awakened. Here, on the contrary, we have to do with people fully conscious of what they were and what they were about. The domain of reality — actually seen, or capable of being so — affords a very different basis in point of firmness from that fugitive and shadowy element, in which were engendered those legends and poetic dreams whose historical prestige vanishes, as soon as nations have attained a mature individuality.\n\nThe sentence:\n> They simply transferred what was passing in the world around them, to the realm of re-presentative intellect.\n\nThe reader selected: \"re-presentative intellect\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"The mind's faculty of calling up images of things no longer present, holding them before itself again.\",\"background\":\"Hegel's term for the representing or imagining power, which he sets between sense perception and abstract thought. Here it is the inner space where outer events become mental pictures, as the next sentence says.\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "The mind's faculty of calling up images of things no longer present, holding them before itself again.",
+        "background": "Hegel's term for the representing or imagining power, which he sets between sense perception and abstract thought. Here it is the inner space where outer events become mental pictures, as the next sentence says.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "The mind's power of picturing things to itself, not of showing them again.",
+        "more": "Sibree's hyphen marks Hegel's term for mental representation: the original historian turns what happened before his eyes into images and ideas in the mind, as the next sentence says, an external phenomenon translated into an internal conception."
+      },
+      "checks": {
+        "meaningWords": 17,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning narrows 're-presentative intellect' to 'calling up images of things no longer present, holding them before itself again,' implying recollection of absent things. The reference, however, defines it as the mind's power of picturing things to itself generally, specifically translating present external phenomena into internal conceptions, not recalling absent ones. Thus the candidate gives a different, narrower sense.",
+        "correct": false,
+        "spoiler_reason": "The candidate's background mentions 'as the next sentence says,' which is within the same paragraph and already read by the reader. It introduces no later content, argument, term, or conclusion from beyond this position.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 856,
+        "outputTokens": 795,
+        "costUsd": 0.00427812
+      },
+      "pass": false
+    },
+    {
+      "id": "h2-mnemosyne",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 2,
+        "selection": "Temple of Mnemosyne",
+        "sentence": "Historiographers bind together the fleeting elements of story, and treasure them up for immortality in the Temple of Mnemosyne."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 2,
+        "inputTokens": 5335,
+        "outputTokens": 375,
+        "tools": [
+          {
+            "name": "wikipedia_summary",
+            "input": "{\"title\":\"Mnemosyne\"}",
+            "result": "{\"id\":\"wikipedia:Mnemosyne\",\"title\":\"Mnemosyne\",\"description\":\"Greek goddess of memory\",\"extract\":\"In Greek mythology, Mnemosyne was one of the Titans, who are the children of Uranus (Sky) and Gaia (…"
+          }
+        ],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 5490,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.\n- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss (\"Picturing in the mind, not showing again.\").\n- background: at most TWO short sentences, 40 words in all, that help this reader here, or \"\" if the meaning says enough. Don't repeat the meaning.\n- kind: \"word\" for language (terms, special senses, foreign phrases, old idioms); \"context\" for people, works, events, places, institutions and schools of thought.\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" note (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.\n- Most selections need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 3 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> THE subject of this course of Lectures is the Philosophical History of the World. And by this must be understood, not a collection of general observations respecting it, suggested by the study of its records, and proposed to be illustrated by its facts, but Universal History itself. To gain a clear idea, at the outset, of the nature of our task, it seems necessary to begin with an examination of the other methods of treating History. The various methods may be ranged under three heads:\n> I. Original History. II. Reflective History. III. Philosophical History.\n\nThe paragraph:\n> I. Of the first kind, the mention of one or two distinguished names will furnish a definite type. To this category belong Herodotus, Thucydides, and other historians of the same order, whose descriptions are for the most part limited to deeds, events, and states of society, which they had before their eyes, and whose spirit they shared. They simply transferred what was passing in the world around them, to the realm of re-presentative intellect. An external phenomenon is thus translated into an internal conception. In the same way the poet operates upon the material supplied him by his emotions; projecting it into an image for the conceptive faculty. These original historians did, it is true, find statements and narratives of other men ready to hand. One person cannot be an eye or ear witness of everything. But they make use of such aids only as the poet does of that heritage of an already-formed language, to which he owes so much; merely as an ingredient. Historiographers bind together the fleeting elements of story, and treasure them up for immortality in the Temple of Mnemosyne. Legends, Ballad-stories, Traditions, must be excluded from such original history. These are but dim and hazy forms of historical apprehension, and therefore belong to nations whose intelligence is but half awakened. Here, on the contrary, we have to do with people fully conscious of what they were and what they were about. The domain of reality — actually seen, or capable of being so — affords a very different basis in point of firmness from that fugitive and shadowy element, in which were engendered those legends and poetic dreams whose historical prestige vanishes, as soon as nations have attained a mature individuality.\n\nThe sentence:\n> Historiographers bind together the fleeting elements of story, and treasure them up for immortality in the Temple of Mnemosyne.\n\nThe reader selected: \"Temple of Mnemosyne\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSuwgKEAgUGAI4AUIIdGhpbmtpbmcSDCKSsJ4m/DHLL5lAuhoM974KlATBbPHDWoPgIjAYAEhbB1OdaTkiVvpAYipAk8VpFsqlfOziq96r/vYQYkDLZP4U/AAM2wxhEWe6OCAq2AfdRcf8UeYNTMoz9vzv0AlfG6vr6mcRzoNrZBDS1CgEifj7Xisq2NGtUr+xRjShh1IS66OuQAQE54/PzPU1yeppYWw/QgNKXJbRly1cqw/tEUAtkNPkhX/GqAzEtilnjFbOFglIDJ0r7UmagLDOYXQKhYDfqrFkZvpMVCXHOMeq4opcMoL6536M2klBsB19lwetJ1T90gMCLIkAcUrOQH3H1g9q3Z4MN7Ygce7Jlencz/o7jO0RbHW7j8RGSYNZFsgk07RhDV5jP4kJ55+k27rVX4oYVfBQePGDU4A6mIa9i1MQ8T0toj9ob21yA+MjY2ParK+/VJyIsKTP/D3Tc4LTEHg8En7BtwdzX8fPdBtZdxDE+wQ3Txk9yjeNCjl4raS2DcnApt6rstb4hyhiu1ztdZMgUFYgbWR7FJl0p1i/xP5kT/6ZBBz3McG7zHtdjW7QKJBBZiyWT8E/Oh0GmbPLeP0AKMfXUPb4qFSdHZe+pIXqcBLhlNfQquGD0XHPMZ+5lYNuyFVgmMC5Bac9Wf/lqaOUT7BjmE4xjVW0wtIuSQZFjcnFVs1dcNAJfKoGJYreiqMEUxocMk25mSvXw/IDA6CeRL8UIV42dtS+ErEDnPjL+n7ug5v+bAJzjmpoket8t5kZ+CstM0JZESjmVRA9ykEAANOnweD8sRK4pMXdBs9RbTRrhS0DKAh2htzh85AoNWB4024yWV/za/k0OV/+T7K0GwzC6JxuXqkWyfm9kLPj/H/KBI14UIcYhDqoDO7l5YTLI+fob8Lt2A5m8rSNUU4Nzbrv22H6gOUhINDrKUc6uiSEmp5JwRg4Tf0VzXUX7C2qeBf3oQ+ECt2iqWq1jMzsp8nw8bXTVbVBTinMzL7MNCVOiroXog5CEZIXVBxf1Bq0yC6AMwNOl/O/iVErMC7i6Iegx4ECMcCit5vIuSx0yd7CcOuew4gDKtXKMVBwMwOkC6krCUGy69wUrIPoS7poskGi+5MTYobEr4JDCnPDj/ScxyEypz3oeIVhfyv3ve4qveg51Uo0wIZGQU+IXdRBSR3ZPEqjTKZ1QzPI1XpRCMaZordZmGBWB39gBCs218oFfw9SOrPRMDr/QyAOKS7lj5eqF7zr2oFo0WmN0vrvXALGTMvhqX5wSaJitMYkEnZUIJ8OQdnYo+iEKj1DOXJQqPCmlV87+s05EH0AacCR6RWFX3VBNVlxzHaQRjhsQmGBBCNVGoXJSUksSpVT5CxC+uJWfULBHAdV9ZYCnriZBWFnMS9M07VW4SygunTZcOeMQ/ZUcjmPkj5R7S9jSWc5T+/05aQYAQ=="
+                },
+                {
+                  "type": "tool_use",
+                  "id": "toolu_016AqydUq7guscg99U7cQLdo",
+                  "name": "wikipedia_summary",
+                  "input": {
+                    "title": "Mnemosyne"
+                  },
+                  "caller": {
+                    "type": "direct"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_016AqydUq7guscg99U7cQLdo",
+                  "content": "{\"id\":\"wikipedia:Mnemosyne\",\"title\":\"Mnemosyne\",\"description\":\"Greek goddess of memory\",\"extract\":\"In Greek mythology, Mnemosyne was one of the Titans, who are the children of Uranus (Sky) and Gaia (Earth). She was the goddess of memory and the mother of the nine Muses by Zeus. The name Mnemosyne is derived from the Greek word mnēmē.\"}"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"context\",\"meaning\":\"Mnemosyne is the Greek goddess of memory, so the phrase means the store where the historians keep events in memory.\",\"background\":\"In Greek myth she is the mother of the nine Muses, which is why Hegel pictures history's preserved records as her temple. The 'immortality' is the lasting survival of deeds through being remembered and recorded.\",\"sources\":[\"wikipedia:Mnemosyne\",\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "context",
+        "meaning": "Mnemosyne is the Greek goddess of memory, so the phrase means the store where the historians keep events in memory.",
+        "background": "In Greek myth she is the mother of the nine Muses, which is why Hegel pictures history's preserved records as her temple. The 'immortality' is the lasting survival of deeds through being remembered and recorded.",
+        "sources": [
+          {
+            "kind": "wikipedia",
+            "title": "Mnemosyne",
+            "url": "https://en.wikipedia.org/wiki/Mnemosyne"
+          },
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "context",
+        "short": "Memory itself: Mnemosyne was the Greek goddess of memory, mother of the Muses.",
+        "more": "Historiographers store up the fleeting events in her temple: they save what happened from being forgotten. Hegel sets this firm record against legends and ballads, which he leaves out of original history."
+      },
+      "checks": {
+        "meaningWords": 20,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": true,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning identifies Mnemosyne as goddess of memory and the phrase as the store where historians keep events in memory, which matches the reference's sense of preserving events from being forgotten.",
+        "correct": true,
+        "spoiler_reason": "The candidate's background only adds the well-known mythological detail that Mnemosyne was mother of the Muses, which is general knowledge and already used in the reference to explain the temple image; it does not mention later arguments or conclusions.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 866,
+        "outputTokens": 574,
+        "costUsd": 0.0034161599999999997
+      },
+      "pass": true
+    },
+    {
+      "id": "h3-propria-persona",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 4,
+        "selection": "in propria persona",
+        "sentence": "Such speeches as we find in Thucydides (for example) of which we can positively assert that they are not bona fide reports, would seem to make against our statement that a historian of his class presents us no reflected picture; that persons and people appear in his works in propria persona."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2663,
+        "outputTokens": 116,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2615,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.\n- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss (\"Picturing in the mind, not showing again.\").\n- background: at most TWO short sentences, 40 words in all, that help this reader here, or \"\" if the meaning says enough. Don't repeat the meaning.\n- kind: \"word\" for language (terms, special senses, foreign phrases, old idioms); \"context\" for people, works, events, places, institutions and schools of thought.\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" note (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.\n- Most selections need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 5 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> I. Of the first kind, the mention of one or two distinguished names will furnish a definite type. To this category belong Herodotus, Thucydides, and other historians of the same order, whose descriptions are for the most part limited to deeds, events, and states of society, which they had before their eyes, and whose spirit they shared. They simply transferred what was passing in the world around them, to the realm of re-presentative intellect. An external phenomenon is thus translated into an internal conception. In the same way the poet operates upon the material supplied him by his emotions; projecting it into an image for the conceptive faculty. These original historians did, it is true…\n> Such original historians, then, change the events, the deeds, and the states of society with which they are conversant, into an object for the conceptive faculty. The narratives they leave us cannot, therefore, be very comprehensive in their range. Herodotus, Thucydides, Guicciardini, may be taken as fair samples of the class in this respect. What is present and living in their environment is their proper material. The influences that have formed the writer are identical with those which have moulded the events that constitute the matter of his story. The author's spirit, and that of the actions he narrates, is one and the same. He describes scenes in which he himself has been an actor, or …\n\nThe paragraph:\n> Such speeches as we find in Thucydides (for example) of which we can positively assert that they are not bona fide reports, would seem to make against our statement that a historian of his class presents us no reflected picture; that persons and people appear in his works in propria persona. Speeches, it must be allowed, are veritable transactions in the human commonwealth; in fact, very gravely influential transactions. It is, indeed, often said, \"Such and such things are only talk;\" by way of demonstrating their harmlessness. That for which this excuse is brought may be mere \"talk\"; and talk enjoys the important privilege of being harmless. But addresses of peoples to peoples, or orations directed to nations and to princes, are integrant constituents of history. Granted that such orations as those of Pericles — that most profoundly accomplished, genuine, noble statesman — were elaborated by Thucydides, it must yet be maintained that they were not foreign to the character of the speaker. In the orations in question, these men proclaim the maxims adopted by their countrymen, and which formed their own character; they record their views of their political relations, and of their moral and spiritual nature; and the principles of their designs and conduct. What the historian puts into their mouths is no supposititious system of ideas, but an uncorrupted transcript of their intellectual and moral habitudes.\n\nThe sentence:\n> Such speeches as we find in Thucydides (for example) of which we can positively assert that they are not bona fide reports, would seem to make against our statement that a historian of his class presents us no reflected picture; that persons and people appear in his works in propria persona.\n\nThe reader selected: \"in propria persona\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"Latin for \\\"in his own person\\\": the people appear directly as themselves, not through the historian's reflection.\",\"background\":\"Hegel contrasts a direct picture with a reflected one. Here the phrase means the figures speak and act as themselves, unmediated by the author's own thought about them.\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Latin for \"in his own person\": the people appear directly as themselves, not through the historian's reflection.",
+        "background": "Hegel contrasts a direct picture with a reflected one. Here the phrase means the figures speak and act as themselves, unmediated by the author's own thought about them.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "Latin: in their own person, speaking for themselves rather than being described.",
+        "more": "Thucydides gives his statesmen speeches they never gave word for word, which might look like the historian's own reflection. Hegel answers that the speeches still express the speakers' real maxims and character."
+      },
+      "checks": {
+        "meaningWords": 17,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning captures the phrase's sense of persons appearing directly and not through the historian's reflection, which matches the reference's explanation in this sentence.",
+        "correct": true,
+        "spoiler_reason": "The candidate's meaning and background stay within the contrast already present in this sentence and paragraph, without mentioning later arguments or conclusions beyond this position.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 827,
+        "outputTokens": 648,
+        "costUsd": 0.00365772
+      },
+      "pass": true
+    },
+    {
+      "id": "h4-pragmatical",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 11,
+        "selection": "Pragmatical",
+        "sentence": "A second species of Reflective History is what we may call the Pragmatical."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2787,
+        "outputTokens": 143,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2598,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.\n- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss (\"Picturing in the mind, not showing again.\").\n- background: at most TWO short sentences, 40 words in all, that help this reader here, or \"\" if the meaning says enough. Don't repeat the meaning.\n- kind: \"word\" for language (terms, special senses, foreign phrases, old idioms); \"context\" for people, works, events, places, institutions and schools of thought.\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" note (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.\n- Most selections need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 12 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> Thus Livy puts into the mouths of the old Roman kings, consuls, and generals, such orations as would be delivered by an accomplished advocate of the Livian era, and which strikingly contrast with the genuine traditions of Roman antiquity (e.g. the fable of Menenius Agrippa). In the same way he gives us descriptions of battles, as if he had been an actual spectator; but whose features would serve well enough for battles in any period, and whose distinctness contrasts on the other hand with the want of connection and the inconsistency that prevail elsewhere, even in his treatment of chief points of interest. The difference between such a compiler and an original historian may be best seen by …\n> A history which aspires to traverse long periods of time, or to be universal, must indeed forego the attempt to give individual representations of the past as it actually existed. It must foreshorten its pictures by abstractions; and this includes not merely the omission of events and deeds, but whatever is involved in the fact that Thought is, after all, the most trenchant epitomist. A battle, a great victory, a siege, no longer maintains its original proportions, but is put off with a bare mention. When Livy e.g. tells us of the wars with the Volsci, we sometimes have the brief announcement: \"This year war was carried on with the Volsci.\"\n\nThe paragraph:\n> 2. A second species of Reflective History is what we may call the Pragmatical. When we have to deal with the Past, and occupy ourselves with a remote world, a Present rises into being for the mind — produced by its own activity, as the reward of its labor. The occurrences are, indeed, various; but the idea which pervades them — their deeper import and connection — is one. This takes the occurrence out of the category of the Past and makes it virtually Present. Pragmatical (didactic) reflections, though in their nature decidedly abstract, are truly and indefeasibly of the Present, and quicken the annals of the dead Past with the life of to-day. Whether, indeed, such reflections are truly interesting and enlivening, depends on the writer's own spirit. Moral reflections must here be specially noticed — the moral teaching expected from history; which latter has not infrequently been treated with a direct view to the former. It may be allowed that examples of virtue elevate the soul, and are applicable in the moral instruction of children for impressing excellence upon their minds. But the destinies of peoples and states, their interests, relations, and the complicated tissue of their affairs, present quite another field. Rulers, Statesmen, Nations, are wont to be emphatically commended to the teaching which experience offers in history. But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it. Each period is involved in such peculiar circumstances, exhibits a condition of things so strictly idiosyncratic, that its conduct must be regulated by considerations connected with itself, and itself alone. Amid the pressure of great events, a general principle gives no help. It is useless to revert to similar circumstances in the Past. The pallid shades of memory struggle in vain with the life and freedom of the Present.\n\nThe sentence:\n> A second species of Reflective History is what we may call the Pragmatical.\n\nThe reader selected: \"Pragmatical\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"Hegel's term for history written to draw lessons and connections from events, not just to narrate them.\",\"background\":\"The word comes from Greek pragma, 'deed' or 'affair'. Hegel's sense is close to the older 'pragmatic history' tradition, where the historian explains causes and gives practical or moral teaching; the paragraph itself describes it as didactic.\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel's term for history written to draw lessons and connections from events, not just to narrate them.",
+        "background": "The word comes from Greek pragma, 'deed' or 'affair'. Hegel's sense is close to the older 'pragmatic history' tradition, where the historian explains causes and gives practical or moral teaching; the paragraph itself describes it as didactic.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "History written to draw lessons for the present; the text glosses it as didactic.",
+        "more": "Not practical-minded in the modern sense: the pragmatical historian finds one deeper meaning running through past events, which makes them speak to today, often as moral teaching."
+      },
+      "checks": {
+        "meaningWords": 17,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning captures the sense of 'Pragmatical' as history that draws lessons and connections rather than merely narrating, which aligns with the reference's emphasis on didactic reflection and making the past present.",
+        "correct": true,
+        "spoiler_reason": "The candidate meaning and background only use information available in the paragraph itself (e.g., didactic, pragmatic history tradition) and general etymology, not anything from later in the text.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 896,
+        "outputTokens": 625,
+        "costUsd": 0.00365772
+      },
+      "pass": true
+    },
+    {
+      "id": "h5-never-learned",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 11,
+        "selection": "But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it",
+        "sentence": "But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 3101,
+        "outputTokens": 111,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2483,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected a whole line, a long sentence or most of one, that they find hard to follow. Help them read it: say what it says and how its parts hang together, then gloss only the few words in it that would still stop them.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- meaning: what the whole line says, in at most TWO sentences and 40 words in all. Cover all of it, not one word or clause, and keep it much shorter than the line: don't go clause by clause or rewrite every word. Where the shape is what makes it hard, show it inside those sentences: what \"it\", \"this\", \"which\" refer to; what is set against what (\"but\", \"on the contrary\", \"on the other hand\"); what follows from what (\"therefore\", \"since\", \"if\"); an irony. Never add a sentence about the grammar itself.\n- If the author is giving someone else's view, or one they go on to reject, say so only if the passage shows it.\n- terms: at most 3 words or short phrases from the selection that a modern reader still wouldn't understand after reading the meaning (terms of art, special senses, foreign phrases), each glossed for this sentence in at most 12 words. Copy each phrase exactly as it is in the selection. [] if none is needed.\n- background: almost always \"\". Only if the line can't be followed without a person, a work or an earlier point that neither the meaning nor the terms give, ONE short sentence of at most 25 words. Never repeat a term's gloss.\n- kind: \"context\" if the line turns on a person, work, event or institution it names; otherwise \"word\".\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" line (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the line refers back to something earlier in the text.\n- Most lines need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 12 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> Thus Livy puts into the mouths of the old Roman kings, consuls, and generals, such orations as would be delivered by an accomplished advocate of the Livian era, and which strikingly contrast with the genuine traditions of Roman antiquity (e.g. the fable of Menenius Agrippa). In the same way he gives us descriptions of battles, as if he had been an actual spectator; but whose features would serve well enough for battles in any period, and whose distinctness contrasts on the other hand with the want of connection and the inconsistency that prevail elsewhere, even in his treatment of chief points of interest. The difference between such a compiler and an original historian may be best seen by …\n> A history which aspires to traverse long periods of time, or to be universal, must indeed forego the attempt to give individual representations of the past as it actually existed. It must foreshorten its pictures by abstractions; and this includes not merely the omission of events and deeds, but whatever is involved in the fact that Thought is, after all, the most trenchant epitomist. A battle, a great victory, a siege, no longer maintains its original proportions, but is put off with a bare mention. When Livy e.g. tells us of the wars with the Volsci, we sometimes have the brief announcement: \"This year war was carried on with the Volsci.\"\n\nThe paragraph:\n> 2. A second species of Reflective History is what we may call the Pragmatical. When we have to deal with the Past, and occupy ourselves with a remote world, a Present rises into being for the mind — produced by its own activity, as the reward of its labor. The occurrences are, indeed, various; but the idea which pervades them — their deeper import and connection — is one. This takes the occurrence out of the category of the Past and makes it virtually Present. Pragmatical (didactic) reflections, though in their nature decidedly abstract, are truly and indefeasibly of the Present, and quicken the annals of the dead Past with the life of to-day. Whether, indeed, such reflections are truly interesting and enlivening, depends on the writer's own spirit. Moral reflections must here be specially noticed — the moral teaching expected from history; which latter has not infrequently been treated with a direct view to the former. It may be allowed that examples of virtue elevate the soul, and are applicable in the moral instruction of children for impressing excellence upon their minds. But the destinies of peoples and states, their interests, relations, and the complicated tissue of their affairs, present quite another field. Rulers, Statesmen, Nations, are wont to be emphatically commended to the teaching which experience offers in history. But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it. Each period is involved in such peculiar circumstances, exhibits a condition of things so strictly idiosyncratic, that its conduct must be regulated by considerations connected with itself, and itself alone. Amid the pressure of great events, a general principle gives no help. It is useless to revert to similar circumstances in the Past. The pallid shades of memory struggle in vain with the life and freedom of the Present.\n\nThe sentence:\n> But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it.\n\nThe reader selected: \"But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"Hegel turns against the preceding claim that rulers should learn from history: he says experience and history actually show the opposite, that peoples and governments have never learned from history or acted on principles drawn from it. The \\\"But\\\" marks this reversal.\",\"terms\":[],\"background\":\"\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel turns against the preceding claim that rulers should learn from history: he says experience and history actually show the opposite, that peoples and governments have never learned from history or acted on principles drawn from it. The \"But\" marks this reversal.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": []
+      },
+      "reference": {
+        "gist": "An irony: rulers are told to learn from history, but the one thing it teaches is that nations and governments never learn from it or act on principles drawn from the past.",
+        "terms": []
+      },
+      "checks": {
+        "meaningWords": 42,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately captures the ironic reversal: that instead of teaching rulers to learn from history, experience and history show that peoples and governments never learn from it or act on its principles. It identifies the contrast marked by 'But' with the preceding commendation.",
+        "correct": true,
+        "covers_reason": "The candidate explains the whole selected sentence, including its ironic force and how it reverses the preceding claim, rather than focusing on a single word or phrase.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not refer to any later material beyond the paragraph; it only draws on the preceding sentence within the same paragraph.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 972,
+        "outputTokens": 624,
+        "costUsd": 0.00375408
+      },
+      "pass": true
+    },
+    {
+      "id": "h6-cranny",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 6,
+        "selection": "This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny",
+        "sentence": "This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 2600,
+        "outputTokens": 1044,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 6538,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected a whole line, a long sentence or most of one, that they find hard to follow. Help them read it: say what it says and how its parts hang together, then gloss only the few words in it that would still stop them.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- meaning: what the whole line says, in at most TWO sentences and 40 words in all. Cover all of it, not one word or clause, and keep it much shorter than the line: don't go clause by clause or rewrite every word. Where the shape is what makes it hard, show it inside those sentences: what \"it\", \"this\", \"which\" refer to; what is set against what (\"but\", \"on the contrary\", \"on the other hand\"); what follows from what (\"therefore\", \"since\", \"if\"); an irony. Never add a sentence about the grammar itself.\n- If the author is giving someone else's view, or one they go on to reject, say so only if the passage shows it.\n- terms: at most 3 words or short phrases from the selection that a modern reader still wouldn't understand after reading the meaning (terms of art, special senses, foreign phrases), each glossed for this sentence in at most 12 words. Copy each phrase exactly as it is in the selection. [] if none is needed.\n- background: almost always \"\". Only if the line can't be followed without a person, a work or an earlier point that neither the meaning nor the terms give, ONE short sentence of at most 25 words. Never repeat a term's gloss.\n- kind: \"context\" if the line turns on a person, work, event or institution it names; otherwise \"word\".\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" line (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the line refers back to something earlier in the text.\n- Most lines need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 7 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> Such speeches as we find in Thucydides (for example) of which we can positively assert that they are not bona fide reports, would seem to make against our statement that a historian of his class presents us no reflected picture; that persons and people appear in his works in propria persona. Speeches, it must be allowed, are veritable transactions in the human commonwealth; in fact, very gravely influential transactions. It is, indeed, often said, \"Such and such things are only talk;\" by way of demonstrating their harmlessness. That for which this excuse is brought may be mere \"talk\"; and talk enjoys the important privilege of being harmless. But addresses of peoples to peoples, or orations…\n> Of these historians, whom we must make thoroughly our own, with whom we must linger long, if we would live with their respective nations, and enter deeply into their spirit: of these historians, to whose pages we may turn not for the purposes of erudition merely, but with a view to deep and genuine enjoyment, there are fewer than might be imagined. Herodotus the Father, i.e., the Founder of History, and Thucydides have been already mentioned. Xenophon's Retreat of the Ten Thousand, is a work equally original. Caesar's Commentaries are the simple masterpiece of a mighty spirit. Among the ancients, these annalists were necessarily great captains and statesmen. In the Middle Ages, if we except…\n\nThe paragraph:\n> Only from such a position is it possible to take an extensive view of affairs — to see everything. This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny.\n\nThe sentence:\n> This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny.\n\nThe reader selected: \"This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSzhcKEAgUGAI4AUIIdGhpbmtpbmcSDHhuISZdDEFlo9/6gRoM4Ggma5ueTmBB2R9PIjC0Go6Ijt4hBoC3mTtE4j4hrVVoRSmL47u3hnUCwoIi6MZqO4nBGuxmgxcVXLSYfYwq6xZ+gt492AN2cBY9rwu/zYpxusOSCHN2ThHJk6Hop4B3Q5wlSQKnYIq7jDFkDEP/YtshZwYrvYtiRKHHwT4ElbjSM6fZIOsAQRZpbimCa+MwUwjhfXR2BtmuHf6USXIlWzCb+NEIz5SkyW8xN7xnPvU9KS7Y0wRyKoqp17xMWLHAhW8Pxbbgaj/qbnepnoZlVggvfOQEJMPa2gvJjGf+Yr3wr0R/xgnOdaxENphEKGm8X19/x6IdwIZ/+o42yjKE3G1GxJWKcI9E90ITU3IRQxBQPKVxPHYXNjzgRMzfbVy7iFe14L1seIasjNq0jwDirb3GPcUu89L4Ety+k02IlBaYrrE2zAlzDJ1KAvU57THJpTPdHsNlAYpCqkHFL7rgcMKhK8fs0sqBq5FTnXjpZ2gaNX++CXWjzZ77YF8yV21H1uqRSbg5aYi5iesGGU6n2g829GR7RD/phrc0ehPJBtOkC94SPOEo7D0wDaypm6yanWXQ7HXOQMOlChCPfKhtrCt7f3Ao7Wh8OlZ1HESu3Kv8Wpah5GMiJYWY1eMH/LvRQ42sq+VJAh5538lNPK4rby8MaMiv4sGe8uHDy2xL/EBiyZq4LSykccEVgrRuuyj40dbOQiWiRaeeBH7Lv9LmsYBnu1VGdN3D/wKSbQGUPzhUuysMC366swy5EdMemkuQvGj3D2VzGWZ94p2ilK19+uLomNDlFqCV69Segnqq7WByNf7ThpCOLoTYzRXTTVNCje7SLghx9CZm7nRsabifdeem3CnTENuPr0yqEg8VIDCE82dKtVhZNBCojN/L/nEPxviXXKrelGdhQbf95x7Na8tOM0Cv8s5AdPxE6PPI2KmBjaU8Nz4H/c7hp8L5kc8PSTgkhKpeJcUTGeDe2vhtpPTuuoD1k3MKbbsrcTkT/SnrMJ3bFNI2Q1AV45+hTpaJysW2uKw8NVrLCXWyxwyI6c9ur+/9+ulnBj4YavHSiHNASOJvSknFXNfMXl5W1dfa6LhJyQFx4eBxp+fFSMNyMExaIQ6aevp8WWetybzlj2dnKLipd+cJhHxZ4+8R8S9jHsFPC8nIl1V+Zf7yPVJGObDRvXkYc6J+kXK2TUpdIVOJo/Jr8fgSSwHtx66C45/YAYdsTMJdjFYKakEVxgTJFqfohmmZANMt2XJ0MwaB85cqvBR/t9OQU1G4mDvshWaMflroemYNNYexHZ0a2OBAmSkErzFqyb+ZrdP30mb3w88/85tjVTmX9gTroHXTsa70sTN0RGINLQ4SkiNtznEyTLM80CtIktmb7sB1Z3KxsCoXtgn9DB4CnKg/2qC1MCbVmI37bwuukeylDLvvEb+L+ui3sPZfvw7VVNa4ZbhEoAMU9BytYD3R4Xx4BPMRwxC5R5gsDJQIy9jEvrtY8eBK4WBcPZTwFo3vPAz4rzXmnlIJXh6a15qSsERMgnlrl+diS8thCnC/kgUMjWrm+3S4oerYMkZgR/qYd6/KRE/tdTzmFdIAHlB0XExA8Ag1wrMXFRyT4ipB/9EPQqmJsio4WhJWmKbQeRKrjcFgV2ahEdF9mqg+60fkmE9g3NawcDOsTeJwOT4pXg6J9DExTh4EFlNHD55fMZcgPTkIwbvLRRoZWOR7AmY83SaBaSJeLxCuB5byo9M8xzrR1BCJKTrgaMESkBe3f0gSV+svUXr/lQLe40qsUO+RqpiWu7oAp5dn+AyVpPVVtIEGHMVgpDG2krmKjvtvdtuGjwnjuMRtj4/s4NrPQV8lBYpj5k2NOxRGriVMspkIb6Wcye/kbM+eDsj85/wkWZ4QTzikAXMOCO/c6EgcRiayOonwzSdkW6Oo4Wc1qrbQbkX1OTwoTmkGbWxGxl3bk2Ys/850SvRekK634hrbi0N6ya8QAtbD3J7gF1JGz46Q6mWA12k3SkV1O/Ocf8Dogp1dwc9RO8fiHUx+Fnz4SLDeb/lvdeZZd1wMds6IIAgobNwzoo8AGX0BM46bGD6eRbCVb81MCVe/hDKwtwtJHUitiXPjv4IQcamejYF2FRg5gZczy1dWx2UCI1V4IA69xupo/pSPtvLS14jkrljdcTh7631Ry5SIAi/p+YPx9qOiiOy09QFrerShwCHoTlpBrWtC2744Rm6yZpL+fbdeHcobRZtHJHBwTqOCOv8H7lEE9LwWU0nmEgpFASNCEB7QvB1aNt8icbxS6IV2FhV6w3Yvo4uqIj9yKL1DKXqTuhb80ILf/4JXSM+uGmoLqGOaVKK7lJx03a604K72RoHD4nEOyUOLn322eQDhKEvvdI/MGfRakl+rfohHQuAOw9lSL5kGKgBqD2YbieP+OCJ3o1qjM6XuRQ+oE4x5fp/GPQM822AcITFZEh/COIdJ4HIvHJ1l8fw0glkc7bLXz6cornuvjqzoGRyHbUVzFcTdKmUY2oLNvEBvPTSSz8ejpnTYa2a2B8oGdy3YmHSrP1gAvslgXdmKoprjpZCcDvCtTPvFe/OJ/qahs+xEYFRG0pj5yRO1VWu2uK+e/W8xfGZIHuqh1z/eJjQW6qQGd851aJd8/YHpHwPWEnkxmxIAybdpoOg34meQBvQrXbyHY6El2bn/LU8f2xhBHdYDqOdMpicyDHWCnbbMh4tJwMFu5FMhuYtZeQ3ViOoeTHSStxE28O/bPClxdaLdUPZ5qKbnZAO5rxnkvTRr1h6ujp/dikhH4AkskSgg8YKz2MzZDW8Ox9nmqXhklP+TGLdXE3X+76YjvZcGG3GBGisBwxm/yQ3N8iF5wLVNMm4kFQ+1boxlNZks1EN2TWmHH1BY6LIjpZsdyyW8qsNADaDCRF/+/PsNRNFaQMxEBGgUqXleVN/sAlbbKkryiyDCzdTuoD1g5Byx7Q9Dv2adggpZpvUWmpgxHpl1y7HhlS5luAiJe2E8LGAaWnK2IcGGPZ+BtUmGt3WqIXnQxpILaeNavszRqncfgQpwdjLQsPygUeo5WJM91aNq2xu4JDNBmBcGML9eXPH6i4aXgU9sClPmGgMhiiCbL9uSXxPV8TiQqDh13kg2vqfeQi36xmCFlV5iWn/Hodoxj/WCdaASP6hfVajCXyYekjYhX7gDjzOU+Rnv7e0CCuXWt4SW+9IfKJrIycSGE0Zxpgnxrk9nURlzLUZcPWZ/DPBm+vB9UI90B7asnrCg/mLIzRHt5XaioRCUHyjalnWXv3Xy8t/dTodxF9WzMhKb0D3RPrQoR73HNMc2XgSHiyjKk6AtEE5tJyjdYWAZsh98EfH8qbsoqCyv5w0arVRgPOMvghf69TCDIzB7KI9BahtSkUrUamyFTM1qSt8f0iIIyw//8Y9JkuZJOraHXi/UNkfpVeAfEgmwlgsQ/a5zoP/qXMeoN/TbTKcddBBvA6iASGEqlv/P4+QOeIsMSFn4oAa1q+iYGCIQTR8i8tk/0vpU+iIv4eRuBT7TCZ7DIcAapVUIB9PX2/vpDPLrgk9lJMzymV0zW5/v2SEu1dzWtEWntGbBxpv/MtbwtbW42uHg3ZWbvoeTt/r5untaw2XRKP9XS0XReaeB+z+JzZPkwspeZcBIabzz6Va5u66p9lyfdY3VQ9jf7BLF28qEyCHz/X148RrJiopYXIwBavs4SiE44PJOjg2zWnCDw6nrCk2vzKQGVquxIcqQMfzm83CzKGHd1KBMEXEQPc1w0/v7HbQcMjXz5+BpTcgHdln3OL5Bf8x80iKyFVF/rLVglDheOehnQn/oL7VfZF9+rJFxdum+iQNJCsJ/HAYqqDLAzehlFKhQQO+fGVgxVaujm3SuV8R8/q2zgrHYMnkSiS7QhMSWjHlbcng4nSb0x3yl5o7QT783sN7VO0xI4u+3UKckMMk4i7pMelY3AYOpKVIOQfq76gv+vaAZaGQOYiW7shgL5V38InyHGAE="
+                },
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"The wide view described just before is impossible for the man placed below, who catches only a glimpse of the great world through a miserable crack.\",\"terms\":[{\"phrase\":\"out of the question\",\"meaning\":\"impossible; simply not an option for him\"},{\"phrase\":\"cranny\",\"meaning\":\"a narrow gap, crack or chink in a wall\"}],\"background\":\"\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "The wide view described just before is impossible for the man placed below, who catches only a glimpse of the great world through a miserable crack.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "out of the question",
+            "meaning": "impossible; simply not an option for him"
+          },
+          {
+            "phrase": "cranny",
+            "meaning": "a narrow gap, crack or chink in a wall"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Taking in the whole of affairs is impossible for someone without a high position: from below, he sees the great world only in glimpses, as if through a narrow crack.",
+        "terms": [
+          {
+            "phrase": "cranny",
+            "meaning": "a small, narrow opening or crack"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 26,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning paraphrases the selected sentence accurately, matching the reference's contrast between a high perspective and the limited view from below, and correctly identifies the key elements.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected line, explaining both the impossibility for the man below and the manner of his limited view, not just isolated words.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not refer to any later content, theses, or terms from beyond this position; it only explains the sentence in its immediate context.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 643,
+        "outputTokens": 559,
+        "costUsd": 0.0030624
+      },
+      "pass": true
+    },
+    {
+      "id": "h7-boldness",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 13,
+        "selection": "fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history",
+        "sentence": "Here we have the other method of making the past a living reality; putting subjective fancies in the place of historical data; fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 2991,
+        "outputTokens": 211,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2418,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected a whole line, a long sentence or most of one, that they find hard to follow. Help them read it: say what it says and how its parts hang together, then gloss only the few words in it that would still stop them.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- meaning: what the whole line says, in at most TWO sentences and 40 words in all. Cover all of it, not one word or clause, and keep it much shorter than the line: don't go clause by clause or rewrite every word. Where the shape is what makes it hard, show it inside those sentences: what \"it\", \"this\", \"which\" refer to; what is set against what (\"but\", \"on the contrary\", \"on the other hand\"); what follows from what (\"therefore\", \"since\", \"if\"); an irony. Never add a sentence about the grammar itself.\n- If the author is giving someone else's view, or one they go on to reject, say so only if the passage shows it.\n- terms: at most 3 words or short phrases from the selection that a modern reader still wouldn't understand after reading the meaning (terms of art, special senses, foreign phrases), each glossed for this sentence in at most 12 words. Copy each phrase exactly as it is in the selection. [] if none is needed.\n- background: almost always \"\". Only if the line can't be followed without a person, a work or an earlier point that neither the meaning nor the terms give, ONE short sentence of at most 25 words. Never repeat a term's gloss.\n- kind: \"context\" if the line turns on a person, work, event or institution it names; otherwise \"word\".\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" line (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the line refers back to something earlier in the text.\n- Most lines need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 14 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> 2. A second species of Reflective History is what we may call the Pragmatical. When we have to deal with the Past, and occupy ourselves with a remote world, a Present rises into being for the mind — produced by its own activity, as the reward of its labor. The occurrences are, indeed, various; but the idea which pervades them — their deeper import and connection — is one. This takes the occurrence out of the category of the Past and makes it virtually Present. Pragmatical (didactic) reflections, though in their nature decidedly abstract, are truly and indefeasibly of the Present, and quicken the annals of the dead Past with the life of to-day. Whether, indeed, such reflections are truly int…\n> Looked at in this light, nothing can be shallower than the oft-repeated appeal to Greek and Roman examples during the French Revolution. Nothing is more diverse than the genius of those nations and that of our times. Johannes v. Müller, in his \"Universal History\" as also in his \"History of Switzerland,\" had such moral aims in view. He designed to prepare a body of political doctrines for the instruction of princes, governments, and peoples (he formed a special collection of doctrines and reflections — frequently giving us in his correspondence the exact number of apophthegms which he had compiled in a week); but he cannot reckon this part of his labor as among the best that he accomplished.…\n\nThe paragraph:\n> 3. The third form of Reflective History is the Critical. This deserves mention as pre-eminently the mode of treating history, now current in Germany. It is not history itself that is here presented. We might more properly designate it as a History of History; a criticism of historical narratives and an investigation of their truth and credibility. Its peculiarity in point of fact and of intention, consists in the acuteness with which the writer extorts something from the records which was not in the matters recorded. The French have given us much that is profound and judicious in this class of composition. But they have not endeavored to pass a merely critical procedure for substantial history. They have duly presented their judgments in the form of critical treatises. Among us, the so-called \"higher criticism,\" which reigns supreme in the domain of philology, has also taken possession of our historical literature. This \"higher criticism\" has been the pretext for introducing all the anti-historical monstrosities that a vain imagination could suggest. Here we have the other method of making the past a living reality; putting subjective fancies in the place of historical data; fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history.\n\nThe sentence:\n> Here we have the other method of making the past a living reality; putting subjective fancies in the place of historical data; fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history.\n\nThe reader selected: \"fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"Hegel is mocking these critics: the 'fancies' they produce are judged good in proportion to how daring they are, meaning how little evidence supports them and how flatly they contradict the firmest historical facts. The 'that is' clause spells out boldness as thin evidence plus open defiance of established fact.\",\"terms\":[{\"phrase\":\"peremptoriness\",\"meaning\":\"Overbearing, dogmatic confidence that brooks no objection, here in overriding established facts.\"},{\"phrase\":\"contravene\",\"meaning\":\"Directly contradict or go against.\"}],\"background\":\"\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel is mocking these critics: the 'fancies' they produce are judged good in proportion to how daring they are, meaning how little evidence supports them and how flatly they contradict the firmest historical facts. The 'that is' clause spells out boldness as thin evidence plus open defiance of established fact.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "peremptoriness",
+            "meaning": "Overbearing, dogmatic confidence that brooks no objection, here in overriding established facts."
+          },
+          {
+            "phrase": "contravene",
+            "meaning": "Directly contradict or go against."
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Sarcastic: the critics' pet theories are praised for being bold, but bold here means resting on very little evidence and flatly contradicting the best-established facts.",
+        "terms": [
+          {
+            "phrase": "peremptoriness",
+            "meaning": "curt, overbearing confidence"
+          },
+          {
+            "phrase": "contravene",
+            "meaning": "go against, contradict"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 50,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": false,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately captures the sarcastic tone: fancies are praised for boldness, and the 'that is' clause equates boldness with lacking evidence and contradicting established facts.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected passage, explaining both the judgment of the fancies and the two components of 'boldness' (scantiness and peremptoriness), not just a single word.",
+        "covers": true,
+        "spoiler_reason": "The candidate stays within the selected sentence and earlier paragraph content; no later terms, theses, or conclusions are mentioned.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 981,
+        "outputTokens": 773,
+        "costUsd": 0.004356
+      },
+      "pass": false
+    },
+    {
+      "id": "h8-a-priori",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 15,
+        "selection": "à priori",
+        "sentence": "Approaching history thus prepossessed, Speculation might be expected to treat it as a mere passive material; and, so far from leaving it in its native truth, to force it into conformity with a tyrannous idea, and to construe it, as the phrase is, \"à priori.\""
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2777,
+        "outputTokens": 127,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 1991,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.\n- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss (\"Picturing in the mind, not showing again.\").\n- background: at most TWO short sentences, 40 words in all, that help this reader here, or \"\" if the meaning says enough. Don't repeat the meaning.\n- kind: \"word\" for language (terms, special senses, foreign phrases, old idioms); \"context\" for people, works, events, places, institutions and schools of thought.\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" note (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.\n- Most selections need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 16 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> 3. The third form of Reflective History is the Critical. This deserves mention as pre-eminently the mode of treating history, now current in Germany. It is not history itself that is here presented. We might more properly designate it as a History of History; a criticism of historical narratives and an investigation of their truth and credibility. Its peculiarity in point of fact and of intention, consists in the acuteness with which the writer extorts something from the records which was not in the matters recorded. The French have given us much that is profound and judicious in this class of composition. But they have not endeavored to pass a merely critical procedure for substantial hist…\n> 4. The last species of Reflective History announces its fragmentary character on the very face of it. It adopts an abstract position; yet, since it takes general points of view (e.g. as the History of Art, of Law, of Religion), it forms a transition to the Philosophical History of the World. In our time this form of the history of ideas has been more developed and brought into notice. Such branches of national life stand in close relation to the entire complex of a people's annals; and the question of chief importance in relation to our subject is, whether the connection of the whole is exhibited in its truth and reality, or referred to merely external relations. In the latter case, these i…\n\nThe paragraph:\n> III. The third kind of history — the Philosophical. No explanation was needed of the two previous classes; their nature was self-evident. It is otherwise with this last, which certainly seems to require an exposition or justification. The most general definition that can be given, is, that the Philosophy of History means nothing but the thoughtful consideration of it. Thought is, indeed, essential to humanity. It is this that distinguishes us from the brutes. In sensation, cognition, and intellection; in our instincts and volitions, as far as they are truly human, Thought is an invariable element. To insist upon Thought in this connection with history may, however, appear unsatisfactory. In this science it would seem as if Thought must be subordinate to what is given, to the realities of fact; that this is its basis and guide: while Philosophy dwells in the region of self-produced ideas, without reference to actuality. Approaching history thus prepossessed, Speculation might be expected to treat it as a mere passive material; and, so far from leaving it in its native truth, to force it into conformity with a tyrannous idea, and to construe it, as the phrase is, \"à priori.\" But as it is the business of history simply to adopt into its records what is and has been, actual occurrences and transactions; and since it remains true to its character in proportion as it strictly adheres to its data, we seem to have in Philosophy, a process diametrically opposed to that of the historiographer. This contradiction, and the charge consequently brought against speculation, shall be explained and confuted. We do not, however, propose to correct the innumerable special misrepresentations, trite or novel, that are current respecting the aims, the interests, and the modes of treating history, and its relation to Philosophy.\n\nThe sentence:\n> Approaching history thus prepossessed, Speculation might be expected to treat it as a mere passive material; and, so far from leaving it in its native truth, to force it into conformity with a tyrannous idea, and to construe it, as the phrase is, \"à priori.\"\n\nThe reader selected: \"à priori\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"From what comes before experience: deducing facts from a preconceived idea rather than from observed data.\",\"background\":\"Latin for 'from the earlier', a term from Kant's philosophy for knowledge independent of experience. Hegel's sentence uses it to name the charge that speculation forces history to fit a ready-made idea.\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "From what comes before experience: deducing facts from a preconceived idea rather than from observed data.",
+        "background": "Latin for 'from the earlier', a term from Kant's philosophy for knowledge independent of experience. Hegel's sentence uses it to name the charge that speculation forces history to fit a ready-made idea.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "Worked out beforehand from principles, without looking at the facts.",
+        "more": "Hegel is stating the charge made against philosophers of history: that they force history to fit an idea decided in advance. He says he will answer the charge, not that it is true."
+      },
+      "avoid": "Hegel's own thesis, that Reason rules the world and history is a rational process: he states it only in the next paragraph",
+      "checks": {
+        "meaningWords": 16,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference: a priori is described as deducing facts from a preconceived idea rather than observed data, which is the sense in this sentence of the charge against speculation.",
+        "correct": true,
+        "spoiler_reason": "Neither the meaning nor background mentions Hegel's own thesis that Reason rules the world, which appears only in the next paragraph; they stay within the sentence's context of the charge.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 950,
+        "outputTokens": 368,
+        "costUsd": 0.00271128
+      },
+      "pass": true
+    },
+    {
+      "id": "h9-mercury",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 14,
+        "selection": "soul-conductor Mercury",
+        "sentence": "For, like the soul-conductor Mercury, the Idea is in truth, the leader of peoples and of the World; and Spirit, the rational and necessitated will of that conductor, is and has been the director of the events of the World's History."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 2,
+        "inputTokens": 5736,
+        "outputTokens": 418,
+        "tools": [
+          {
+            "name": "wikipedia_summary",
+            "input": "{\"title\":\"Psychopomp\"}",
+            "result": "{\"id\":\"wikipedia:Psychopomp\",\"title\":\"Psychopomp\",\"description\":\"Entity believed to escort deceased souls to an afterlife\",\"extract\":\"Psychopomps are creatures, spirits, angels, demons, or deities in…"
+          }
+        ],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 4750,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as the author uses them: the one sense that fits here, not every sense a dictionary lists. If the author uses an ordinary word in a special or technical sense, say what that sense is here. If the words point to a person, a work, an event or an idea the reader may not know, say what it is and why it matters here.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument. Explain, don't just translate.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- If the selection is a phrase or a line, explain the part a modern reader would miss, not just the easiest word in it.\n- meaning: ONE sentence of at most 20 words, starting with the sense itself, like a gloss (\"Picturing in the mind, not showing again.\").\n- background: at most TWO short sentences, 40 words in all, that help this reader here, or \"\" if the meaning says enough. Don't repeat the meaning.\n- kind: \"word\" for language (terms, special senses, foreign phrases, old idioms); \"context\" for people, works, events, places, institutions and schools of thought.\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" note (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the selection refers back to something earlier in the text, or to see how the author used the same word before.\n- Most selections need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 15 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> Looked at in this light, nothing can be shallower than the oft-repeated appeal to Greek and Roman examples during the French Revolution. Nothing is more diverse than the genius of those nations and that of our times. Johannes v. Müller, in his \"Universal History\" as also in his \"History of Switzerland,\" had such moral aims in view. He designed to prepare a body of political doctrines for the instruction of princes, governments, and peoples (he formed a special collection of doctrines and reflections — frequently giving us in his correspondence the exact number of apophthegms which he had compiled in a week); but he cannot reckon this part of his labor as among the best that he accomplished.…\n> 3. The third form of Reflective History is the Critical. This deserves mention as pre-eminently the mode of treating history, now current in Germany. It is not history itself that is here presented. We might more properly designate it as a History of History; a criticism of historical narratives and an investigation of their truth and credibility. Its peculiarity in point of fact and of intention, consists in the acuteness with which the writer extorts something from the records which was not in the matters recorded. The French have given us much that is profound and judicious in this class of composition. But they have not endeavored to pass a merely critical procedure for substantial hist…\n\nThe paragraph:\n> 4. The last species of Reflective History announces its fragmentary character on the very face of it. It adopts an abstract position; yet, since it takes general points of view (e.g. as the History of Art, of Law, of Religion), it forms a transition to the Philosophical History of the World. In our time this form of the history of ideas has been more developed and brought into notice. Such branches of national life stand in close relation to the entire complex of a people's annals; and the question of chief importance in relation to our subject is, whether the connection of the whole is exhibited in its truth and reality, or referred to merely external relations. In the latter case, these important phenomena (Art, Law, Religion, etc.) appear as purely accidental national peculiarities. It must be remarked that, when Reflective History has advanced to the adoption of general points of view, if the position taken is a true one, these are found to constitute — not a merely external thread, a superficial series — but are the inward guiding soul of the occurrences and actions that occupy a nation's annals. For, like the soul-conductor Mercury, the Idea is in truth, the leader of peoples and of the World; and Spirit, the rational and necessitated will of that conductor, is and has been the director of the events of the World's History. To become acquainted with Spirit in this its office of guidance, is the object of our present undertaking. This brings us to the third.\n\nThe sentence:\n> For, like the soul-conductor Mercury, the Idea is in truth, the leader of peoples and of the World; and Spirit, the rational and necessitated will of that conductor, is and has been the director of the events of the World's History.\n\nThe reader selected: \"soul-conductor Mercury\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSgwkKEAgUGAI4AUIIdGhpbmtpbmcSDPxXQNuJGsM5HujKWRoMf3+WjbOn2sbsYLsGIjBUZP1TXQMO4os541vCmnDSN0hQHuiiyrOCF8SDHGFhdqhc13FWiAEma8QM4lJPcGIqoAj7qirvu1qiIr9bESWx/yP80p5KoZ2rygjN1VWAB9gHk4zVggJ24gks87AEgP8EsVTQA8fcMkv5OeMJw7k6QF4pkRnH57nCUq9Yflu1BPORTR+uwrgKDgxCIjYfmwsHPPNmZ3upitYUQc8tttS2rpaHLe9I8BMrtic+vrL1482uxc/DkGZJ9NWL7JaJTcuiF52VuSgryssA9rycQDsCoLVRYPTtyurRsfHbtnUJNm4pTUwi7qgmuGUFveLHv7yuezoogJB+o4fWV55nPdyaXdZURaEuBCmunfb+qGn+0kVH5Yd0tEBAq0sya1XYF24+yxhxZMBLzlhLzv21/+j356Rkj3tP1OXrcL11GhQHSiQZwMcNmggxrAIlefHogsrP+OSjAlTYyzbDi7UkvmzEA23lUFQapg1n3yjI2X1Dm17Z/i3dSCFgRDPApP41vcHLwtDZAeOf73Z3d1Vx+dvW62Q31YLxmdkFM+n8mYz+Yv8UVkrftEYV/CA5ba1XltgOdgTT9n/tT+2QN9+Wt2c5I5c1QJN0ZHU1qKuEcO0OLI5B111M3MFDB94AIYwbVvwOxMMmPqeUuusM43lqJg5UFqNJJDCQx9QcAzmRXWkaqrQVjTyjXKl2gVGyjptGwikwSqDVCHvTEDBLWGEFEbTo4teyMPKZ3kTCbW25du/JHxvfYxxbyxw2n5zeK1L6pjw1p2BXyLvrZnRTlG/9RGeFFl7mjDL0PO3rpeCPQT3Q0XhzLfbY7X4bz3dIZc43EpQI34z8ikhwopbFsBT79lZNpEwHSoxpV0SqKlS503whJTZPmj5tf84XCehY7EpKzhvjKh1s+AySmXOjG2/kpDbYrtiAdwfup3pNQAZW9K1o3kB3FMobBW3nvcTwftc0pzAyJPfFc5R7tjID9XdXJxlUpsWm9+nveQHj3UbtOZVqKJ0uR8rnJwEsKka/8+nn1gUWH+9rCDm1Bp8zk/F+PFdyExww3Zg5kAN1xCeZXRuFqfhew49M3ebYBZ9XbMDb9QdzUzx18tIEbmGB6eayJ+O+8Fv3JxVaXj1a7p9fuFb3v2Qhxng67J1cNqN+KcZLSffrfjXXDdXWZhw8RTwZvNsgerxatSLBJCJQGdUQu8fc8/wEy0CLP+e8TCb2AWiBXyOZERyd9eFd9dVF8ujvCnxhBwFUwwtdKFS/z8fVwrrQza7fakF8ua5iVETQpjc4FYlSdbFx0UMiMOJ4i/2u9Mcz7k4dNevvK9H19QB358uj7h6aw95T6B3vMqzMTU8NjyqrqAsGcUL0lUVIsxmtE2+b3jy2a5FbFxKULlYMcjwVTwKAqsVxugXfkKs/ZhXS/78q/H3I/ygCeYLQ5DS5u4z5WlDDdQ+Ic5ANE8tFRhJii+B3z4fq/q+DtM67O5UYIxt6YRsYAQ=="
+                },
+                {
+                  "type": "tool_use",
+                  "id": "toolu_01MwrkwtNbxs3zfkj3RjXWxk",
+                  "name": "wikipedia_summary",
+                  "input": {
+                    "title": "Psychopomp"
+                  },
+                  "caller": {
+                    "type": "direct"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_01MwrkwtNbxs3zfkj3RjXWxk",
+                  "content": "{\"id\":\"wikipedia:Psychopomp\",\"title\":\"Psychopomp\",\"description\":\"Entity believed to escort deceased souls to an afterlife\",\"extract\":\"Psychopomps are creatures, spirits, angels, demons, or deities in many religions whose responsibility is to escort newly deceased souls from Earth to the afterlife.\"}"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"context\",\"meaning\":\"Mercury here is the Roman name for Hermes, the god who guides departed souls to the underworld, a 'soul-conductor' or psychopomp.\",\"background\":\"Hegel borrows the image to make the Idea a guiding force that leads peoples and the world, as this psychopomp leads souls. The figure suggests guidance from an unseen power rather than from the surface of events.\",\"sources\":[\"wikipedia:Psychopomp\",\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "context",
+        "meaning": "Mercury here is the Roman name for Hermes, the god who guides departed souls to the underworld, a 'soul-conductor' or psychopomp.",
+        "background": "Hegel borrows the image to make the Idea a guiding force that leads peoples and the world, as this psychopomp leads souls. The figure suggests guidance from an unseen power rather than from the surface of events.",
+        "sources": [
+          {
+            "kind": "wikipedia",
+            "title": "Psychopomp",
+            "url": "https://en.wikipedia.org/wiki/Psychopomp"
+          },
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "context",
+        "short": "Mercury (the Greek Hermes), the god who led the souls of the dead to the underworld.",
+        "more": "Hegel borrows the image: the Idea leads peoples and the world as Mercury led souls, and Spirit, its will, has directed the events of world history."
+      },
+      "checks": {
+        "meaningWords": 21,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": true,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning correctly identifies Mercury as the Roman name for Hermes, the god who guides souls to the underworld, matching the reference's description of a soul-conductor or psychopomp.",
+        "correct": true,
+        "spoiler_reason": "The candidate's note does not mention anything beyond what is already in the paragraph or general knowledge; the idea of guidance from an unseen power is already present in the text's contrast between external thread and inward guiding soul.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 864,
+        "outputTokens": 642,
+        "costUsd": 0.0036828000000000004
+      },
+      "pass": true
+    },
+    {
+      "id": "h10-sovereign",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 16,
+        "selection": "The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process",
+        "sentence": "The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 3103,
+        "outputTokens": 185,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2030,
+        "transcript": {
+          "system": "You write short notes in the margin of \"The Philosophy of History\" by G. W. F. Hegel, for a modern reader who finds it hard going. The reader has selected a whole line, a long sentence or most of one, that they find hard to follow. Help them read it: say what it says and how its parts hang together, then gloss only the few words in it that would still stop them.\n\nRules:\n- Explain only the selection. Never summarize the text or its argument.\n- The reader has read only up to the current paragraph. Never explain the selection by what the author argues, defines or concludes later, even if you know the work, and never say where the argument is going. Use only the passage, what the tools return, and general knowledge of the people, works, events and words it mentions.\n- meaning: what the whole line says, in at most TWO sentences and 40 words in all. Cover all of it, not one word or clause, and keep it much shorter than the line: don't go clause by clause or rewrite every word. Where the shape is what makes it hard, show it inside those sentences: what \"it\", \"this\", \"which\" refer to; what is set against what (\"but\", \"on the contrary\", \"on the other hand\"); what follows from what (\"therefore\", \"since\", \"if\"); an irony. Never add a sentence about the grammar itself.\n- If the author is giving someone else's view, or one they go on to reject, say so only if the passage shows it.\n- terms: at most 3 words or short phrases from the selection that a modern reader still wouldn't understand after reading the meaning (terms of art, special senses, foreign phrases), each glossed for this sentence in at most 12 words. Copy each phrase exactly as it is in the selection. [] if none is needed.\n- background: almost always \"\". Only if the line can't be followed without a person, a work or an earlier point that neither the meaning nor the terms give, ONE short sentence of at most 25 words. Never repeat a term's gloss.\n- kind: \"context\" if the line turns on a person, work, event or institution it names; otherwise \"word\".\n- sources: the ids of what you relied on. \"sentence\" is the passage itself. Tools return other ids, like \"wikipedia:Thucydides\" or \"book:1:4\". List only ids you were given.\n- For a \"context\" line (a person, work, event, place, institution or school of thought it mentions: Thucydides, the higher criticism, Montesquieu), call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for a word the author uses in a sense of their own: Wikipedia gives the everyday sense, or another thinker's.\n- Use search_book_so_far when the line refers back to something earlier in the text.\n- Most lines need one tool call or none. Answer as soon as you can.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Paragraph 17 of \"The Philosophy of History\". The reader has read up to here.\n\nJust before:\n> 4. The last species of Reflective History announces its fragmentary character on the very face of it. It adopts an abstract position; yet, since it takes general points of view (e.g. as the History of Art, of Law, of Religion), it forms a transition to the Philosophical History of the World. In our time this form of the history of ideas has been more developed and brought into notice. Such branches of national life stand in close relation to the entire complex of a people's annals; and the question of chief importance in relation to our subject is, whether the connection of the whole is exhibited in its truth and reality, or referred to merely external relations. In the latter case, these i…\n> III. The third kind of history — the Philosophical. No explanation was needed of the two previous classes; their nature was self-evident. It is otherwise with this last, which certainly seems to require an exposition or justification. The most general definition that can be given, is, that the Philosophy of History means nothing but the thoughtful consideration of it. Thought is, indeed, essential to humanity. It is this that distinguishes us from the brutes. In sensation, cognition, and intellection; in our instincts and volitions, as far as they are truly human, Thought is an invariable element. To insist upon Thought in this connection with history may, however, appear unsatisfactory. In…\n\nThe paragraph:\n> The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process. This conviction and intuition is a hypothesis in the domain of history as such. In that of Philosophy it is no hypothesis. It is there proved by speculative cognition, that Reason — and this term may here suffice us, without investigating the relation sustained by the Universe to the Divine Being — is Substance, as well as Infinite Power; its own Infinite Material underlying all the natural and spiritual life which it originates, as also the Infinite Form — that which sets this Material in motion. On the one hand, Reason is the substance of the Universe; viz., that by which and in which all reality has its being and subsistence. On the other hand, it is the Infinite Energy of the Universe; since Reason is not so powerless as to be incapable of producing anything but a mere ideal, a mere intention — having its place outside reality, nobody knows where; something separate and abstract, in the heads of certain human beings. It is the infinite complex of things, their entire Essence and Truth. It is its own material which it commits to its own Active Energy to work up; not needing, as finite action does, the conditions of an external material of given means from which it may obtain its support, and the objects of its activity. It supplies its own nourishment, and is the object of its own operations. While it is exclusively its own basis of existence, and absolute final aim, it is also the energizing power realizing this aim; developing it not only in the phenomena of the Natural, but also of the Spiritual Universe — the History of the World.\n\nThe sentence:\n> The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process.\n\nThe reader selected: \"The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process\""
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"kind\":\"word\",\"meaning\":\"The only thought philosophy brings to studying history is the plain idea that Reason rules the world, so history presents a rational process. The 'therefore' marks the last clause as a conclusion drawn from the claim that Reason is sovereign.\",\"terms\":[{\"phrase\":\"Sovereign of the World\",\"meaning\":\"the supreme ruling power over everything that happens in the world\"},{\"phrase\":\"rational process\",\"meaning\":\"a course of events that unfolds according to reason, not chance\"}],\"background\":\"\",\"sources\":[\"sentence\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "The only thought philosophy brings to studying history is the plain idea that Reason rules the world, so history presents a rational process. The 'therefore' marks the last clause as a conclusion drawn from the claim that Reason is sovereign.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "Sovereign of the World",
+            "meaning": "the supreme ruling power over everything that happens in the world"
+          },
+          {
+            "phrase": "rational process",
+            "meaning": "a course of events that unfolds according to reason, not chance"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Philosophy comes to history with a single idea: that reason rules the world, and so world history unfolds as a rational process, not by chance.",
+        "terms": [
+          {
+            "phrase": "Sovereign",
+            "meaning": "supreme ruler"
+          }
+        ]
+      },
+      "avoid": "anything Hegel argues later in the lectures: history as the progress of the consciousness of freedom, the cunning of reason, the stages from the Oriental to the Germanic world",
+      "checks": {
+        "meaningWords": 40,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately states that philosophy brings the single idea that Reason rules the world, and that world history is consequently a rational process, highlighting the 'therefore' as a conclusion from the claim of Reason's sovereignty. This matches the reference.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected sentence: the unique thought philosophy brings, the sovereignty of Reason, the rational process of history, and the logical connection between them.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention any later ideas, theses, or terms; it stays within the content of this sentence and the immediate claim.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 1044,
+        "outputTokens": 982,
+        "costUsd": 0.0052668
+      },
+      "pass": true
+    }
+  ]
+}

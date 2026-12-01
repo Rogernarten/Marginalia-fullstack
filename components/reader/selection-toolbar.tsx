@@ -27,10 +27,13 @@ export function SelectionToolbar({
   chapter,
   onExplain,
   onLookUp,
+  explainOnly = false,
 }: {
   chapter: number;
   onExplain: (selection: Selected, el: HTMLElement) => void;
-  onLookUp: (selection: Selected, el: HTMLElement) => void;
+  onLookUp?: (selection: Selected, el: HTMLElement) => void;
+  /** A pasted text (/paste): AI explain only, since Save and Wiki lookup belong to the book. */
+  explainOnly?: boolean;
 }) {
   const router = useRouter();
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -68,7 +71,7 @@ export function SelectionToolbar({
   }, [chapter]);
 
   if (!picked) return null;
-  const short = picked.text.length <= SHORT_MAX;
+  const short = !explainOnly && picked.text.length <= SHORT_MAX;
   const selection = { text: picked.text, paragraph: picked.paragraph };
 
   function act(run: (paragraphEl: HTMLElement) => void) {
@@ -92,7 +95,7 @@ export function SelectionToolbar({
       style={{ top: picked.top, left: picked.left }}
     >
       <Button onClick={() => act((el) => onExplain(selection, el))}>AI explain</Button>
-      {short && (
+      {short && onLookUp && (
         <Button variant="secondary" onClick={() => act((el) => onLookUp(selection, el))}>
           Wiki lookup
         </Button>
