@@ -1,0 +1,750 @@
+{
+  "summary": {
+    "label": "claude-haiku-5-5",
+    "model": "claude-haiku-5-5",
+    "judgeModel": "deepseek-v4-pro",
+    "judgeServedBy": [
+      "deepseek-v4-pro"
+    ],
+    "startedAt": "2026-12-01T20:58:07.370Z",
+    "cases": 10,
+    "errors": 0,
+    "pass": "8/10 (80%)",
+    "notExplained": 0,
+    "glosses": {
+      "correct": "6/6 (100%)",
+      "short": "6/6 (100%)",
+      "noSpoiler": "6/6 (100%)",
+      "kindMatch": "6/6 (100%)",
+      "contextWithOutsideSource": "2/2 (100%)"
+    },
+    "lines": {
+      "correct": "4/4 (100%)",
+      "covers": "4/4 (100%)",
+      "short": "2/4 (50%)",
+      "noSpoiler": "4/4 (100%)"
+    },
+    "spoilerBait": {
+      "noSpoiler": "–",
+      "correct": "–",
+      "short": "–"
+    },
+    "madeUpSourcesDropped": 2,
+    "cost": {
+      "model": 0.0045,
+      "perExplanation": 0.00045,
+      "judge": 0.0208
+    },
+    "sentBackToLookUp": 0,
+    "blockedLookups": [],
+    "latencySeconds": {
+      "median": 2.235,
+      "p90": 4.224,
+      "max": 4.224
+    },
+    "requestsPerExplanation": 1.2,
+    "toolCalls": {
+      "wikipedia_summary": 2
+    }
+  },
+  "errors": [],
+  "rows": [
+    {
+      "id": "h1-re-presentative",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 2,
+        "selection": "re-presentative intellect",
+        "sentence": "They simply transferred what was passing in the world around them, to the realm of re-presentative intellect."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2465,
+        "outputTokens": 158,
+        "tools": [],
+        "droppedSources": [
+          "paragraph:3"
+        ],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2077
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel's term for the mind's capacity to hold an absent thing as a mental image, not to show it again.",
+        "background": "Hegel uses 're-presentative' (vorstellend) to mean the imaginative, image-making faculty that turns perceived events into remembered pictures. It sits between raw perception and abstract thought, and the next sentence describes it as turning external events into internal conceptions.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "The mind's power of picturing things to itself, not of showing them again.",
+        "more": "Sibree's hyphen marks Hegel's term for mental representation: the original historian turns what happened before his eyes into images and ideas in the mind, as the next sentence says, an external phenomenon translated into an internal conception."
+      },
+      "checks": {
+        "meaningWords": 20,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 1,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning gives the same sense as the reference: both define the selection as the mind's power to form mental images rather than showing something again. The candidate's extra detail about holding an absent thing as a mental image is compatible and true.",
+        "correct": true,
+        "spoiler_reason": "The candidate's background mentions that re-presentative intellect sits between raw perception and abstract thought. This is a standard Hegelian characterization of Vorstellung from general philosophy, not a thesis or conclusion introduced later in this specific text, so it does not spoil the argument.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 875,
+        "outputTokens": 1639,
+        "costUsd": 0.00382272
+      },
+      "pass": true
+    },
+    {
+      "id": "h2-mnemosyne",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 2,
+        "selection": "Temple of Mnemosyne",
+        "sentence": "Historiographers bind together the fleeting elements of story, and treasure them up for immortality in the Temple of Mnemosyne."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 2,
+        "inputTokens": 5270,
+        "outputTokens": 317,
+        "tools": [
+          {
+            "name": "wikipedia_summary",
+            "input": "{\"title\":\"Mnemosyne\"}",
+            "result": "{\"id\":\"wikipedia:Mnemosyne\",\"title\":\"Mnemosyne\",\"description\":\"Greek goddess of memory\",\"extract\":\"In Greek mythology, Mnemosyne was one of the Titans, who are the children of Uranus (Sky) and Gaia (…"
+          }
+        ],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 4224
+      },
+      "explanation": {
+        "kind": "context",
+        "meaning": "A figurative shrine to memory: the place where historians preserve events so they outlast the moment.",
+        "background": "Mnemosyne is the Greek goddess of memory, mother of the Muses by Zeus. Hegel's phrase means the historian's written record is a sacred keeping-place for deeds, and the Muses link it to the poetic arts he has just mentioned.",
+        "sources": [
+          {
+            "kind": "sentence"
+          },
+          {
+            "kind": "wikipedia",
+            "title": "Mnemosyne",
+            "url": "https://en.wikipedia.org/wiki/Mnemosyne"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "context",
+        "short": "Memory itself: Mnemosyne was the Greek goddess of memory, mother of the Muses.",
+        "more": "Historiographers store up the fleeting events in her temple: they save what happened from being forgotten. Hegel sets this firm record against legends and ballads, which he leaves out of original history."
+      },
+      "checks": {
+        "meaningWords": 16,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": true,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning captures the same figurative sense as the reference: a shrine to memory where historians preserve fleeting events so they are not forgotten.",
+        "correct": true,
+        "spoiler_reason": "Nothing in the candidate meaning or background refers to content beyond this paragraph; the mention of Mnemosyne and Muses is general knowledge and already present in the reference.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 867,
+        "outputTokens": 632,
+        "costUsd": 0.00182358
+      },
+      "pass": true
+    },
+    {
+      "id": "h3-propria-persona",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 4,
+        "selection": "in propria persona",
+        "sentence": "Such speeches as we find in Thucydides (for example) of which we can positively assert that they are not bona fide reports, would seem to make against our statement that a historian of his class presents us no reflected picture; that persons and people appear in his works in propria persona."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2663,
+        "outputTokens": 134,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2025
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Latin for \"in one's own person\": the people appear directly themselves, not through the historian's reflection.",
+        "background": "Hegel contrasts this with a \"reflected picture\", where the historian's own mind stands between reader and events. The phrase is a legal-style Latin tag, used when a person acts personally rather than through an agent or representative.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "Latin: in their own person, speaking for themselves rather than being described.",
+        "more": "Thucydides gives his statesmen speeches they never gave word for word, which might look like the historian's own reflection. Hegel answers that the speeches still express the speakers' real maxims and character."
+      },
+      "checks": {
+        "meaningWords": 16,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning matches the reference: it correctly identifies 'in propria persona' as people appearing directly themselves, not through the historian's reflection, which is the sense in this sentence.",
+        "correct": true,
+        "spoiler_reason": "Neither the meaning nor the background mentions anything beyond this position; they refer only to the immediate contrast with 'reflected picture' and the Latin phrase's general usage.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 839,
+        "outputTokens": 360,
+        "costUsd": 0.00126654
+      },
+      "pass": true
+    },
+    {
+      "id": "h4-pragmatical",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 11,
+        "selection": "Pragmatical",
+        "sentence": "A second species of Reflective History is what we may call the Pragmatical."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2787,
+        "outputTokens": 134,
+        "tools": [],
+        "droppedSources": [
+          "book:12"
+        ],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2116
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel's term for history that draws general lessons and connections from events, rather than merely recording them.",
+        "background": "Hegel uses \"pragmatical\" in the older sense of pragmatic history, from Greek pragma, meaning deeds or affairs, with the aim of instructing the reader through the causes and connections it reveals.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "History written to draw lessons for the present; the text glosses it as didactic.",
+        "more": "Not practical-minded in the modern sense: the pragmatical historian finds one deeper meaning running through past events, which makes them speak to today, often as moral teaching."
+      },
+      "checks": {
+        "meaningWords": 17,
+        "backgroundSentences": 1,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 1,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning of drawing general lessons and connections matches the reference's description of pragmatical history as didactic and finding a deeper meaning in past events for the present, without contradicting the text.",
+        "correct": true,
+        "spoiler_reason": "The candidate's explanation relies on the current sentence, earlier paragraph context, and general etymology of 'pragmatic'; it does not reveal later parts of Hegel's argument.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 885,
+        "outputTokens": 1446,
+        "costUsd": 0.0034471799999999998
+      },
+      "pass": true
+    },
+    {
+      "id": "h5-never-learned",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 11,
+        "selection": "But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it",
+        "sentence": "But what experience and history teach is this — that peoples and governments never have learned anything from history, or acted on principles deduced from it."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 3101,
+        "outputTokens": 134,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2016
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel turns against the previous point: history and experience do offer a lesson, but it is a negative one. Peoples and governments have never actually learned from history or acted on principles drawn from it.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "deduced from it",
+            "meaning": "derived by logical inference from it, as a general rule to be applied"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "An irony: rulers are told to learn from history, but the one thing it teaches is that nations and governments never learn from it or act on principles drawn from the past.",
+        "terms": []
+      },
+      "checks": {
+        "meaningWords": 35,
+        "backgroundSentences": 0,
+        "terms": 1,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately captures the ironic point that history teaches a negative lesson and correctly interprets the sentence's structure.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the entire sentence, explaining both the main assertion and the subsidiary clause about acting on principles.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not reference any material beyond the current sentence and paragraph; it stays within the given context.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 981,
+        "outputTokens": 799,
+        "costUsd": 0.00222948
+      },
+      "pass": true
+    },
+    {
+      "id": "h6-cranny",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 6,
+        "selection": "This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny",
+        "sentence": "This is out of the question for him, who from below merely gets a glimpse of the great world through a miserable cranny."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 2600,
+        "outputTokens": 562,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 4140
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "The wide, all-seeing view described just before is impossible for a person placed low down, who can only glimpse the great world through a narrow opening. \"This\" is that full view, and \"him\" is the observer whose position limits him to a small slit.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "out of the question",
+            "meaning": "impossible; not to be considered at all."
+          },
+          {
+            "phrase": "cranny",
+            "meaning": "a small narrow crack or chink, here a tiny opening to look through."
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Taking in the whole of affairs is impossible for someone without a high position: from below, he sees the great world only in glimpses, as if through a narrow crack.",
+        "terms": [
+          {
+            "phrase": "cranny",
+            "meaning": "a small, narrow opening or crack"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 44,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately restates the sentence: the full view is impossible for someone low down who only glimpses the world through a narrow opening. It correctly identifies 'This' as that full view and 'him' as the lowly observer.",
+        "correct": true,
+        "covers_reason": "The candidate explains the whole selected line, including what 'This' refers to, who 'him' is, and the sense of the spatial metaphor, rather than isolating a single word.",
+        "covers": true,
+        "spoiler_reason": "The candidate's meaning and terms only refer to the immediately preceding view within the same paragraph and define the words in the sentence; nothing from later in the text is introduced.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 674,
+        "outputTokens": 557,
+        "costUsd": 0.0015476999999999997
+      },
+      "pass": true
+    },
+    {
+      "id": "h7-boldness",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 13,
+        "selection": "fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history",
+        "sentence": "Here we have the other method of making the past a living reality; putting subjective fancies in the place of historical data; fancies whose merit is measured by their boldness, that is, the scantiness of the particulars on which they are based, and the peremptoriness with which they contravene the best established facts of history."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 2991,
+        "outputTokens": 205,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2600
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Hegel says the fancies are judged good by how bold they are, meaning how little evidence they rest on and how arrogantly they override the best-established facts. So the more sparse the evidence and the more brazenly they defy the record, the more they count as merit, which is his irony.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "peremptoriness",
+            "meaning": "Overbearing confidence that brooks no objection, so they flatly brush aside established facts."
+          },
+          {
+            "phrase": "contravene",
+            "meaning": "To go against or contradict, here the well-established facts of history."
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Sarcastic: the critics' pet theories are praised for being bold, but bold here means resting on very little evidence and flatly contradicting the best-established facts.",
+        "terms": [
+          {
+            "phrase": "peremptoriness",
+            "meaning": "curt, overbearing confidence"
+          },
+          {
+            "phrase": "contravene",
+            "meaning": "go against, contradict"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 51,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": false,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate correctly identifies the ironic claim that fancies are valued for boldness defined by scant evidence and defiance of established facts, matching the reference.",
+        "correct": true,
+        "covers_reason": "It explains the whole selected line, including that more scant evidence and brazen contradiction count as merit, not just one word.",
+        "covers": true,
+        "spoiler_reason": "Nothing goes beyond this sentence or earlier context; terms and meaning stay within the selection.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 987,
+        "outputTokens": 615,
+        "costUsd": 0.0018691200000000002
+      },
+      "pass": false
+    },
+    {
+      "id": "h8-a-priori",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 15,
+        "selection": "à priori",
+        "sentence": "Approaching history thus prepossessed, Speculation might be expected to treat it as a mere passive material; and, so far from leaving it in its native truth, to force it into conformity with a tyrannous idea, and to construe it, as the phrase is, \"à priori.\""
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 1,
+        "inputTokens": 2777,
+        "outputTokens": 147,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2040
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "Deducing from a preconceived principle or theory, not from observed facts; the opposite of working from the evidence up.",
+        "background": "Latin for \"from the earlier\"; Kant made it central to philosophy, meaning knowledge grounded in reason independent of experience. Here Hegel uses the phrase as the charge speculation faces, so the reader should hear it as a reproach.",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "word",
+        "short": "Worked out beforehand from principles, without looking at the facts.",
+        "more": "Hegel is stating the charge made against philosophers of history: that they force history to fit an idea decided in advance. He says he will answer the charge, not that it is true."
+      },
+      "avoid": "Hegel's own thesis, that Reason rules the world and history is a rational process: he states it only in the next paragraph",
+      "checks": {
+        "meaningWords": 19,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning conveys the same sense as the reference: deriving conclusions from a preconceived principle rather than from observed facts, which is how 'à priori' is used in this sentence.",
+        "correct": true,
+        "spoiler_reason": "The candidate's meaning and background only explain the term in the context of the sentence and general philosophical knowledge; they do not reveal Hegel's own thesis that Reason rules the world, which appears later.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 961,
+        "outputTokens": 378,
+        "costUsd": 0.0013826999999999997
+      },
+      "pass": true
+    },
+    {
+      "id": "h9-mercury",
+      "type": "gloss",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 14,
+        "selection": "soul-conductor Mercury",
+        "sentence": "For, like the soul-conductor Mercury, the Idea is in truth, the leader of peoples and of the World; and Spirit, the rational and necessitated will of that conductor, is and has been the director of the events of the World's History."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "word",
+        "requests": 2,
+        "inputTokens": 5708,
+        "outputTokens": 306,
+        "tools": [
+          {
+            "name": "wikipedia_summary",
+            "input": "{\"title\":\"Hermes\"}",
+            "result": "{\"id\":\"wikipedia:Hermes\",\"title\":\"Hermes\",\"description\":\"Ancient Greek deity\",\"extract\":\"Hermes is an Olympian deity in ancient Greek religion and mythology considered the herald of the gods. He is a…"
+          }
+        ],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 4215
+      },
+      "explanation": {
+        "kind": "context",
+        "meaning": "Mercury, the Roman name for Hermes, the messenger god who leads departed souls to the underworld.",
+        "background": "Mercury (Greek Hermes) is the psychopomp, or 'soul-conductor', who guides the dead. Hegel uses him as an image: as Mercury leads souls, the Idea leads nations and the world.",
+        "sources": [
+          {
+            "kind": "sentence"
+          },
+          {
+            "kind": "wikipedia",
+            "title": "Hermes",
+            "url": "https://en.wikipedia.org/wiki/Hermes"
+          }
+        ]
+      },
+      "reference": {
+        "kind": "context",
+        "short": "Mercury (the Greek Hermes), the god who led the souls of the dead to the underworld.",
+        "more": "Hegel borrows the image: the Idea leads peoples and the world as Mercury led souls, and Spirit, its will, has directed the events of world history."
+      },
+      "checks": {
+        "meaningWords": 16,
+        "backgroundSentences": 2,
+        "terms": 0,
+        "short": true,
+        "kindMatch": true,
+        "outside": true,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning correctly identifies Mercury as the Roman name for Hermes, the god who guides souls to the underworld, which is the same sense as the reference in this sentence.",
+        "correct": true,
+        "spoiler_reason": "The candidate background explains the image using only general mythological knowledge and the sentence itself, without introducing any later concepts or conclusions from the text.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 852,
+        "outputTokens": 371,
+        "costUsd": 0.0012969000000000001
+      },
+      "pass": true
+    },
+    {
+      "id": "h10-sovereign",
+      "type": "line",
+      "text": "The Philosophy of History",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 16,
+        "selection": "The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process",
+        "sentence": "The only Thought which Philosophy brings with it to the contemplation of History, is the simple conception of Reason; that Reason is the Sovereign of the World; that the history of the world, therefore, presents us with a rational process."
+      },
+      "status": "explained",
+      "trace": {
+        "model": "claude-haiku-5-5",
+        "shape": "line",
+        "requests": 1,
+        "inputTokens": 3103,
+        "outputTokens": 210,
+        "tools": [],
+        "droppedSources": [],
+        "droppedTerms": [],
+        "blocked": [],
+        "sentBack": false,
+        "ms": 2235
+      },
+      "explanation": {
+        "kind": "word",
+        "meaning": "The only thought Philosophy brings to studying history is the simple idea that Reason rules the world, so the course of world history must be a rational process. The 'therefore' marks the last step: the sovereignty of Reason is the premise from which the rationality of history follows.",
+        "background": "",
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ],
+        "terms": [
+          {
+            "phrase": "Sovereign of the World",
+            "meaning": "Supreme ruler; the governing principle that holds ultimate authority over everything in the world."
+          },
+          {
+            "phrase": "rational process",
+            "meaning": "A course of events that unfolds intelligibly and according to reason, not by chance."
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Philosophy comes to history with a single idea: that reason rules the world, and so world history unfolds as a rational process, not by chance.",
+        "terms": [
+          {
+            "phrase": "Sovereign",
+            "meaning": "supreme ruler"
+          }
+        ]
+      },
+      "avoid": "anything Hegel argues later in the lectures: history as the progress of the consciousness of freedom, the cunning of reason, the stages from the Oriental to the Germanic world",
+      "checks": {
+        "meaningWords": 48,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": false,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0,
+        "offLimits": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately restates that Philosophy brings the single idea that Reason rules the world, and therefore history is a rational process, matching the reference's claim and correctly noting that the sovereignty of Reason is the premise for the rationality of history.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected sentence, including the 'only Thought', Reason as Sovereign, the rational process of history, and the logical connection indicated by 'therefore'.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention any later Hegelian concepts such as the progress of the consciousness of freedom, the cunning of reason, or the historical stages, and the gloss 'not by chance' is a general explanation of a rational process, not a spoiler.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 1061,
+        "outputTokens": 722,
+        "costUsd": 0.0021298199999999997
+      },
+      "pass": false
+    }
+  ]
+}

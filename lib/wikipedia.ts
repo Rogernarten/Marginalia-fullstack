@@ -14,7 +14,8 @@ export async function lookUp(title: string): Promise<Lookup> {
   try {
     return await summary(title);
   } catch (e) {
-    console.warn(`[wikipedia] ${title}: ${(e as Error).message}`);
+    // Not the title: the model may have taken it from a reader's own book.
+    console.warn(`[wikipedia] lookup failed: ${(e as Error).message}`);
     return { status: "unavailable" };
   }
 }

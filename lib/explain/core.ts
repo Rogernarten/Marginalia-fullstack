@@ -93,6 +93,16 @@ const CONTEXT_PARAGRAPHS = 2;
 
 const MAX_TERMS = 3;
 
+// Limits that real answers never reach, so a reader's own book can't turn an explanation into a
+// way to get anything else out of the model. In every eval run so far (1,011 answers), the model
+// asked for at most 2 tools at once, and the longest meaning was 313 characters, the longest
+// background 289 and the longest gloss of a term 114. Past these, a tool isn't run and an answer
+// is dropped as no answer (a term, just that term).
+const MAX_TOOLS_AT_ONCE = 3;
+const MAX_MEANING = 1000;
+const MAX_BACKGROUND = 1000;
+const MAX_TERM_MEANING = 350;
+
 const SYSTEM_WORD = `You write short notes in the margin of Pride and Prejudice (1813) for a modern reader. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as Austen used them: the one sense that fits here, not every sense a dictionary lists. If the meaning has changed since 1813, say what it meant then. If the words point to a custom, an institution, a thing or a place of the period, say what it was and why it matters here.
 
 Rules:
@@ -298,7 +308,7 @@ export async function explain(passage: Passage, deps: Deps): Promise<ExplainResu
     if (res.stop_reason === "tool_use") {
       const uses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
       messages.push({ role: "assistant", content: res.content });
-      messages.push({ role: "user", content: await Promise.all(uses.map(run)) });
+      messages.push({ role: "user", content: await Promise.all(uses.map((u, n) => (n < MAX_TOOLS_AT_ONCE ? run(u) : tooMany(u, trace)))) });
       continue;
     }
 
@@ -336,6 +346,13 @@ async function prompt(p: Passage, deps: Deps) {
     `\nThe sentence:\n> ${p.sentence}`,
     `\nThe reader selected: "${p.selection}"`,
   ].join("\n");
+}
+
+/** A tool past MAX_TOOLS_AT_ONCE: not run, but every tool use still needs its result. */
+function tooMany(block: Anthropic.ToolUseBlock, trace: Trace): Anthropic.ToolResultBlockParam {
+  const result = `Not run: at most ${MAX_TOOLS_AT_ONCE} tools at once.`;
+  trace.tools.push({ name: block.name, input: JSON.stringify(block.input ?? {}), result });
+  return { type: "tool_result", tool_use_id: block.id, content: result, is_error: true };
 }
 
 async function runTool(
@@ -412,6 +429,8 @@ function parse(text: string, passage: Passage, known: Map<string, Source>, trace
   }
   const r = raw as Partial<Record<"kind" | "meaning" | "background", unknown>> & { sources?: unknown };
   if ((r.kind !== "word" && r.kind !== "context") || typeof r.meaning !== "string" || !r.meaning.trim()) return null;
+  const background = typeof r.background === "string" ? r.background.trim() : "";
+  if (r.meaning.trim().length > MAX_MEANING || background.length > MAX_BACKGROUND) return null;
   const ids = Array.isArray(r.sources) ? r.sources.filter((s): s is string => typeof s === "string") : [];
   // A cited id the tools never returned is dropped, so a source can't be made up.
   const unique = [...new Set(ids)];
@@ -420,13 +439,13 @@ function parse(text: string, passage: Passage, known: Map<string, Source>, trace
   return {
     kind: r.kind,
     meaning: r.meaning.trim(),
-    background: typeof r.background === "string" ? r.background.trim() : "",
+    background,
     sources: sources.length ? sources : [{ kind: "sentence" }],
     ...(trace.shape === "line" ? { terms: terms(raw, passage, trace) } : {}),
   };
 }
 
-/** A line's glossed words: only phrases really in the selection, at most MAX_TERMS. */
+/** A line's glossed words: only phrases really in the selection, at most MAX_TERMS, each glossed briefly. */
 function terms(raw: unknown, passage: Passage, trace: Trace): Term[] {
   const list = (raw as { terms?: unknown }).terms;
   if (!Array.isArray(list)) return [];
@@ -436,7 +455,8 @@ function terms(raw: unknown, passage: Passage, trace: Trace): Term[] {
     const phrase = typeof t?.phrase === "string" ? t.phrase.trim() : "";
     const meaning = typeof t?.meaning === "string" ? t.meaning.trim() : "";
     if (!phrase || !meaning) continue;
-    if (!selection.includes(phrase.toLowerCase()) || kept.length === MAX_TERMS) trace.droppedTerms.push(phrase);
+    if (!selection.includes(phrase.toLowerCase()) || kept.length === MAX_TERMS || meaning.length > MAX_TERM_MEANING)
+      trace.droppedTerms.push(phrase);
     else kept.push({ phrase, meaning });
   }
   return kept;
