@@ -127,6 +127,22 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
   explanations aren't served from the old prompt.
 - `ANTHROPIC_API_KEY` is server-only. `DEEPSEEK_API_KEY` is the eval judge's, local only.
 
+## Rules for v2 (any text, not just one book)
+
+- **No spoilers, in three layers.** The model gets text only up to the reader's place. Its tools
+  return only what comes before it, and `wikipedia_summary` won't look up the text itself, its
+  author's other works or its characters and places: their articles tell the plot. A check on
+  the answer itself ships only if the evals show it catches spoilers without flagging good answers.
+- **Anything prepared ahead** (summaries, indexes, context) uses only text before the reader's place.
+- **A change to the AI** (prompt, tools, model, routing) runs the evals before and after on the
+  same cases, and reports what changed case by case, with cost and latency, not just the totals.
+- **Pasted text belongs to the person who pasted it.** Its table has RLS like the others, cached
+  explanations are keyed by its document id, and the model's output is shown as plain text: no
+  images, no links but Wikipedia's.
+- **No copyrighted text in the repo** (Marcuse is; Austen and Baillie's 1910 Hegel aren't). Eval
+  cases that quote it live in `evals/local/`, which git ignores.
+- Explanations are rate limited per reader; a new route that calls the model uses the same limit.
+
 ## Wikipedia
 
 - Called only from our server: the reader's "Wiki lookup" → `GET /api/lookup?q=` →
