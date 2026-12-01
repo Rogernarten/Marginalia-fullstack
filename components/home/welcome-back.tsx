@@ -14,27 +14,29 @@ import { positionHref, setWeeklyGoal, type Saved } from "@/lib/storage";
 import { plain } from "@/lib/text";
 import { DAY_SECONDS, summarizeWeek, type Week } from "@/lib/week";
 
-/** Home for someone who has been here before: pick up the book, see the week, see your words, and the rest of the shelf. */
+/** Home for someone who has been here before: pick up Austen, the rest of the shelf, the week, and their words. */
 export function WelcomeBack({ saved }: { saved: Saved }) {
   const week = summarizeWeek(saved);
   return (
     <>
       <header className="mb-10 max-w-[38rem]">
-        <p className="eyebrow">Pride and Prejudice · Jane Austen · 1813</p>
-        <h1 className="mt-2 font-serif text-3xl leading-tight lg:text-4xl">Welcome back.</h1>
+        <h1 className="font-serif text-3xl leading-tight lg:text-4xl">Welcome back.</h1>
         <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted">{summaryLine(week)}</p>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,38rem)_20rem] lg:gap-x-16">
+      {/* The shelf comes right after Austen, before the week and the words: a reader who came back
+          for a book of their own finds it without scrolling past Pride and Prejudice. */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,38rem)_20rem] lg:items-start lg:gap-x-16">
         <ContinueCard position={saved.position} />
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <WeekCard week={week} />
-        </div>
-        <RecentWords words={saved.words} />
+        <WeekCard week={week} />
       </div>
 
       <div className="mt-12">
         <Shelf withAusten={false} />
+      </div>
+
+      <div className="mt-12 max-w-[38rem]">
+        <RecentWords words={saved.words} />
       </div>
     </>
   );
@@ -68,7 +70,7 @@ function ContinueCard({ position }: { position: Saved["position"] }) {
     return (
       <section aria-labelledby="continue-heading" className="rounded-lg border border-rule bg-surface p-6">
         <h2 id="continue-heading" className="eyebrow">
-          Start reading
+          Start Pride and Prejudice
         </h2>
         <p className="mt-2 font-serif text-2xl">Chapter 1</p>
         <LinkButton href="/read/1" className="mt-5">
@@ -81,7 +83,7 @@ function ContinueCard({ position }: { position: Saved["position"] }) {
   return (
     <section aria-labelledby="continue-heading" className="rounded-lg border border-rule bg-surface p-6">
       <h2 id="continue-heading" className="eyebrow">
-        Continue reading
+        Continue Pride and Prejudice
       </h2>
       <p className="mt-2 font-serif text-2xl">
         Chapter {position.chapter}
@@ -212,7 +214,7 @@ function RecentWords({ words }: { words: Saved["words"] }) {
                   className={cx("group block rounded-sm py-3", FOCUS)}
                 >
                   <span className="flex items-baseline justify-between gap-3">
-                    <span className="font-serif text-lg group-hover:underline">{w.phrase}</span>
+                    <span className="line-clamp-2 font-serif text-lg group-hover:underline">{w.phrase}</span>
                     <span className="shrink-0 font-sans text-xs text-muted">Chapter {w.chapter}</span>
                   </span>
                   {(w.myNote || hint) && (

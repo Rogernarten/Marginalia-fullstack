@@ -86,7 +86,8 @@ export function AddBook() {
     if (!title.trim()) next.title = "Enter the book's title.";
     if (!author.trim()) next.author = "Enter the author, so the explanations know whose argument it is.";
     setErrors(next);
-    const firstError = (["title", "author", "text"] as const).find((k) => next[k]);
+    // In the order they are on the page.
+    const firstError = (["text", "title", "author"] as const).find((k) => next[k]);
     if (firstError) {
       document.getElementById(`book-${firstError}`)?.focus();
       return;
