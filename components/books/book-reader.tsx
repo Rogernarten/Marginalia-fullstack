@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SelectionToolbar } from "@/components/reader/selection-toolbar";
 import { useMediaQuery } from "@/components/reader/use-media-query";
 import { Button } from "@/components/ui/button";
@@ -82,6 +82,15 @@ export function BookReader({ book }: { book: Book }) {
     }
     if (isOpen) headingRef.current?.focus();
   }, [explaining, isOpen, wide]);
+
+  // Next keeps a page mounted but hidden (<Activity>) after navigating away, and a modal dialog
+  // left open makes the next page inert: tapping Create an account in the sheet led to a sign-up
+  // form nobody could type in. Close it when this page is hidden; the effect above opens it again
+  // if the reader comes back with the note still open.
+  useLayoutEffect(() => {
+    const dialog = sheet.current;
+    return () => dialog?.close();
+  }, [wide]);
 
   useEffect(() => {
     if (!isOpen || !wide) return;
