@@ -3,6 +3,7 @@
 import { Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { savedCount } from "@/lib/explain/shared";
 import { useSaved } from "@/lib/storage";
 import { cx, FOCUS } from "./cx";
 
@@ -54,7 +55,7 @@ export function SiteNav() {
                     <span aria-hidden="true" className="inline-block rounded-full bg-saved px-2 text-xs font-semibold text-ink">
                       {count}
                     </span>
-                    <span className="sr-only">, {count === 1 ? "1 word" : `${count} words`}</span>
+                    <span className="sr-only">, {savedCount(saved?.words.map((w) => w.phrase) ?? [])}</span>
                   </>
                 )}
               </NavLink>

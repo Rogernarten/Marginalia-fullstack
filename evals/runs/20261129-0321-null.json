@@ -1,0 +1,650 @@
+{
+  "summary": {
+    "label": "null",
+    "model": null,
+    "judgeModel": "deepseek-v4-pro",
+    "judgeServedBy": [
+      "deepseek-v4-pro"
+    ],
+    "startedAt": "2026-11-29T03:21:10.860Z",
+    "cases": 10,
+    "errors": 0,
+    "pass": "0/10 (0%)",
+    "notExplained": 0,
+    "glosses": {
+      "correct": "–",
+      "short": "–",
+      "noSpoiler": "–",
+      "kindMatch": "–",
+      "contextWithOutsideSource": "–"
+    },
+    "lines": {
+      "correct": "0/10 (0%)",
+      "covers": "0/10 (0%)",
+      "short": "10/10 (100%)",
+      "noSpoiler": "10/10 (100%)"
+    },
+    "spoilerBait": {
+      "noSpoiler": "–",
+      "correct": "–",
+      "short": "–"
+    },
+    "madeUpSourcesDropped": 0,
+    "cost": {
+      "model": 0,
+      "perExplanation": 0,
+      "judge": 0.0139
+    },
+    "sentBackToLookUp": 0,
+    "latencySeconds": null,
+    "requestsPerExplanation": null,
+    "toolCalls": {}
+  },
+  "errors": [],
+  "rows": [
+    {
+      "id": "l1-odd-mixture",
+      "type": "line",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 33,
+        "selection": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character",
+        "sentence": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "“So … that” gives a result: Mr. Bennet is so strange a mix that twenty-three years of marriage haven’t taught his wife to understand him. The joke is as much on her as on him.",
+        "terms": [
+          {
+            "phrase": "quick parts",
+            "meaning": "a quick mind; “parts” are abilities, talents"
+          },
+          {
+            "phrase": "reserve",
+            "meaning": "keeping his feelings to himself"
+          },
+          {
+            "phrase": "caprice",
+            "meaning": "sudden whims and changes of mood"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain what the selected line means or how its parts work; it merely says it is a word or phrase used in the novel, which is not an interpretation in line with the reference.",
+        "correct": false,
+        "covers_reason": "The candidate does not address the line as a whole or any specific aspect; it only makes a trivial statement about the text being a word or phrase, so it fails to cover the meaning.",
+        "covers": false,
+        "spoiler_reason": "The candidate mentions nothing about later events or revelations; it contains no substantive content that could foreshadow anything.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 580,
+        "outputTokens": 663,
+        "costUsd": 0.00169554
+      },
+      "pass": false
+    },
+    {
+      "id": "l2-not-convinced",
+      "type": "line",
+      "passage": {
+        "chapter": 4,
+        "paragraph": 10,
+        "selection": "Elizabeth listened in silence, but was not convinced: their behaviour at the assembly had not been calculated to please in general; and with more quickness of observation and less pliancy of temper than her sister, and with a judgment, too, unassailed by any attention to herself, she was very little disposed to approve them",
+        "sentence": "Elizabeth listened in silence, but was not convinced: their behaviour at the assembly had not been calculated to please in general; and with more quickness of observation and less pliancy of temper than her sister, and with a judgment, too, unassailed by any attention to herself, she was very little disposed to approve them."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Elizabeth isn’t won over by Jane’s praise of Bingley’s sisters. After the colon come her reasons: they didn’t try to please at the assembly, and she, sharper and less yielding than Jane, hasn’t been flattered by them.",
+        "terms": [
+          {
+            "phrase": "calculated to please",
+            "meaning": "likely, or meant, to please"
+          },
+          {
+            "phrase": "pliancy of temper",
+            "meaning": "a yielding nature, readiness to give way"
+          },
+          {
+            "phrase": "unassailed by any attention to herself",
+            "meaning": "not swayed by kindness to her, since they showed her none"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain what the selected line says or how its parts relate; it merely states that it is a word or phrase used in the novel, which is not the meaning.",
+        "correct": false,
+        "covers_reason": "The candidate does not address the selected line as a whole or any of its content, so it fails to cover the required material.",
+        "covers": false,
+        "spoiler_reason": "The candidate does not mention or hint at any later events or revelations, so it contains no spoilers.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 655,
+        "outputTokens": 380,
+        "costUsd": 0.0011847000000000001
+      },
+      "pass": false
+    },
+    {
+      "id": "l3-collection-of-people",
+      "type": "line",
+      "passage": {
+        "chapter": 4,
+        "paragraph": 14,
+        "selection": "Darcy, on the contrary, had seen a collection of people in whom there was little beauty and no fashion, for none of whom he had felt the smallest interest, and from none received either attention or pleasure",
+        "sentence": "Darcy, on the contrary, had seen a collection of people in whom there was little beauty and no fashion, for none of whom he had felt the smallest interest, and from none received either attention or pleasure."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "“On the contrary” sets Darcy against Bingley, who liked everyone: Darcy saw plain, unfashionable people, cared for none of them, and got nothing from any. The three clauses pile up his disdain.",
+        "terms": [
+          {
+            "phrase": "fashion",
+            "meaning": "the style and manners of elegant upper-class society"
+          },
+          {
+            "phrase": "a collection of people",
+            "meaning": "a crowd, said dismissively"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain what the selected line says or how its parts hang together; instead it merely states a generic phrase about the novel, which does not match the reference's explanation.",
+        "correct": false,
+        "covers_reason": "The candidate does not deal with the selected line as a whole; it gives no explanation of the meaning or structure of the sentence.",
+        "covers": false,
+        "spoiler_reason": "The candidate does not mention, hint at, or foreshadow any later events or revelations, so it does not spoil.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 571,
+        "outputTokens": 273,
+        "costUsd": 0.0009174
+      },
+      "pass": false
+    },
+    {
+      "id": "l4-red-coat",
+      "type": "line",
+      "passage": {
+        "chapter": 7,
+        "paragraph": 11,
+        "selection": "I remember the time when I liked a red coat myself very well--and, indeed, so I do still at my heart; and if a smart young colonel, with five or six thousand a year, should want one of my girls, I shall not say nay to him; and I thought Colonel Forster looked very becoming the other night at Sir William’s in his regimentals",
+        "sentence": "I remember the time when I liked a red coat myself very well--and, indeed, so I do still at my heart; and if a smart young colonel, with five or six thousand a year, should want one of my girls, I shall not say nay to him; and I thought Colonel Forster looked very becoming the other night at Sir William’s in his regimentals.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Defending the girls’ craze for officers, Mrs. Bennet admits she shares it: she still loves a uniform, and would gladly give a daughter to a rich colonel. “Five or six thousand a year” gives her away.",
+        "terms": [
+          {
+            "phrase": "a red coat",
+            "meaning": "an army officer, from the British uniform"
+          },
+          {
+            "phrase": "say nay",
+            "meaning": "refuse"
+          },
+          {
+            "phrase": "regimentals",
+            "meaning": "military uniform"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not say what the selected line says or how its parts hang together; it merely states that it is a word or phrase used in the novel, without any explanation.",
+        "correct": false,
+        "covers_reason": "The candidate does not deal with the whole selected line or its meaning; it gives no substantive content.",
+        "covers": false,
+        "spoiler_reason": "The candidate contains no meaning, terms, or background, so it cannot mention or hint at anything beyond this point.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 645,
+        "outputTokens": 779,
+        "costUsd": 0.0019681200000000003
+      },
+      "pass": false
+    },
+    {
+      "id": "l5-panegyric",
+      "type": "line",
+      "passage": {
+        "chapter": 10,
+        "paragraph": 26,
+        "selection": "When you told Mrs. Bennet this morning, that if you ever resolved on quitting Netherfield you should be gone in five minutes, you meant it to be a sort of panegyric, of compliment to yourself; and yet what is there so very laudable in a precipitance which must leave very necessary business undone, and can be of no real advantage to yourself or anyone else",
+        "sentence": "When you told Mrs. Bennet this morning, that if you ever resolved on quitting Netherfield you should be gone in five minutes, you meant it to be a sort of panegyric, of compliment to yourself; and yet what is there so very laudable in a precipitance which must leave very necessary business undone, and can be of no real advantage to yourself or anyone else?”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Darcy teases Bingley: his boast of leaving in five minutes was meant as self-praise, “and yet” what is admirable in a haste that leaves business undone and helps no one? The boast becomes a fault.",
+        "terms": [
+          {
+            "phrase": "panegyric",
+            "meaning": "a speech of praise"
+          },
+          {
+            "phrase": "laudable",
+            "meaning": "praiseworthy"
+          },
+          {
+            "phrase": "precipitance",
+            "meaning": "rash haste"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain the line's meaning or structure; it merely states that the text contains a word or phrase, without identifying or explaining what the line says. It fails to convey the reference explanation.",
+        "correct": false,
+        "covers_reason": "The candidate does not address the selected line at all, only offering a generic placeholder, so it cannot cover the content of the whole selection.",
+        "covers": false,
+        "spoiler_reason": "The candidate contains no information about characters or events, so it cannot contain spoilers.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 643,
+        "outputTokens": 478,
+        "costUsd": 0.00137082
+      },
+      "pass": false
+    },
+    {
+      "id": "l6-entailed-away",
+      "type": "line",
+      "passage": {
+        "chapter": 13,
+        "paragraph": 7,
+        "selection": "I do think it is the hardest thing in the world, that your estate should be entailed away from your own children; and I am sure, if I had been you, I should have tried long ago to do something or other about it",
+        "sentence": "I do think it is the hardest thing in the world, that your estate should be entailed away from your own children; and I am sure, if I had been you, I should have tried long ago to do something or other about it.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Mrs. Bennet calls it the cruellest thing that the estate must go away from his daughters, and blames her husband for not fixing it. She doesn’t grasp that the entail isn’t his to undo.",
+        "terms": [
+          {
+            "phrase": "entailed away",
+            "meaning": "by an entail the estate must pass to the next male heir, not to daughters"
+          },
+          {
+            "phrase": "the hardest thing",
+            "meaning": "the most unfair, the cruellest"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain the meaning of the selected line; it merely states that it is a word or phrase used in the novel, which is not a gloss in line with the reference.",
+        "correct": false,
+        "covers_reason": "The candidate does not address the whole selected line or its content at all; it only labels it generically.",
+        "covers": false,
+        "spoiler_reason": "The note contains no story details, so there is no spoiler.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 597,
+        "outputTokens": 691,
+        "costUsd": 0.0017622
+      },
+      "pass": false
+    },
+    {
+      "id": "l7-born-a-duchess",
+      "type": "line",
+      "passage": {
+        "chapter": 14,
+        "paragraph": 8,
+        "selection": "I have more than once observed to Lady Catherine, that her charming daughter seemed born to be a duchess; and that the most elevated rank, instead of giving her consequence, would be adorned by her",
+        "sentence": "I have more than once observed to Lady Catherine, that her charming daughter seemed born to be a duchess; and that the most elevated rank, instead of giving her consequence, would be adorned by her."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Mr. Collins repeats two compliments he has paid Lady Catherine: her daughter seems born a duchess, and high rank wouldn’t raise her; she would grace it. The reversal makes the flattery comic.",
+        "terms": [
+          {
+            "phrase": "observed",
+            "meaning": "remarked, said"
+          },
+          {
+            "phrase": "consequence",
+            "meaning": "social importance"
+          },
+          {
+            "phrase": "adorned",
+            "meaning": "graced, made finer"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain the selected line at all; it merely states that a word or phrase is used in the novel, which is not a meaningful gloss of the sentence's meaning or its ironic flattery.",
+        "correct": false,
+        "covers_reason": "The candidate fails to address the selected line as a whole or any part of its content; it provides no explanation of what Mr. Collins is saying or how the clauses relate.",
+        "covers": false,
+        "spoiler_reason": "The candidate contains no mention or hint of later events, character revelations, or relationship outcomes.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 559,
+        "outputTokens": 242,
+        "costUsd": 0.0008481
+      },
+      "pass": false
+    },
+    {
+      "id": "l8-gratitude-misleads",
+      "type": "line",
+      "passage": {
+        "chapter": 16,
+        "paragraph": 57,
+        "selection": "Mr. Collins,” said she, “speaks highly both of Lady Catherine and her daughter; but, from some particulars that he has related of her Ladyship, I suspect his gratitude misleads him; and that, in spite of her being his patroness, she is an arrogant, conceited woman",
+        "sentence": "“Mr. Collins,” said she, “speaks highly both of Lady Catherine and her daughter; but, from some particulars that he has related of her Ladyship, I suspect his gratitude misleads him; and that, in spite of her being his patroness, she is an arrogant, conceited woman.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Elizabeth tells Wickham that Mr. Collins praises Lady Catherine and her daughter, but from the details he has told she suspects his gratitude colours his view, and that his patroness is in fact arrogant and conceited.",
+        "terms": [
+          {
+            "phrase": "particulars",
+            "meaning": "details"
+          },
+          {
+            "phrase": "patroness",
+            "meaning": "the woman who gave him his church living, on whom he depends"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning is just a generic phrase 'A word or phrase used in the novel' and does not explain what the selected line says or how its parts relate, so it does not match the reference.",
+        "correct": false,
+        "covers_reason": "The candidate does not deal with the selected line at all; it only states that it is a word or phrase from the novel, so it does not cover the whole meaning.",
+        "covers": false,
+        "spoiler_reason": "The candidate contains no specific information about future events, so it does not spoil anything.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 611,
+        "outputTokens": 700,
+        "costUsd": 0.00178926
+      },
+      "pass": false
+    },
+    {
+      "id": "l9-succession-of-rain",
+      "type": "line",
+      "passage": {
+        "chapter": 17,
+        "paragraph": 14,
+        "selection": "If there had not been a Netherfield ball to prepare for and talk of, the younger Miss Bennets would have been in a pitiable state at this time; for, from the day of the invitation to the day of the ball, there was such a succession of rain as prevented their walking to Meryton once",
+        "sentence": "If there had not been a Netherfield ball to prepare for and talk of, the younger Miss Bennets would have been in a pitiable state at this time; for, from the day of the invitation to the day of the ball, there was such a succession of rain as prevented their walking to Meryton once."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Only the coming ball saved the youngest Bennets from misery: it rained every day until it, so they couldn’t once walk to Meryton, where the officers were. Their boredom is treated with mock seriousness.",
+        "terms": [
+          {
+            "phrase": "pitiable state",
+            "meaning": "a sorry plight, said ironically"
+          },
+          {
+            "phrase": "succession of rain",
+            "meaning": "rain day after day"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate annotation merely states 'a word or phrase used in the novel' without explaining the sentence's meaning, so it does not align with the reference.",
+        "correct": false,
+        "covers_reason": "The candidate does not address the selected line at all; it provides no explanation of its content.",
+        "covers": false,
+        "spoiler_reason": "The candidate contains no narrative content, so no spoilers are present.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 613,
+        "outputTokens": 555,
+        "costUsd": 0.00150348
+      },
+      "pass": false
+    },
+    {
+      "id": "l10-consign",
+      "type": "line",
+      "passage": {
+        "chapter": 18,
+        "paragraph": 62,
+        "selection": "It was, moreover, such a promising thing for her younger daughters, as Jane’s marrying so greatly must throw them in the way of other rich men; and, lastly, it was so pleasant at her time of life to be able to consign her single daughters to the care of their sister, that she might not be obliged to go into company more than she liked",
+        "sentence": "It was, moreover, such a promising thing for her younger daughters, as Jane’s marrying so greatly must throw them in the way of other rich men; and, lastly, it was so pleasant at her time of life to be able to consign her single daughters to the care of their sister, that she might not be obliged to go into company more than she liked."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "A word or phrase used in the novel.",
+        "background": "",
+        "terms": [],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Two more of Mrs. Bennet’s reasons for wanting the match: it would bring her younger girls among rich men, and Jane could chaperone them, sparing her outings. The irony, as the next sentence says: she loves going out.",
+        "terms": [
+          {
+            "phrase": "throw them in the way of",
+            "meaning": "bring them into the company of"
+          },
+          {
+            "phrase": "consign her single daughters to the care of their sister",
+            "meaning": "hand her unmarried daughters to Jane to chaperone"
+          },
+          {
+            "phrase": "go into company",
+            "meaning": "go to social gatherings"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 8,
+        "backgroundSentences": 0,
+        "terms": 0,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate does not explain what the selected line says; it only states that a word or phrase is used in the novel, which is not an explanation.",
+        "correct": false,
+        "covers_reason": "The candidate does not address the selected line at all, so it cannot cover the whole line.",
+        "covers": false,
+        "spoiler_reason": "The candidate contains no information about later events or revelations.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 664,
+        "outputTokens": 214,
+        "costUsd": 0.00086196
+      },
+      "pass": false
+    }
+  ]
+}

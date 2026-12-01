@@ -20,6 +20,36 @@ The proposal set the core task:
 The plan is in [issues #3–9](https://github.com/Rogernarten/Marginalia-fullstack/issues).
 What Changed since v1 goes here when v2 ships.
 
+### Whole sentences ([#5](https://github.com/Rogernarten/Marginalia-fullstack/issues/5))
+
+Selecting a whole line used to get one word in it explained, and a sentence over 200
+characters (15% of the book's) couldn't be selected at all. Now a selection of 12 words or more
+gets **the line's gist** (what it says, and how its parts hang together) and at most three words
+in it glossed; up to 600 characters (99% of the book's sentences).
+
+Measured on 20 new eval cases ([evals/line-cases.json](evals/line-cases.json)): long sentences
+from Chapters 1–37, each with its gist and hard words written out. Unlike v1's, these answers
+were drafted by the coding agent from the text and its context; I'm checking them. The judge was checked on them
+first: the written answers pass 20/20, a useless constant answer 0/10.
+
+| 20 long sentences | before (v1 prompt) | after: run 1 | after: run 2 |
+|---|---|---|---|
+| pass | 3 | 12 | 14 |
+| covers the whole line | 3 | 20 | 20 |
+| correct | 9 | 16 | 18 |
+| short enough (gist ≤ 45 words) | 20 | 16 | 16 |
+| no spoiler | 20 | 20 | 20 |
+| latency, median | 4.3 s | 3.4 s | 4.8 s |
+| model cost per line | $0.00064 | $0.00068 | $0.00069 |
+
+The word cases use the same prompt as before, and still pass 59/65 (60/66 before). Between the
+two runs 5 got "worse" and 5 "better" with nothing changed: one run moves by about ±5 of them, so
+a change smaller than that needs more than one run to show. What's still wrong on lines: gists
+running past 45 words (4), a missed irony (2), and one wrong speaker (Darcy to Bingley, given as
+Darcy to Elizabeth). Telling the model to count its words cut the long ones but made it think
+49% longer, so that instruction came out. Full case-by-case comparison: `npm run eval --
+--compare evals/runs/20261129-0321-claude-haiku-5-5.json evals/runs/20261129-0335-claude-haiku-5-5.json`.
+
 ### Security Pass
 
 | Check | Status | How it was checked |

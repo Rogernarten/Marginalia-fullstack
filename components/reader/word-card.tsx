@@ -7,6 +7,7 @@ import { cx, FOCUS } from "@/components/ui/cx";
 import { showInNotebook } from "@/components/notebook/arrival";
 import { ExplanationSummary } from "@/components/notebook/explanation-summary";
 import { WikiSummary } from "@/components/notebook/wiki-summary";
+import { headline } from "@/lib/explain/shared";
 import { restoreWord, type Word } from "@/lib/storage";
 
 /**
@@ -70,7 +71,7 @@ export function WordCard({
         tabIndex={-1}
         className="mt-1 rounded-sm font-serif text-2xl leading-snug focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       >
-        {word.phrase}
+        {headline(word.phrase)}
       </h2>
 
       {removed ? (
@@ -81,7 +82,7 @@ export function WordCard({
             variant="secondary"
             onClick={() => {
               restoreWord(word);
-              setStatus(`Put “${word.phrase}” back in your notebook.`);
+              setStatus(`Put “${headline(word.phrase)}” back in your notebook.`);
             }}
           >
             Undo
@@ -126,7 +127,7 @@ export function WordCard({
               variant="quiet"
               onClick={() => {
                 onRemove();
-                setStatus(`Removed “${word.phrase}” from your notebook.`);
+                setStatus(`Removed “${headline(word.phrase)}” from your notebook.`);
               }}
             >
               Remove

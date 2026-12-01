@@ -17,7 +17,7 @@ import { SELECTION_MAX } from "./shared";
 export const EXPLAIN_MODEL = "claude-haiku-5-5";
 export { SELECTION_MAX };
 // Part of the cache key: bump it when the prompt or the model changes.
-const VERSION = "2026-11-17";
+const VERSION = "2026-11-29";
 
 export type ExplainResult =
   | { status: "explained"; passage: Passage; explanation: Explanation }
@@ -84,6 +84,7 @@ async function cached(version: string, passage: Passage): Promise<Explanation> {
       chapter: passage.chapter,
       paragraph: passage.paragraph,
       selection: passage.selection,
+      shape: t.shape,
       model: t.model,
       requests: t.requests,
       inputTokens: t.inputTokens,

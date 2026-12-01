@@ -9,7 +9,7 @@ import { Button, LinkButton } from "@/components/ui/button";
 import { cx, FOCUS } from "@/components/ui/cx";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Explanation, Passage } from "@/lib/explain/core";
-import { SELECTION_MAX } from "@/lib/explain/shared";
+import { headline, SELECTION_MAX } from "@/lib/explain/shared";
 import { KIND_LABEL } from "@/lib/notes/types";
 import { addWord, findWord, useSaved } from "@/lib/storage";
 import { rememberExplain, returnTo } from "./explain-after-sign-in";
@@ -113,7 +113,7 @@ export function ExplainCard({
         tabIndex={-1}
         className="mt-1 rounded-sm font-serif text-2xl leading-snug focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       >
-        {hasSelection ? `“${shownText}”` : "AI explain"}
+        {hasSelection ? `“${headline(shownText)}”` : "AI explain"}
       </h2>
 
       {!isLoaded ? (
@@ -125,7 +125,7 @@ export function ExplainCard({
           </p>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
             It takes a minute, and you&apos;ll come back right here
-            {hasSelection ? <>, with “{start.text}” explained</> : null}.
+            {hasSelection ? <>, with “{headline(start.text)}” explained</> : null}.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <LinkButton href={`/sign-up?redirect_url=${back}`} onClick={remember}>
@@ -138,8 +138,8 @@ export function ExplainCard({
         </div>
       ) : !hasSelection ? (
         <p className="mt-3 font-serif text-lg leading-relaxed">
-          Select a word or a line in the text (up to {SELECTION_MAX} characters), then choose AI explain. You&apos;ll
-          see what it means in that sentence, as Austen used it.
+          Select a word, a phrase or a whole sentence in the text (up to {SELECTION_MAX} characters), then choose AI
+          explain. You&apos;ll see what it means in that sentence, as Austen used it.
         </p>
       ) : (
         <div aria-live="polite" className="mt-3">
@@ -175,7 +175,7 @@ function Answer({
   if (result === "loading") {
     return (
       <div>
-        <p className="sr-only">Explaining “{text}”…</p>
+        <p className="sr-only">Explaining “{headline(text)}”…</p>
         <Skeleton lines={3} />
         <p className="mt-3 text-sm text-muted">Reading the sentence and checking sources. This takes a few seconds.</p>
       </div>
@@ -187,7 +187,7 @@ function Answer({
     case "not_explained":
       return (
         <div className="rounded-md bg-paper px-4 py-3">
-          <p className="font-serif text-lg leading-relaxed">We couldn&apos;t explain “{text}”.</p>
+          <p className="font-serif text-lg leading-relaxed">We couldn&apos;t explain “{headline(text)}”.</p>
           <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
             Try selecting fewer words, or save it with your own note.
           </p>
@@ -201,7 +201,7 @@ function Answer({
         <div className="rounded-md bg-paper px-4 py-3">
           <p className="font-serif text-lg leading-relaxed">Select words from one paragraph.</p>
           <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
-            AI explain works on a word or a line inside a single paragraph of the text. Select again, then choose
+            AI explain works on a word, a phrase or a sentence inside a single paragraph of the text. Select again, then choose
             AI explain.
           </p>
         </div>
@@ -279,12 +279,14 @@ function Explained({ passage, explanation, chapter }: { passage: Passage; explan
       myNote: "",
       explanation,
     });
-    setStatus(result.ok ? `Saved “${passage.selection}” to your notebook.` : `“${passage.selection}” is already in your notebook.`);
+    const name = headline(passage.selection);
+    setStatus(result.ok ? `Saved “${name}” to your notebook.` : `“${name}” is already in your notebook.`);
   }
 
   return (
-    <article aria-label={`What “${passage.selection}” means here`}>
-      <p className="eyebrow">{KIND_LABEL[explanation.kind]}</p>
+    <article aria-label={`What “${headline(passage.selection)}” means here`}>
+      {/* A line's note is its gist, whatever it turns on; a word's is language or a custom. */}
+      <p className="eyebrow">{explanation.terms ? "The line" : KIND_LABEL[explanation.kind]}</p>
       <div className="mt-1">
         <ExplanationSummary explanation={explanation} />
       </div>
