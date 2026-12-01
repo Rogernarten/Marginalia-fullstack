@@ -53,7 +53,8 @@ What's different from the [plan](#plan-for-v2-1-december):
   29 times across six runs: mostly noise. What does repeat is who said what, which is
   [#9](https://github.com/Rogernarten/Marginalia-fullstack/issues/9).
 - **Not in v2:** saving words from a shelf book, PDF and Word files, and search by meaning. Also
-  Mike's daily goal and Kim's quiet mode, which the plan had already put off.
+  Mike's daily goal and Kim's quiet mode, which the plan had already put off. The shelf's next
+  version is in [Next](#next-a-real-shelf-v3).
 
 ### A first visit, again ([#14](https://github.com/Rogernarten/Marginalia-fullstack/issues/14))
 
@@ -251,6 +252,21 @@ Left as is: on a laptop, the Continue card is shorter than This week beside it.
 ⏳ Kim, Tom and Mike are trying v2 on the live site this morning, with
 [six tasks](docs/v2-test-tasks.md). The last task is adding their own copy of Marcuse. Where
 each one got stuck, and what was fixed, goes here.
+
+### Next: a real shelf (v3)
+
+A reader's feedback on v2: the shelf is too bare, and it still puts *Pride and Prejudice* on
+top. A real shelf, like WeChat Read's, would be one where you open a book and find its contents
+and a search inside it. That came on the morning of the freeze, so it's the plan for v3, in
+[#9](https://github.com/Rogernarten/Marginalia-fullstack/issues/9):
+- **A shelf of covers, every book equal,** ordered by when it was last read. A first visit still
+  starts with Austen, because the tour is in her Chapter 1.
+- **Contents inside a book,** from the file's own headings: an EPUB's table of contents, and
+  Gutenberg's chapter lines. A book without headings lists its parts.
+- **Search inside a book.** Each result shows its context and jumps to its paragraph. Results
+  past the reader's place are marked as ahead.
+- **One reader for every book, *Pride and Prejudice* included,** so that words from any book can
+  be saved to the notebook.
 
 ### Security Pass
 
