@@ -17,7 +17,7 @@ import { SELECTION_MAX } from "./shared";
 export const EXPLAIN_MODEL = "claude-haiku-5-5";
 export { SELECTION_MAX };
 // Part of the cache key: bump it when the prompt or the model changes.
-const VERSION = "2026-11-29";
+const VERSION = "2026-12-01";
 
 export type ExplainResult =
   | { status: "explained"; passage: Passage; explanation: Explanation }

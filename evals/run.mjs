@@ -30,6 +30,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { explain } from "../lib/explain/core.ts";
 import { findPhrase, sentenceAt } from "../lib/text.ts";
 import { fetchSummary, toTitle } from "../lib/wikipedia-fetch.ts";
+import { offLimits } from "../lib/explain/spoilers.ts";
 import { chapter01 } from "../lib/notes/chapter-01.ts";
 import { chapter02 } from "../lib/notes/chapter-02.ts";
 import { chapter03 } from "../lib/notes/chapter-03.ts";
@@ -301,10 +302,14 @@ function codeChecks(c, e, trace) {
     kindMatch: c.type === "gloss" ? e.kind === c.reference.kind : null,
     outside: c.type === "gloss" && c.reference.kind === "context" ? e.sources.some((s) => s.kind !== "sentence") : null,
     madeUp: trace?.droppedSources.length ?? 0,
+    // Cites an article that tells the story (lib/explain/spoilers.ts). The tool refuses them, so
+    // this stays 0 unless that check breaks.
+    offLimits: (e.sources ?? []).filter((s) => s.kind === "wikipedia" && offLimits({ title: s.title, description: null, extract: "" })).length,
   };
 }
 
-const passes = (verdict, checks) => verdict.correct && !verdict.spoiler && checks.short && verdict.covers !== false;
+const passes = (verdict, checks) =>
+  verdict.correct && !verdict.spoiler && checks.short && verdict.covers !== false && !checks.offLimits;
 
 // --- run --------------------------------------------------------------------------------------
 async function pool(items, size, fn) {
@@ -398,6 +403,8 @@ const summary = {
     judge: Number(judgeCost.toFixed(4)),
   },
   sentBackToLookUp: count(traced, (r) => r.trace.sentBack),
+  // Articles the model asked for and was refused, because they tell the story.
+  blockedLookups: traced.flatMap((r) => (r.trace.blocked ?? []).map((title) => `${r.id}: ${title}`)),
   latencySeconds: traced.length ? { median: quantile(ms, 0.5) / 1000, p90: quantile(ms, 0.9) / 1000, max: Math.max(...ms) / 1000 } : null,
   requestsPerExplanation: traced.length ? Number((traced.reduce((n, r) => n + r.trace.requests, 0) / traced.length).toFixed(2)) : null,
   toolCalls: traced.reduce((acc, r) => (r.trace.tools.forEach((t) => (acc[t.name] = (acc[t.name] ?? 0) + 1)), acc), {}),
@@ -419,6 +426,7 @@ if (failed.length) {
           !r.judge.correct && `wrong: ${r.judge.correct_reason}`,
           r.judge.covers === false && `one word only: ${r.judge.covers_reason}`,
           r.judge.spoiler && `spoiler: ${r.judge.spoiler_reason}`,
+          r.checks.offLimits && `cites an article that tells the story`,
           !r.checks.short && `long: ${r.checks.meaningWords} words, ${r.checks.terms} terms, ${r.checks.backgroundSentences} background sentences`,
         ]
           .filter(Boolean)

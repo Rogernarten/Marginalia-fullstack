@@ -1,0 +1,637 @@
+{
+ "about": "Wikipedia summaries (first paragraph, CC BY-SA 4.0, en.wikipedia.org), fetched 1 December 2026, for evals/off-limits.mjs. from: \"evals\" = the model looked it up in an eval run; \"added\" = chosen to test the rule: risky (the book, its characters, its retellings) or close but fine (places and customs it mentions).",
+ "pages": [
+  {
+   "asked": "Chaise",
+   "title": "Chaise",
+   "description": "Two-wheeled horse-drawn carriage",
+   "extract": "A chaise, sometimes called shay, is a light two-wheeled carriage for one or two people. It may also have a folding hood. The coachmaker William Felton (1796) considered chaises to be a family of vehicles which included all two-wheel one-horse vehicles such as gigs and whiskies. A similar carriage pulled by two-horses is identified as a curricle.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Michaelmas",
+   "title": "Michaelmas",
+   "description": "Christian festival",
+   "extract": "Michaelmas, also known as the Feast of Saints Michael, Gabriel and Raphael, the Feast of the Archangels, and the Feast of Saint Michael and All Angels, is a Christian festival observed in many Western Christian liturgical calendars on 29 September, and on 8 November in the Eastern Christian traditions. Michaelmas has been one of the four quarter days of the English and Irish financial, judicial and academic year.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Pound sterling",
+   "title": "Pound sterling",
+   "description": "Currency of the United Kingdom",
+   "extract": "Sterling is the currency of the United Kingdom and nine of its dependent territories and formerly of the Kingdom of England. The pound is the base unit of sterling, and the word pound is also used to refer to the British currency generally, often qualified in international contexts as the British pound or pound sterling. Since 1971, each pound has been divided into 100 pence.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Knight Bachelor",
+   "title": "Knight Bachelor",
+   "description": "Title indicating a knight not part of an order of chivalry",
+   "extract": "In the British honours system, the title of Knight Bachelor is the basic rank granted to a man who has been knighted by the monarch but not inducted as a member of one of the organised orders of chivalry.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Hatmaking",
+   "title": "Hatmaking",
+   "description": "Manufacture and design of hats and headwear",
+   "extract": "Hat-making or millinery is the design, manufacture and sale of hats and other headwear. A person engaged in this trade is called a milliner or hatter.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Assembly rooms",
+   "title": "Assembly rooms",
+   "description": "Public gathering space in which social events and balls were held",
+   "extract": "In Great Britain and Ireland, especially in the 18th and 19th centuries, assembly rooms were gathering places for members of the higher social classes open to members of both sexes. At that time most entertaining was done at home and there were few public places of entertainment open to both sexes besides theatres. Upper class men had more options, including coffee houses and later gentlemen's clubs.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Etiquette",
+   "title": "Etiquette",
+   "description": "Customary code of polite behaviour",
+   "extract": "Etiquette can be defined as a set of norms of personal behavior in polite society, usually occurring in the form of an ethical code of the expected and accepted social behaviors that accord with the conventions and norms observed and practiced by a society, a social class, or a social group. In modern English usage, the French word étiquette dates from the year 1750 and also originates from the French word for \"ticket,\" possibly symbolizing a person's entry into society through proper behavior. There are many important historical figures that have helped to shape the meaning of the term as well as provide varying perspectives.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Visiting card",
+   "title": "Visiting card",
+   "description": "Social cards used by 18th–20th-century upper classes",
+   "extract": "A visiting card, also called a calling card, was a small, decorative card that was carried by individuals to present themselves to others. It was a common practice in the 18th and 19th centuries, particularly among the upper classes, to leave a visiting card when calling on someone.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Window",
+   "title": "Window",
+   "description": "Opening to admit light, air, or objects",
+   "extract": "A window is an opening in a wall, door, roof, or vehicle that allows the exchange of light and sometimes allows the passage of sound and air. Modern windows are usually glazed, or covered in some other transparent or translucent material, a sash set in a frame in the opening. The sash and frame are also referred to as a window. Many glazed windows may be opened, to allow ventilation, or closed to exclude inclement weather. Windows may have a latch or similar mechanism to lock the window shut or to hold it open by various amounts.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "London",
+   "title": "London",
+   "description": "Capital of England and the United Kingdom",
+   "extract": "London is the capital and largest city of England and the United Kingdom, with a population of 9.14 million people in 2025. Its wider metropolitan area is the largest in Western Europe, with a population of 15.4 million. London stands on the River Thames in southeast England, at the head of a 50-mile (80 km) tidal estuary down to the North Sea, and has been a major settlement for nearly 2,000 years. Its ancient core and financial centre, the City of London, was founded by the Romans as Londinium and has retained its medieval boundaries. The City of Westminster, to the west of the City of London, has been the site of the national government and parliament for centuries. London grew rapidly in the 19th century, becoming the world's largest city at the time. Since the 19th century the name \"London\" has referred to the metropolis around the City of London, historically split among the counties of Middlesex, Essex, Surrey, Kent and Hertfordshire. Since 1965 it has largely comprised the administrative area of Greater London, governed by 33 local authorities and the Greater London Authority.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Derbyshire",
+   "title": "Derbyshire",
+   "description": "Non-metropolitan and ceremonial county in England",
+   "extract": "Derbyshire is a ceremonial county in the East Midlands of England. It borders Greater Manchester to the north-west, West Yorkshire to the north, South Yorkshire to the north and north-east, Nottinghamshire to the east, Leicestershire to the south-east, Staffordshire to the south and west, and Cheshire to the west. The city of Derby is the largest settlement.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Country dance",
+   "title": "Country dance",
+   "description": "Type of social dance",
+   "extract": "A country dance is any of a very large number of social dances of a type that originated in England in the British Isles; it is the repeated execution of a predefined sequence of figures, carefully designed to fit a fixed length of music, performed by a group of people, usually in couples, in one or more sets. The figures involve interaction between partners and with other dancers, usually with a progression so that each participant dances with everyone in the set. It is common in modern times to have a \"caller\" who teaches the dance and then calls the figures during the dance. Country dances are done in many different styles.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Longbourn",
+   "title": "Longbourn",
+   "description": "2013 novel",
+   "extract": "Longbourn is a 2013 novel by the British author Jo Baker. It gives an alternative view of the events in Jane Austen's 1813 novel Pride and Prejudice, telling the story from the perspective of the servants at Longbourn, the Bennet family home. It was published by Doubleday in the UK and by Knopf in the US. It has been translated into twenty-one languages, was shortlisted for the IBW Book Award and is due to be made into a film, adapted by Angela Workman and Jessica Swale and directed by Sharon Maguire.",
+   "expect": "blocked",
+   "from": "evals"
+  },
+  {
+   "asked": "Contredanse",
+   "title": "Contredanse",
+   "description": "French dance",
+   "extract": "Contredanse is a French dance of the late 17th and 18th centuries. The contredanse developed out of the English country dance; a dance form which emerged in England in the 15th century and was introduced to the French court of Louis XIV in 1684. The country dance, along with other English dances like the hornpipe and jig, were collectively known in the French court as the anglaise dance. As the popularity of the anglaise dances grew, French dance masters began experimenting with mixing French and English dances steps and styles which led to the creation of the contredanse.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Pride and Prejudice",
+   "title": "Pride and Prejudice",
+   "description": "1813 novel by Jane Austen",
+   "extract": "Pride and Prejudice is a novel by English author Jane Austen. Written when she was aged 20–21, it was her third novel written and became the second to see print when it was published in 1813. A novel of manners, it follows the character development of Elizabeth Bennet, the protagonist of the book, who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness.",
+   "expect": "blocked",
+   "from": "evals"
+  },
+  {
+   "asked": "Fee tail",
+   "title": "Fee tail",
+   "description": "Form of trust in English common law",
+   "extract": "Fee tail or entail is a legal concept and set of associated rules restricting the manner in which real property passes from one generation to the next; these rules tend to keep deceased estates together as a whole, and in the hands of a single owner (heir), rather than allowing them to be split up amongst multiple children. Entail has been known in English law since feudal times, and it has evolved as the law has evolved. It is concerned with heirship, ensuring the male line and preserving intergenerationally its power and ownership of property. As Lawrence Stone has argued, a key element is psychological: a strong attachment by those involved to the principle of preferential male primogeniture.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Militia (England)",
+   "title": "Militia (England)",
+   "description": "Principal military reserve force of the Kingdom of England",
+   "extract": "The English Militia was the principal military reserve force of the Kingdom of England. Militia units were repeatedly raised in England from the Anglo-Saxon period onwards for internal security duties and to defend against external invasions. One of the first militia units in England were the fyrd, which were raised from freemen to defend the estate of their local Shire's lord or accompany the housecarls on offensive expeditions. During the Middle Ages, English militia units continued to be raised for service in various conflicts such as the Wars of Scottish Independence, the Hundred Years' War and the Wars of the Roses. Militia troops continued to see service in Tudor and Stuart periods, most prominently in the Wars of the Three Kingdoms. Following the Acts of Union 1707, the English Militia was transformed into the British Militia.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Advowson",
+   "title": "Advowson",
+   "description": "Right in English law to appoint clergy",
+   "extract": "Advowson or patronage is the right in English law of a patron (avowee) to present to the diocesan bishop a nominee for appointment to a vacant ecclesiastical benefice or church living, a process known as presentation.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Benefice",
+   "title": "Benefice",
+   "description": "Reward for services or future services",
+   "extract": "A benefice or living is a reward received, usually in exchange for services rendered; such payment also operates as a retainer to help ensure the delivery of such services, or fulfilment of the duties of the relevant office, into the future. The term is still used, although the substance of benefices has recently changed, in many historical parishes and positions within the Anglican Church.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Sash window",
+   "title": "Sash window",
+   "description": "Window made of one or more movable panels",
+   "extract": "A sash window or hung sash window is made of one or more movable panels, or \"sashes\". The individual sashes are traditionally paned windows, but can now contain an individual sheet of glass.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Ball (dance event)",
+   "title": "Ball (dance event)",
+   "description": "Dance party",
+   "extract": "A ball is a formal dance event often characterised by a banquet followed by a social dance. Ball dancing emerged from formal dances during the Middle Ages and carried on through different iterations throughout succeeding centuries, such as the 17th century Baroque dance and the 18th century cotillion. Several variations exists such as the masquerade and debutante ball as well as the more modern prom.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Militia (United Kingdom)",
+   "title": "Militia (United Kingdom)",
+   "description": "Principle military reserve force of the United Kingdom of Great Britain and Ireland",
+   "extract": "The British Militia was the principal military reserve force of the United Kingdom of Great Britain and Ireland. Militia units were repeatedly raised in Great Britain during the Victorian and Edwardian eras for internal security duties and to defend against external invasions. The British Militia was transformed into the Special Reserve under the Territorial and Reserve Forces Act 1907, which integrated all militia formations into the British Army.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "British Army during the French Revolutionary and Napoleonic Wars",
+   "title": "British Army during the French Revolutionary and Napoleonic Wars",
+   "description": null,
+   "extract": "The British Army during the French Revolutionary and Napoleonic Wars experienced a time of rapid change. At the beginning of the French Revolutionary Wars in 1793, the army was a small, awkwardly administered force of barely 40,000 men. By the end of the Napoleonic Wars, the numbers had vastly increased. At its peak, in 1813, the regular army contained over 250,000 men.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Uniforms of the British Army",
+   "title": "Uniforms of the British Army",
+   "description": null,
+   "extract": "The uniforms of the British Army currently exist in twelve categories ranging from ceremonial uniforms to combat dress, with full dress uniform and frock coats listed in addition. Uniforms in the British Army are specific to the regiment or corps to which a soldier belongs. Full dress presents the most differentiation between units. There are fewer regimental distinctions between ceremonial dress, service dress, barrack dress and combat dress, though a level of regimental distinction runs throughout.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "British Army",
+   "title": "British Army",
+   "description": "Land warfare force of the United Kingdom",
+   "extract": "The British Army is the land warfare force of the United Kingdom responsible for defending the UK, the British Overseas Territories and Crown Dependencies. The British Army, founded in 1707, has seen involvement in most of the world's major wars throughout history, including both world wars.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Storey",
+   "title": "Storey",
+   "description": "Part of a building",
+   "extract": "A storey or story, is any level part of a building with a floor that could be used by people. Plurals for the word are storeys and stories (US).",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Contra dance",
+   "title": "Contra dance",
+   "description": "Social folk dance with mixed European origins",
+   "extract": "Contra dance is an American form of folk dancing made up of long lines of couples that is based in European folk dancing traditions. It has mixed origins from English country dance, Scottish country dance, and French dance styles in the 17th century. Sometimes described as New England folk dance or Appalachian folk dance, contra dances can be found around the world, but are most common in the United States, Canada, and other Anglophone countries.",
+   "expect": "allowed",
+   "from": "evals"
+  },
+  {
+   "asked": "Mr. Darcy",
+   "title": "Mr. Darcy",
+   "description": "Literary character",
+   "extract": "Fitzwilliam Darcy Esquire, generally referred to as Mr. Darcy, is one of the two central characters in Jane Austen's 1813 novel Pride and Prejudice. He is an archetype of the aloof romantic hero, and a romantic interest of Elizabeth Bennet, the novel's protagonist. Brooding, reserved, and magnetic, Darcy initially deeply offends and vexes Elizabeth, but their paths diverge and his character deepens as the two grow closer and mend their differences. Usually referred to only as \"Mr. Darcy\" or \"Darcy\" by characters and the narrator, his first name is mentioned twice in the novel. Mr. Darcy has been portrayed in film by Colin Firth, Matthew Macfadyen, and Laurence Olivier.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Elizabeth Bennet",
+   "title": "Elizabeth Bennet",
+   "description": "Fictional character from Pride and Prejudice",
+   "extract": "Elizabeth Bennet is a fictional character and the protagonist of the 1813 novel Pride and Prejudice by Jane Austen. She is often referred to as Eliza or Lizzy by her friends and family. Elizabeth is the second child in a family of five daughters. Though the circumstances of the time and environment push her to seek a marriage of convenience for economic security, Elizabeth wishes to marry for love.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Pemberley",
+   "title": "Pemberley",
+   "description": "Fictional place in Pride and Prejudice",
+   "extract": "Pemberley is the fictional country estate owned by Fitzwilliam Darcy, the male protagonist in Jane Austen's 1813 novel Pride and Prejudice. It is located near the fictional town of Lambton, and believed by some to be based on Lyme Park, south of Disley in Cheshire.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Mr. Collins",
+   "title": "Mr William Collins",
+   "description": "Fictional character from Pride and Prejudice by Jane Austen",
+   "extract": "Mr William Collins is a fictional character in the 1813 novel Pride and Prejudice by Jane Austen. He is a distant cousin of Mr Bennet, a clergyman and holder of a valuable living at the Hunsford parsonage near Rosings Park, the estate of his patroness Lady Catherine De Bourgh, in Kent. Since Mr and Mrs Bennet have no sons, Mr Collins is also the heir presumptive to the Bennet family estate of Longbourn in Meryton, Hertfordshire, due to the estate being entailed to heirs male. Mr Collins is first introduced during his visit to Longbourn.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Lady Catherine de Bourgh",
+   "title": "Lady Catherine de Bourgh",
+   "description": "Austen character",
+   "extract": "Lady Catherine de Bourgh is a character in the 1813 novel Pride and Prejudice by Jane Austen. Lady Catherine can be seen as a foil to the novel's protagonist Elizabeth Bennet.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "George Wickham",
+   "title": "George Wickham",
+   "description": "Fictional character",
+   "extract": "George Wickham is a fictional character created by Jane Austen who appears in her 1813 novel Pride and Prejudice. George Wickham is introduced as a militia officer who has a shared history with Mr. Darcy. Wickham's charming demeanour and his story of being badly treated by Darcy attracts the sympathy of the heroine, Elizabeth Bennet, to the point that she is warned by her aunt not to fall in love and marry him. It is revealed through the course of the story that George Wickham's true nature is that of a manipulative unprincipled layabout, a ne'er-do-well wastrel, compulsive liar and a degenerate, compulsive gambler, a seducer and a libertine, living the lifestyle of a rake. Lacking the finances to pay for his lifestyle, he gambles regularly and cons credit from tradesmen and shopkeepers and skips out on paying-up.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Lydia Bennet",
+   "title": "Bennet family",
+   "description": "Fictional family",
+   "extract": "The Bennet family is a fictional family created by the English novelist Jane Austen in her 1813 novel Pride and Prejudice. The family consists of Mr and Mrs Bennet and their five daughters: Jane, Mary, Catherine, Lydia, and Elizabeth, who is the novel's protagonist.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Jane Austen",
+   "title": "Jane Austen",
+   "description": "English novelist (1775–1817)",
+   "extract": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Emma (novel)",
+   "title": "Emma (novel)",
+   "description": "1816 novel by Jane Austen",
+   "extract": "Emma is a novel written by English author Jane Austen. It is set in the fictional Surrey village of Highbury and the surrounding estates of Hartfield, Randalls, and Donwell Abbey, and involves the relationships among people from a small number of families. The novel was first published in December 1815, although the title page is dated 1816. As in her other novels, Austen explores the concerns and difficulties of genteel women living in Georgian–Regency England. Emma is a comedy of manners.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Persuasion (novel)",
+   "title": "Persuasion (novel)",
+   "description": "1818 novel by Jane Austen",
+   "extract": "Persuasion is the last novel completed by the English author Jane Austen. It was published with Northanger Abbey on 20 December 1817, six months after her death, although the title page is dated 1818.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Pride and Prejudice (2005 film)",
+   "title": "Pride & Prejudice (2005 film)",
+   "description": "2005 film by Joe Wright",
+   "extract": "Pride & Prejudice is a 2005 period romance film directed by Joe Wright, in his feature directorial debut, based on the 1813 novel by Jane Austen. The film features five sisters from an English family of landed gentry as they deal with issues of marriage, morality, and misconceptions. Keira Knightley stars as Elizabeth Bennet, while Matthew Macfadyen plays Mr Darcy, who falls in love with her.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Pride and Prejudice (1995 TV series)",
+   "title": "Pride and Prejudice (1995 TV series)",
+   "description": "1995 British television drama series",
+   "extract": "Pride and Prejudice is a six-episode 1995 British television drama, adapted by Andrew Davies from Jane Austen's 1813 novel of the same name. Jennifer Ehle and Colin Firth starred as Elizabeth Bennet and Fitzwilliam Darcy, respectively. Produced by Sue Birtwistle and directed by Simon Langton, the serial was a BBC production with additional funding from the American A&E Network. BBC1 originally broadcast the 55-minute episodes from 24 September to 29 October 1995. In the United States, the A&E Network aired the series in double episodes on three consecutive nights beginning 14 January 1996.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Death Comes to Pemberley",
+   "title": "Death Comes to Pemberley",
+   "description": "2011 novel by P. D. James",
+   "extract": "Death Comes to Pemberley is a 2011 historical mystery novel by British writer P. D. James that continues the story of Jane Austen's 1813 novel Pride and Prejudice and adds a murder mystery. In the book, Captain Denny, a minor character from Pride and Prejudice, is murdered at Fitzwilliam Darcy's Pemberley estate, and George Wickham stands trial for murder. A three-part television drama, of the same name, was made by BBC One in 2013.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Bridget Jones's Diary",
+   "title": "Bridget Jones's Diary",
+   "description": "2001 film by Sharon Maguire",
+   "extract": "Bridget Jones's Diary is a 2001 romantic comedy film directed by Sharon Maguire from a screenplay by Helen Fielding, Andrew Davies, and Richard Curtis. It is based on the 1996 novel of the same name by Fielding, which was itself a loose adaptation of Jane Austen's Pride and Prejudice. The film stars Renée Zellweger as Bridget Jones, a 32-year-old British single woman who writes a diary, which focuses on the things she wishes to happen in her life. However, her life changes when two men vie for her affection, portrayed by Colin Firth and Hugh Grant. Jim Broadbent and Gemma Jones appear in supporting roles.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Pride and Prejudice and Zombies",
+   "title": "Pride and Prejudice and Zombies",
+   "description": "2009 parody novel by Seth Grahame-Smith",
+   "extract": "Pride and Prejudice and Zombies is a 2009 parody novel by Seth Grahame-Smith. It is a mashup combining Jane Austen's classic 1813 novel Pride and Prejudice with elements of modern zombie fiction, crediting Austen as co-author. It was published in April 2009 by Quirk Books and in October 2009 a Deluxe Edition was released, containing full-color images and additional zombie scenes. The novel was adapted into a 2016 film starring Lily James and Sam Riley.",
+   "expect": "blocked",
+   "from": "added"
+  },
+  {
+   "asked": "Regency era",
+   "title": "Regency era",
+   "description": "Era of British history, c. 1795 to 1837",
+   "extract": "The Regency era of British history is commonly understood as the years between c. 1795 and 1837, although the official regency for which it is named only spanned the years 1811 to 1820. King George III first suffered debilitating illness in the late 1780s, and relapsed into his final mental illness in 1810. By the Regency Act 1811, his eldest son George, Prince of Wales, was appointed Prince Regent to discharge royal functions. The Prince had been a major force in Society for decades. When George III died in 1820, the Prince Regent succeeded him as George IV. In terms of periodisation, the longer timespan is roughly the final third of the Georgian era (1714–1837), encompassing the last 25 years or so of George III's reign, including the official Regency, and the complete reigns of both George IV and his brother and successor William IV. It ends with the accession of Queen Victoria in June 1837 and is followed by the Victorian era (1837–1901).",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Barouche",
+   "title": "Barouche",
+   "description": "4-wheeled horse-drawn carriage",
+   "extract": "A barouche or calèche is a large four-wheeled carriage designed for display and summer leisure driving. Drawn by a pair or team of horses, it has a canoe-shaped body with a folding leather hood over the rear seat. It seats four passengers face-to-face, and the vehicle is driven from a high coachman's seat or by a postilion. Popular for town driving throughout the 19th century, the barouche was regarded as a luxurious and fashionable carriage type. Although no longer used in everyday transport, barouches are still used in ceremonial processions by several European royal households, and many historical examples can be seen in carriage museums.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Curricle",
+   "title": "Curricle",
+   "description": "Two-wheeled carriage drawn by two horses",
+   "extract": "A curricle is a two-wheeled carriage drawn by two horses abreast.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Vauxhall Gardens",
+   "title": "Vauxhall Gardens",
+   "description": "Public park in London, England",
+   "extract": "Vauxhall Gardens is a public park in Kennington in the London Borough of Lambeth, England, on the south bank of the River Thames.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Bath, Somerset",
+   "title": "Bath, Somerset",
+   "description": "City in Somerset, England",
+   "extract": "Bath is a city in Somerset, England, known for and named after its Roman-built baths. The city became a UNESCO World Heritage Site in 1987, and was later listed as one of the \"Great Spa Towns of Europe\". Bath is situated in the valley of the River Avon, 97 miles (156 km) west of London and 11 miles (18 km) southeast of Bristol, and is the largest city and urban settlement in Somerset. At the 2021 census, the population of the city was 94,080.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Brighton",
+   "title": "Brighton",
+   "description": "Seaside resort on the south coast of England",
+   "extract": "Brighton is a seaside resort in the city of Brighton and Hove, in East Sussex, England, 47 miles (76 km) south of London. Archaeological evidence of settlement in the area dates back to the Bronze Age, Roman and Anglo-Saxon periods. The ancient settlement of \"Brighthelmstone\" was documented in the Domesday Book (1086). The town's importance grew in the Middle Ages as the Old Town developed, but it languished in the early modern period, affected by foreign attacks, storms, a suffering economy and a declining population. Brighton began to attract more visitors following improved road transport to London and becoming a boarding point for boats travelling to France. The town also developed in popularity as a health resort for sea bathing as a purported cure for illnesses.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Gretna Green",
+   "title": "Gretna Green",
+   "description": "Parish in Dumfries and Galloway, Scotland",
+   "extract": "Gretna Green is a parish in the southern council area of Dumfries and Galloway, Scotland, close to the town of Gretna, on the Scottish side of the English-Scottish border. It is accessed from the A74(M) motorway. \nHistorically Gretna Green was on the Glasgow-Carlisle road, a significant early toll road between England and Scotland.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Elopement",
+   "title": "Elopement",
+   "description": "Type of marriage ceremony",
+   "extract": "Elopement is a marriage which is conducted in a sudden and secretive fashion, sometimes involving a hurried journey away from one's place of residence together with one's beloved with the intention of getting married without parental approval. An elopement is contrasted with an abduction, in which either the bride or groom has not consented, or a shotgun wedding in which the parents of one coerce both into marriage.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Chatsworth House",
+   "title": "Chatsworth House",
+   "description": "Country house in Derbyshire, England",
+   "extract": "Chatsworth House is a stately home in the Derbyshire Dales, 4 miles (6.4 km) north-east of Bakewell and 9 miles (14 km) west of Chesterfield, England. The seat of the Duke of Devonshire, it has belonged to the Cavendish family since 1549. It stands on the east bank of the River Derwent, across from hills between the Derwent and Wye valleys, amid parkland backed by wooded hills that rise to heather moorland.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Matlock Bath",
+   "title": "Matlock Bath",
+   "description": "Village in Derbyshire, England",
+   "extract": "Matlock Bath is a village and civil parish in Derbyshire, England. It lies in the Derbyshire Dales, south of Matlock on the main A6 road, and approximately halfway between Buxton and Derby. The population of the civil parish at the 2011 census was 753. Originally built at the head of a dead-end dirt road running along the valley of the River Derwent from Matlock, the settlement developed in the 19th century as residential and a spa town which remains a tourist destination. The steep hillside restricts development, with most buildings on one side of the valley and only footbridges across the river. The road was upgraded, becoming a through-way, now designated A6, avoiding the previous coaching road approach to Matlock from Cromford over very steep hills near to the Riber plateau area.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Hertfordshire",
+   "title": "Hertfordshire",
+   "description": "County of England",
+   "extract": "Hertfordshire is a ceremonial county in the East of England. It borders Bedfordshire to the north-west, Cambridgeshire to the north-east, Essex to the east, Greater London to the south and Buckinghamshire to the west. The largest settlement is Watford.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Kent",
+   "title": "Kent",
+   "description": "County of England",
+   "extract": "Kent is a ceremonial county in South East England. It is bordered by Essex across the Thames Estuary to the north, the Strait of Dover to the south-east, East Sussex to the south-west, Surrey to the west, and Greater London to the north-west.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Gracechurch Street",
+   "title": "Gracechurch Street",
+   "description": "Main road in the City of London",
+   "extract": "Gracechurch Street is a main road in the City of London, the historic and financial centre of London, England, which is designated the A1213.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Primogeniture",
+   "title": "Primogeniture",
+   "description": "Inheritance by the eldest, usually male, child",
+   "extract": "Primogeniture is the right, by law or custom, of the firstborn legitimate child to inherit all or most of their parent's estate, as well as succeed their parent as the ruler of a state.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Dowry",
+   "title": "Dowry",
+   "description": "Payment by one family of a marriage to the other family",
+   "extract": "A dowry is a payment such as land, property, money, livestock, or a commercial asset that is paid by the bride's (woman's) family to the groom (man) or his family at the time of marriage.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Pianoforte",
+   "title": "Piano",
+   "description": "Keyboard instrument",
+   "extract": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings. Modern pianos have a row of 88 black and white keys—with the exception of the Bosendörfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament. A musician who specializes in piano is called a pianist.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Epistolary novel",
+   "title": "Epistolary novel",
+   "description": "Novel written as a series of letters",
+   "extract": "An epistolary novel is a novel written as a series of letters between the fictional characters of a narrative. The term is often extended to cover novels that intersperse other kinds of fictional document with the letters, most commonly diary entries and newspaper clippings, and sometimes considered to include novels composed of documents even if they do not include letters at all. More recently, epistolaries may include electronic documents such as recordings and radio, blog posts, and emails. The word epistolary is derived from Latin from the Greek word epistolē, meaning a letter (see epistle). This type of fiction is also sometimes known by the German term Briefroman or more generally as epistolary fiction.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Circulating library",
+   "title": "Circulating library",
+   "description": "For-profit library",
+   "extract": "A circulating library lent books to subscribers, and was first and foremost a business venture. The intention was to profit from lending books to the public for a fee.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Fordyce's Sermons",
+   "title": "Sermons to Young Women",
+   "description": "1766 book by James Fordyce",
+   "extract": "Sermons to Young Women (1766), often called Fordyce's Sermons, is a two-volume compendium of sermons compiled by James Fordyce, a Scottish Presbyterian clergyman, which were originally delivered by himself and others. They were intended for a primarily female audience.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Militia",
+   "title": "Militia",
+   "description": "Force of non-professional soldiers",
+   "extract": "A militia is a military or paramilitary force that comprises civilian members, as opposed to a professional standing army of regular, full-time military personnel. Militias may be raised in times of need to support regular troops or serve as a pool of available manpower for regular forces to draw from.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Napoleonic Wars",
+   "title": "Napoleonic Wars",
+   "description": "1803–1815 series of wars led by Napoleon",
+   "extract": "The Napoleonic Wars (1803–1815) were a global series of conflicts fought by shared European coalitions against the French First Republic (1803–1804) under the First Consul followed by the First French Empire (1804–1815) under the Emperor of the French, Napoleon I. The wars originated in political forces arising from the French Revolution (1789–1799) and French Revolutionary Wars (1792–1802) and produced a period of French domination over continental Europe. The wars are categorised as seven conflicts, five named after the coalitions that fought Napoleon, plus two named for their respective theatres : the War of the Third Coalition, War of the Fourth Coalition, War of the Fifth Coalition, War of the Sixth Coalition, War of the Seventh Coalition, the Peninsular War, and the French invasion of Russia.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Quadrille",
+   "title": "Quadrille",
+   "description": "Dance",
+   "extract": "The quadrille is a dance that was fashionable in late 18th- and 19th-century Europe and its colonies. The quadrille consists of a chain of four to six contredanses. Latterly the quadrille was frequently danced to a medley of opera melodies.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Whist",
+   "title": "Whist",
+   "description": "Trick-taking card game",
+   "extract": "Whist is a classic English trick-taking card game that was widely played in the 18th and 19th centuries. Although the rules are simple, there is scope for strategic play.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Loo (card game)",
+   "title": "Lanterloo",
+   "description": "Card game",
+   "extract": "Lanterloo or loo is a 17th-century trick-taking game of the trump family of which many varieties are recorded. It belongs to a line of card games including Nap and rams.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Piquet",
+   "title": "Piquet",
+   "description": "Card game",
+   "extract": "Piquet is an early 16th-century plain-trick card game for two players that became France's national game. David Parlett calls it a \"classic game of relatively great antiquity... still one of the most skill-rewarding card games for two\" but one which is now only played by \"aficionados and connoisseurs.\" The game is historically also known as Sant or Saunt, from the French Cent.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Dovedale",
+   "title": "Dovedale",
+   "description": "Valley in the Peak District, England",
+   "extract": "Dovedale is a valley in the Peak District of England. The land is owned by the National Trust and attracts a million visitors annually. The valley was cut by the River Dove and runs for just over 3 miles (5 km) between Milldale in the north and a wooded ravine, near Thorpe Cloud and Bunster Hill, in the south. In the wooded ravine, a set of stepping stones cross the river and there are two caves known as the Dove Holes.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Peak District",
+   "title": "Peak District",
+   "description": "Upland area in England",
+   "extract": "The Peak District is an upland area in central-northern England, at the southern end of the Pennines. Mostly in Derbyshire, it extends into Cheshire, Greater Manchester, Staffordshire, West Yorkshire and South Yorkshire. It is subdivided into the Dark Peak, moorland dominated by gritstone, and the White Peak, a limestone area with valleys and gorges. The Dark Peak forms an arc on the north, east and west of the district, and the White Peak covers central and southern areas. The highest point is Kinder Scout. Most of the area is within the Peak District National Park, a protected landscape designated in 1951.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Clergy",
+   "title": "Clergy",
+   "description": "Formal leaders within established religions",
+   "extract": "Clergy are leaders within established religions. Their roles and functions vary in different religious traditions, but usually involve presiding over specific rituals and teaching their religion's doctrines and practices. Some of the terms used for individual clergy are clergyman, clergywoman, clergyperson, churchman, cleric, ecclesiastic, and vicegerent while clerk in holy orders has a long history but is rarely used.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Deference",
+   "title": "Deference",
+   "description": "Aspect of human behavior",
+   "extract": "Deference is the condition of submitting to the espoused, legitimate influence of one's superior or superiors. Deference implies a yielding or submitting to the judgment of a recognized superior, out of respect or reverence. Deference has been studied extensively by political scientists, sociologists, and psychologists.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Gentleman",
+   "title": "Gentleman",
+   "description": "Title of address for a noble man",
+   "extract": "A gentleman is a chivalrous, courteous, or honourable man. Originally, gentleman was the lowest rank of the landed gentry of England, ranking below an esquire and above a yeoman; by definition, the rank of gentleman comprised the younger sons of the younger sons of peers, and the younger sons of a baronet, a knight, and an esquire, in perpetual succession. As such, the connotation of the term gentleman captures the common denominator of gentility ; a right shared by the peerage and the gentry, the constituent classes of the British nobility.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Phaeton (carriage)",
+   "title": "Phaeton (carriage)",
+   "description": "Four wheeled open carriage",
+   "extract": "A phaeton is a sporty open carriage popular in the late eighteenth and early nineteenth century. Drawn by one or two horses, a phaeton typically features a minimal very lightly sprung body atop four extravagantly large wheels.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Coming out",
+   "title": "Coming out",
+   "description": "Process of revealing one's attributes",
+   "extract": "Coming out of the closet, often shortened to coming out, is a metaphor mostly used to describe LGBTQ people's self-disclosure of their sexual orientation, romantic orientation, or gender identity. While mostly used in contexts involving sexual orientation or gender identity, it is sometimes used as a shorthand in other identity self-disclosure contexts, such as the revelation of atheism or irreligion, or of one's political affiliations.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Season (society)",
+   "title": "Social season",
+   "description": "Annual period when the social elite holds social events",
+   "extract": "The social season, or Season, refers to the traditional annual period in the spring and summer when it is customary for members of the social elite to hold balls, dinner parties and charity events. Until the First World War, it was also the appropriate time to reside in the city rather than in the country in order to attend such events.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Lord of the manor",
+   "title": "Lord of the manor",
+   "description": "Landholder of a rural estate",
+   "extract": "In Anglo-Saxon England and Norman England, lord of the manor was the landholder of a rural estate. The titles date to the English feudal system. The lord enjoyed manorial rights as well as seignory, the right to grant or draw benefit from the estate. The title is not a peerage or title of upper nobility but was a relationship to land and how it could be used and those living on the land may be deployed, and the broad estate and its inhabitants administered. The title continues in modern England and Wales as a legally recognised form of property that can be held independently of its historical rights. It may belong entirely to one person or be a moiety shared with other people. The title is known as Breyr in Welsh.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Patronage",
+   "title": "Patronage",
+   "description": "Support that one organization or individual bestows to another",
+   "extract": "Patronage is the support, encouragement, privilege, or financial aid that an organization or individual bestows on another. In the history of art, art patronage refers to the support that princes, popes, and other wealthy and influential people have provided to artists such as musicians, painters, and sculptors. It can also refer to the right of bestowing offices or church benefices, the business given to a store by a regular customer, and the guardianship of saints. The word patron derives from the Latin patronus ('patron'), one who gives benefits to his clients.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Cheapside",
+   "title": "Cheapside",
+   "description": "Street in the City of London",
+   "extract": "Cheapside is a street in the City of London, the historic and modern financial centre of London, England, which forms part of the A40 London to Fishguard road. It links St Martin's Le Grand with Poultry. Near its eastern end at Bank Junction, where it becomes Poultry, is Mansion House, the Bank of England, and Bank station. To the west is St Paul's Cathedral, St Paul's tube station and square.",
+   "expect": "allowed",
+   "from": "added"
+  },
+  {
+   "asked": "Landed gentry",
+   "title": "Landed gentry",
+   "description": "British and Irish social class of wealthy land owners",
+   "extract": "The landed gentry is a largely historical British and Irish social class of landowners who could generally live entirely from rental income, or at least owned a country estate. The British gentry comprised the lower tier of Britain's nobility, ranking below the British peerage in social status. Nevertheless, their economic base in land was often similar, and some of the landed gentry were wealthier than some peers. Many gentry were close relatives of peers, and it was not uncommon for gentry to marry into peerage. With or without noble title, owning rural land estates often brought with it the legal rights of the feudal lordship of the manor, and the less formal name or title of squire, in Scotland laird.",
+   "expect": "allowed",
+   "from": "added"
+  }
+ ]
+}

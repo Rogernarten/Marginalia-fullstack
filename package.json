@@ -10,7 +10,8 @@
     "test:e2e": "playwright test",
     "test:live": "playwright test --config playwright.live.config.ts",
     "explain": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/explain-once.mjs",
-    "eval": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/run.mjs"
+    "eval": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/run.mjs",
+    "eval:off-limits": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/off-limits.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",
