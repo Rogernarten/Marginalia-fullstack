@@ -126,6 +126,7 @@ export function useBookActions() {
       const { data, error } = await db.from("books").insert(book).select("id").single();
       if (error) {
         if (error.message.includes("at most 20")) return { error: "Your shelf is full (20 books). Remove one to add another." };
+        if (error.message.includes("out of room")) return { error: "New books can't be added right now. Try again tomorrow." };
         return { error: "That didn't save. Check your connection and try again." };
       }
       return { id: data.id as string };

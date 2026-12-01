@@ -77,13 +77,14 @@ export async function toBookPassage(
   token: string,
 ): Promise<TextPassage | "invalid" | "not_found" | "unavailable"> {
   const { book, paragraph, selection } = (input ?? {}) as Record<string, unknown>;
-  if (typeof book !== "string" || !(book in SAMPLES || BOOK_ID.test(book))) return "invalid";
+  // Object.hasOwn, not `in`: "constructor" is in every object.
+  if (typeof book !== "string" || !(Object.hasOwn(SAMPLES, book) || BOOK_ID.test(book))) return "invalid";
   if (typeof paragraph !== "number" || !Number.isInteger(paragraph) || paragraph < 0) return "invalid";
   if (typeof selection !== "string") return "invalid";
   const wanted = selection.replace(/\s+/g, " ").trim();
   if (!wanted || wanted.length > SELECTION_MAX) return "invalid";
 
-  const found = book in SAMPLES ? SAMPLES[book] : await readBook(book, token);
+  const found = Object.hasOwn(SAMPLES, book) ? SAMPLES[book] : await readBook(book, token);
   if (found === "unavailable" || found === null) return found ?? "not_found";
   const paragraphs = toParagraphs(found.text);
   if (paragraph >= paragraphs.length) return "invalid";

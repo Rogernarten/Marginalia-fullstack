@@ -261,12 +261,36 @@ each one got stuck, and what was fixed, goes here.
 | Keys out of the repo | ✅ | No `.env` file tracked; no key-shaped string in the git history (searched for Anthropic, Supabase secret, Clerk secret and JWT prefixes) |
 | Agents can't read `.env` | ✅ | Deny rules in [`.claude/settings.json`](.claude/settings.json) |
 | Only the Supabase publishable key reaches the browser | ✅ | The code reads only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; no service role key anywhere |
-| Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation; selection ≤ 600 characters (a whole sentence), two paragraphs of context |
-| Rate limit on model calls | ✅ 10 a minute, 100 a day per reader, both explain routes together | Counted in Supabase by a `security definer` function called with the reader's own token ([migration](supabase/migrations/20261129025424_create_explain_usage.sql)); readers can't read or reset the count. 429 with `Retry-After`, and the card says when it's back. If the count can't be checked, no model call. Tested on a throwaway Postgres (18 checks) and in [e2e](e2e/rate-limit.spec.ts) |
+| Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation (thinking counts; the longest real request used 1,970); selection ≤ 600 characters (a whole sentence), two paragraphs of context. At most 3 tools run at once, and an answer longer than any real one is dropped, so a reader's own book can't turn an explanation into anything but a margin note |
+| Rate limit on model calls | ✅ 10 a minute, 100 a day per reader, both explain routes together; 1,000 a day for everyone | Counted in Supabase by a `security definer` function called with the reader's own token ([migration](supabase/migrations/20261129025424_create_explain_usage.sql)); readers can't read or reset the count. 429 with `Retry-After`, and the card says when it's back. If the count can't be checked, no model call. Accounts are free on Clerk's development instance, so the day's total for everyone is the real ceiling ([migration](supabase/migrations/20261201195000_limit_storage_and_total_explanations.sql)). Tested on a throwaway Postgres (18 + 37 checks) and in [e2e](e2e/rate-limit.spec.ts) |
+| Room in the database | ✅ per reader, and 400 MB in all | At most 2,000 saved words and 20 books a reader (with a lock, so requests sent together can't pass it), reading time only for recent days, Wikipedia links ≤ 500 characters. Past 400 MB, new books and words are refused, so the Free plan's 500 MB read-only limit is never reached ([migration](supabase/migrations/20261201195000_limit_storage_and_total_explanations.sql); 37 checks on a throwaway Postgres, plus the 400 MB refusal with the limit set low) |
 | Readers' own books (`/books`) | ✅ theirs alone | `books` table: RLS with four own-rows policies, no grants for anon, select/insert/delete and update of `part` only for readers, at most 20 a reader ([migration](supabase/migrations/20261201080000_create_books.sql), 18 checks on a throwaway Postgres). `/api/explain-text` gets only an id and reads the book with the reader's token; reader B gets 404 for reader A's book ([e2e](e2e/books.spec.ts)). Title and author go into the prompt one line long, without quotes; answers are plain text; nothing is cached or logged |
 | Spending limits | ✅ Anthropic monthly limit; DeepSeek prepaid | To check again before the fair |
 | Anthropic key replaced | ⏳ | It was pasted in a chat with the agent; replacing it in Vercel and `.env.local` |
-| Security review of the whole project, fresh session | ⏳ | Last step before the fair |
+| Security review of the whole project, fresh session | ✅ 1 December | Five findings, none that reaches another reader's data; three fixed, two left for v3 (below) |
+
+#### Security review in a fresh session (1 December)
+
+A new Claude session reviewed all of `main`, code and live database, without the history of
+this one. Each finding was checked against the code before fixing it.
+
+| Finding | Severity | What was done |
+|---|---|---|
+| One account could fill the database: no limit on saved words or reading days, no length on Wikipedia links, and the 20-book count could be passed by sending requests together. Past 500 MB, Supabase's Free plan turns the project read-only for everyone | Medium | Fixed: *Room in the database*, above |
+| The explain limit is per account, and accounts cost nothing: Clerk's development instance takes `+clerk_test` addresses with no email | Medium | Fixed: 1,000 a day for everyone together; Anthropic's monthly spending limit is the hard ceiling. Clerk stays on development keys (a course rule) |
+| A reader's own book can tell the model what to do, so `/api/explain-text` could be used for other answers, with up to 4 × 4000 output tokens and any number of Wikipedia lookups | Medium | Fixed: at most 3 tools at once (the evals never asked for more than 2), and an answer longer than any real one is dropped (the longest of 1,011 real answers: 313 characters). Not done as suggested: `max_tokens` of 500–1,000 would cut real answers, since thinking counts and the longest real request used 1,970. Evals before and after, run at the same time on the same cases: 75 → 76 of 87 on Austen, 8 → 8 of 10 on Hegel, no answer dropped and no tool refused, so the cases that flipped are the usual noise ([before](evals/runs/20261201-2055-claude-haiku-5-5-before.json), [after](evals/runs/20261201-2055-claude-haiku-5-5.json)) |
+| A Wikipedia edit could reach every reader for a week, through Austen's shared explanation cache | Low | Left for v3: a prompt line that tool results are reference, not instructions (an AI change, so with evals), and a tag to clear one cached answer. Answers are plain text and link only to Wikipedia; bumping `VERSION` clears the cache now |
+| `/api/lookup` has no limit of its own, so a loop of new titles reaches Wikipedia under the app's name | Low | Left for v3: a per-reader count like explain's. Each title is cached for a day |
+| Small: `constructor` as a book id gave a 500; a failed lookup logged its title, which can come from a reader's book | — | Fixed |
+
+Checked and fine: row-level security on every table of the live database; the row lock in
+`count_explanation()`; no cache shared between readers but Austen's; no `dangerouslySetInnerHTML`
+or `innerHTML`, and imported HTML and EPUB parsed with `DOMParser`, which runs no scripts; keys
+only in server-only modules. `npm audit` reports advisories only in the ESLint toolchain, which
+isn't deployed.
+
+Outside this repo: the Supabase project also holds another app's tables, of public Wikipedia
+edits, which any signed-in reader can read. Left as it is; the 400 MB ceiling covers both apps.
 
 ## Project v1: AI explain in the margin
 
