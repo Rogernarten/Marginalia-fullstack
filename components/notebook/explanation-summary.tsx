@@ -3,18 +3,30 @@
 import { Fragment } from "react";
 import { arriveAt } from "@/components/reader/reading-position";
 import { ExternalLink, TextLink } from "@/components/ui/button";
-import type { Explanation, Source } from "@/lib/explain/core";
+import type { Explanation, Source, Term } from "@/lib/explain/core";
 import { positionHref } from "@/lib/storage";
 
 /**
- * An explanation from Explain: the meaning first, then the background, then what it was based
- * on and that a model wrote it. Used in the margin, on a saved word and in the notebook.
+ * An explanation from Explain: the meaning first (for a line, its gist, then the few words in
+ * it glossed), then the background, then what it was based on and that a model wrote it. Used
+ * in the margin, on a saved word and in the notebook.
  */
 export function ExplanationSummary({ explanation }: { explanation: Explanation }) {
   const sources = explanation.sources.filter(shown);
+  const terms = (Array.isArray(explanation.terms) ? explanation.terms : []).filter(isTerm);
   return (
     <div>
       <p className="font-serif text-lg leading-relaxed">{explanation.meaning}</p>
+      {terms.length > 0 && (
+        <dl className="mt-3 space-y-1.5 font-serif text-base leading-relaxed">
+          {terms.map((t, i) => (
+            <div key={i}>
+              <dt className="inline font-semibold">{t.phrase}</dt>
+              <dd className="inline">: {t.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {explanation.background && (
         <p className="mt-2 font-serif text-base leading-relaxed">{explanation.background}</p>
       )}
@@ -47,6 +59,12 @@ function SourceLink({ source }: { source: Source }) {
       );
     }
   }
+}
+
+// Saved explanations come back from the reader's own notebook row: show terms only as text.
+function isTerm(t: unknown): t is Term {
+  const x = t as Partial<Term> | null;
+  return typeof x?.phrase === "string" && typeof x?.meaning === "string";
 }
 
 // Saved explanations come back from the reader's own notebook row: link only to Wikipedia

@@ -5,6 +5,7 @@ import { arriveAt } from "@/components/reader/reading-position";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getNotes } from "@/lib/notes";
+import { headline, savedCount } from "@/lib/explain/shared";
 import { KIND_LABEL } from "@/lib/notes/types";
 import { positionHref, removeWord, restoreWord, useSaved, type Word } from "@/lib/storage";
 import { arrivalWord, clearArrival } from "./arrival";
@@ -59,7 +60,7 @@ export function NotebookList() {
         <div>
           <h1 className="font-serif text-3xl">Notebook</h1>
           {count > 0 && (
-            <p className="mt-2 text-muted">{`${count} ${count === 1 ? "word" : "words"}`}</p>
+            <p className="mt-2 text-muted">{savedCount(saved?.words.map((w) => w.phrase) ?? [])}</p>
           )}
         </div>
         {words.length > 0 && <LinkButton href="/notebook/new">+ Add a word</LinkButton>}
@@ -150,7 +151,7 @@ function Entry({ word, onRemove }: { word: Word; onRemove: () => void }) {
   return (
     <li id={`word-${word.id}`} className="scroll-mt-24 rounded-lg border border-rule bg-surface p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-serif text-xl">{word.phrase}</h3>
+        <h3 className="font-serif text-xl">{headline(word.phrase)}</h3>
         {note && <span className="eyebrow shrink-0">{KIND_LABEL[note.kind]}</span>}
         {word.wiki && <span className="eyebrow shrink-0">Wikipedia</span>}
         {word.explanation && <span className="eyebrow shrink-0">Explained</span>}
@@ -193,10 +194,10 @@ function Entry({ word, onRemove }: { word: Word; onRemove: () => void }) {
             onClick={() => setEditing(true)}
           >
             {word.myNote ? "Edit note" : "Add a note"}
-            <span className="sr-only"> for “{word.phrase}”</span>
+            <span className="sr-only"> for “{headline(word.phrase)}”</span>
           </Button>
           <Button variant="quiet" onClick={onRemove}>
-            Remove<span className="sr-only"> “{word.phrase}”</span>
+            Remove<span className="sr-only"> “{headline(word.phrase)}”</span>
           </Button>
         </div>
       )}

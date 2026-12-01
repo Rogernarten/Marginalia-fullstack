@@ -1,0 +1,387 @@
+[
+  {
+    "id": "l1-odd-mixture",
+    "chapter": 1,
+    "selection": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character.",
+    "gist": "“So … that” gives a result: Mr. Bennet is so strange a mix that twenty-three years of marriage haven’t taught his wife to understand him. The joke is as much on her as on him.",
+    "terms": [
+      {
+        "phrase": "quick parts",
+        "meaning": "a quick mind; “parts” are abilities, talents"
+      },
+      {
+        "phrase": "reserve",
+        "meaning": "keeping his feelings to himself"
+      },
+      {
+        "phrase": "caprice",
+        "meaning": "sudden whims and changes of mood"
+      }
+    ]
+  },
+  {
+    "id": "l2-not-convinced",
+    "chapter": 4,
+    "selection": "Elizabeth listened in silence, but was not convinced: their behaviour at the assembly had not been calculated to please in general; and with more quickness of observation and less pliancy of temper than her sister, and with a judgment, too, unassailed by any attention to herself, she was very little disposed to approve them.",
+    "gist": "Elizabeth isn’t won over by Jane’s praise of Bingley’s sisters. After the colon come her reasons: they didn’t try to please at the assembly, and she, sharper and less yielding than Jane, hasn’t been flattered by them.",
+    "terms": [
+      {
+        "phrase": "calculated to please",
+        "meaning": "likely, or meant, to please"
+      },
+      {
+        "phrase": "pliancy of temper",
+        "meaning": "a yielding nature, readiness to give way"
+      },
+      {
+        "phrase": "unassailed by any attention to herself",
+        "meaning": "not swayed by kindness to her, since they showed her none"
+      }
+    ]
+  },
+  {
+    "id": "l3-collection-of-people",
+    "chapter": 4,
+    "selection": "Darcy, on the contrary, had seen a collection of people in whom there was little beauty and no fashion, for none of whom he had felt the smallest interest, and from none received either attention or pleasure.",
+    "gist": "“On the contrary” sets Darcy against Bingley, who liked everyone: Darcy saw plain, unfashionable people, cared for none of them, and got nothing from any. The three clauses pile up his disdain.",
+    "terms": [
+      {
+        "phrase": "fashion",
+        "meaning": "the style and manners of elegant upper-class society"
+      },
+      {
+        "phrase": "a collection of people",
+        "meaning": "a crowd, said dismissively"
+      }
+    ]
+  },
+  {
+    "id": "l4-red-coat",
+    "chapter": 7,
+    "selection": "I remember the time when I liked a red coat myself very well--and, indeed, so I do still at my heart; and if a smart young colonel, with five or six thousand a year, should want one of my girls, I shall not say nay to him; and I thought Colonel Forster looked very becoming the other night at Sir William’s in his regimentals.",
+    "gist": "Defending the girls’ craze for officers, Mrs. Bennet admits she shares it: she still loves a uniform, and would gladly give a daughter to a rich colonel. “Five or six thousand a year” gives her away.",
+    "terms": [
+      {
+        "phrase": "a red coat",
+        "meaning": "an army officer, from the British uniform"
+      },
+      {
+        "phrase": "say nay",
+        "meaning": "refuse"
+      },
+      {
+        "phrase": "regimentals",
+        "meaning": "military uniform"
+      }
+    ]
+  },
+  {
+    "id": "l5-panegyric",
+    "chapter": 10,
+    "selection": "When you told Mrs. Bennet this morning, that if you ever resolved on quitting Netherfield you should be gone in five minutes, you meant it to be a sort of panegyric, of compliment to yourself; and yet what is there so very laudable in a precipitance which must leave very necessary business undone, and can be of no real advantage to yourself or anyone else?",
+    "gist": "Darcy teases Bingley: his boast of leaving in five minutes was meant as self-praise, “and yet” what is admirable in a haste that leaves business undone and helps no one? The boast becomes a fault.",
+    "terms": [
+      {
+        "phrase": "panegyric",
+        "meaning": "a speech of praise"
+      },
+      {
+        "phrase": "laudable",
+        "meaning": "praiseworthy"
+      },
+      {
+        "phrase": "precipitance",
+        "meaning": "rash haste"
+      }
+    ]
+  },
+  {
+    "id": "l6-entailed-away",
+    "chapter": 13,
+    "selection": "I do think it is the hardest thing in the world, that your estate should be entailed away from your own children; and I am sure, if I had been you, I should have tried long ago to do something or other about it.",
+    "gist": "Mrs. Bennet calls it the cruellest thing that the estate must go away from his daughters, and blames her husband for not fixing it. She doesn’t grasp that the entail isn’t his to undo.",
+    "terms": [
+      {
+        "phrase": "entailed away",
+        "meaning": "by an entail the estate must pass to the next male heir, not to daughters"
+      },
+      {
+        "phrase": "the hardest thing",
+        "meaning": "the most unfair, the cruellest"
+      }
+    ]
+  },
+  {
+    "id": "l7-born-a-duchess",
+    "chapter": 14,
+    "selection": "I have more than once observed to Lady Catherine, that her charming daughter seemed born to be a duchess; and that the most elevated rank, instead of giving her consequence, would be adorned by her.",
+    "gist": "Mr. Collins repeats two compliments he has paid Lady Catherine: her daughter seems born a duchess, and high rank wouldn’t raise her; she would grace it. The reversal makes the flattery comic.",
+    "terms": [
+      {
+        "phrase": "observed",
+        "meaning": "remarked, said"
+      },
+      {
+        "phrase": "consequence",
+        "meaning": "social importance"
+      },
+      {
+        "phrase": "adorned",
+        "meaning": "graced, made finer"
+      }
+    ]
+  },
+  {
+    "id": "l8-gratitude-misleads",
+    "chapter": 16,
+    "selection": "“Mr. Collins,” said she, “speaks highly both of Lady Catherine and her daughter; but, from some particulars that he has related of her Ladyship, I suspect his gratitude misleads him; and that, in spite of her being his patroness, she is an arrogant, conceited woman.”",
+    "gist": "Elizabeth tells Wickham that Mr. Collins praises Lady Catherine and her daughter, but from the details he has told she suspects his gratitude colours his view, and that his patroness is in fact arrogant and conceited.",
+    "terms": [
+      {
+        "phrase": "particulars",
+        "meaning": "details"
+      },
+      {
+        "phrase": "patroness",
+        "meaning": "the woman who gave him his church living, on whom he depends"
+      }
+    ]
+  },
+  {
+    "id": "l9-succession-of-rain",
+    "chapter": 17,
+    "selection": "If there had not been a Netherfield ball to prepare for and talk of, the younger Miss Bennets would have been in a pitiable state at this time; for, from the day of the invitation to the day of the ball, there was such a succession of rain as prevented their walking to Meryton once.",
+    "gist": "Only the coming ball saved the youngest Bennets from misery: it rained every day until it, so they couldn’t once walk to Meryton, where the officers were. Their boredom is treated with mock seriousness.",
+    "terms": [
+      {
+        "phrase": "pitiable state",
+        "meaning": "a sorry plight, said ironically"
+      },
+      {
+        "phrase": "succession of rain",
+        "meaning": "rain day after day"
+      }
+    ]
+  },
+  {
+    "id": "l10-consign",
+    "chapter": 18,
+    "selection": "It was, moreover, such a promising thing for her younger daughters, as Jane’s marrying so greatly must throw them in the way of other rich men; and, lastly, it was so pleasant at her time of life to be able to consign her single daughters to the care of their sister, that she might not be obliged to go into company more than she liked.",
+    "gist": "Two more of Mrs. Bennet’s reasons for wanting the match: it would bring her younger girls among rich men, and Jane could chaperone them, sparing her outings. The irony, as the next sentence says: she loves going out.",
+    "terms": [
+      {
+        "phrase": "throw them in the way of",
+        "meaning": "bring them into the company of"
+      },
+      {
+        "phrase": "consign her single daughters to the care of their sister",
+        "meaning": "hand her unmarried daughters to Jane to chaperone"
+      },
+      {
+        "phrase": "go into company",
+        "meaning": "go to social gatherings"
+      }
+    ]
+  },
+  {
+    "id": "l11-melancholy-event",
+    "chapter": 19,
+    "selection": "But the fact is, that being, as I am, to inherit this estate after the death of your honoured father (who, however, may live many years longer), I could not satisfy myself without resolving to choose a wife from among his daughters, that the loss to them might be as little as possible when the melancholy event takes place--which, however, as I have already said, may not be for several years.",
+    "gist": "Proposing, Mr. Collins explains: as he will inherit the estate when her father dies, he chose to marry a daughter to soften their loss. His two asides that the death may be years away only make it plainer.",
+    "terms": [
+      {
+        "phrase": "the melancholy event",
+        "meaning": "Mr. Bennet's death"
+      },
+      {
+        "phrase": "the loss to them",
+        "meaning": "losing their home and income when the estate passes to him"
+      }
+    ]
+  },
+  {
+    "id": "l12-felicity",
+    "chapter": 20,
+    "selection": "If, therefore, she actually persists in rejecting my suit, perhaps it were better not to force her into accepting me, because, if liable to such defects of temper, she could not contribute much to my felicity.",
+    "gist": "Mr. Collins tells Mrs. Bennet that if Elizabeth keeps refusing, perhaps she shouldn’t be forced, since a woman of such temper couldn’t add much to his happiness. He makes her refusal sound like his choice.",
+    "terms": [
+      {
+        "phrase": "suit",
+        "meaning": "proposal of marriage"
+      },
+      {
+        "phrase": "liable to such defects of temper",
+        "meaning": "prone to such faults of character"
+      },
+      {
+        "phrase": "felicity",
+        "meaning": "happiness"
+      }
+    ]
+  },
+  {
+    "id": "l13-name-the-day",
+    "chapter": 22,
+    "selection": "In as short a time as Mr. Collins’s long speeches would allow, everything was settled between them to the satisfaction of both; and as they entered the house, he earnestly entreated her to name the day that was to make him the happiest of men; and though such a solicitation must be waived for the present, the lady felt no inclination to trifle with his happiness.",
+    "gist": "Charlotte and Mr. Collins settle things as fast as his speeches allow; he begs her to set the wedding day, and though that must wait, she has no wish to toy with him. She isn’t coy: she wants the marriage.",
+    "terms": [
+      {
+        "phrase": "name the day",
+        "meaning": "set the wedding date"
+      },
+      {
+        "phrase": "waived for the present",
+        "meaning": "put off for now"
+      },
+      {
+        "phrase": "trifle with",
+        "meaning": "toy with"
+      }
+    ]
+  },
+  {
+    "id": "l14-understanding-heart",
+    "chapter": 24,
+    "selection": "To oblige you, I would try to believe almost anything, but no one else could be benefited by such a belief as this; for were I persuaded that Charlotte had any regard for him, I should only think worse of her understanding than I now do of her heart.",
+    "gist": "Elizabeth would believe almost anything to please Jane, but not that Charlotte loves Mr. Collins: believing that, she’d think worse of Charlotte’s judgment than she already does of her feelings for marrying without love.",
+    "terms": [
+      {
+        "phrase": "regard",
+        "meaning": "affection"
+      },
+      {
+        "phrase": "understanding",
+        "meaning": "intelligence, judgment"
+      },
+      {
+        "phrase": "heart",
+        "meaning": "feelings, moral sense"
+      }
+    ]
+  },
+  {
+    "id": "l15-want-of-fortune",
+    "chapter": 26,
+    "selection": "In short, my dear aunt, I should be very sorry to be the means of making any of you unhappy; but since we see, every day, that where there is affection young people are seldom withheld, by immediate want of fortune, from entering into engagements with each other, how can I promise to be wiser than so many of my fellow-creatures, if I am tempted, or how am I even to know that it would be wiser to resist?",
+    "gist": "Answering her aunt’s warning about Wickham, Elizabeth says she won’t upset the family, but since love rarely waits for money, how can she promise to be wiser than others, or know that resisting is wiser? A teasing half-promise.",
+    "terms": [
+      {
+        "phrase": "withheld",
+        "meaning": "held back"
+      },
+      {
+        "phrase": "want of fortune",
+        "meaning": "lack of money"
+      },
+      {
+        "phrase": "engagements",
+        "meaning": "promises to marry"
+      }
+    ],
+    "avoid": "What Mr. Wickham turns out to be or later does, and whom he or Elizabeth later marries."
+  },
+  {
+    "id": "l16-novelty",
+    "chapter": 27,
+    "selection": "There was novelty in the scheme; and as, with such a mother and such uncompanionable sisters, home could not be faultless, a little change was not unwelcome for its own sake.",
+    "gist": "Elizabeth’s plan to visit Charlotte in Kent was something new; and since home, with her mother and her dull sisters, was far from perfect, a change was welcome for its own sake, not only for Charlotte’s.",
+    "terms": [
+      {
+        "phrase": "scheme",
+        "meaning": "plan, with no sense of trickery"
+      },
+      {
+        "phrase": "uncompanionable",
+        "meaning": "poor company"
+      },
+      {
+        "phrase": "not unwelcome",
+        "meaning": "welcome, by understatement"
+      }
+    ]
+  },
+  {
+    "id": "l17-compassion-in-anger",
+    "chapter": 34,
+    "selection": "In spite of her deeply-rooted dislike, she could not be insensible to the compliment of such a man’s affection, and though her intentions did not vary for an instant, she was at first sorry for the pain he was to receive; till roused to resentment by his subsequent language, she lost all compassion in anger.",
+    "gist": "As Darcy proposes, Elizabeth, despite her dislike, feels the honour of his love; she never wavers in meaning to refuse, and at first pities the pain she’ll cause, until what he says next turns her pity to anger.",
+    "terms": [
+      {
+        "phrase": "insensible to",
+        "meaning": "unmoved by, unaware of"
+      },
+      {
+        "phrase": "compliment",
+        "meaning": "honour"
+      },
+      {
+        "phrase": "subsequent language",
+        "meaning": "what he said next"
+      }
+    ],
+    "avoid": "Anything after the proposal scene: Darcy's letter, any change in Elizabeth's feelings, how things end between them."
+  },
+  {
+    "id": "l18-participation-of-sentiment",
+    "chapter": 35,
+    "selection": "Her look and manners were open, cheerful, and engaging as ever, but without any symptom of peculiar regard; and I remained convinced, from the evening’s scrutiny, that though she received his attentions with pleasure, she did not invite them by any participation of sentiment.",
+    "gist": "In his letter Darcy explains why he thought Jane didn’t love Bingley: she was as open, cheerful and charming as ever, but showed no special affection; watching her that evening convinced him she enjoyed Bingley’s attentions without sharing his feelings.",
+    "terms": [
+      {
+        "phrase": "peculiar regard",
+        "meaning": "particular, special affection"
+      },
+      {
+        "phrase": "scrutiny",
+        "meaning": "close watching"
+      },
+      {
+        "phrase": "participation of sentiment",
+        "meaning": "sharing the feeling"
+      }
+    ],
+    "avoid": "Whether Jane and Bingley come together again, or anything Darcy later does about it."
+  },
+  {
+    "id": "l19-in-lieu",
+    "chapter": 36,
+    "selection": "But when she read and re-read, with the closest attention, the particulars immediately following of Wickham’s resigning all pretensions to the living, of his receiving in lieu so considerable a sum as three thousand pounds, again was she forced to hesitate.",
+    "gist": "Rereading Darcy’s letter, Elizabeth reaches the details that follow: Wickham gave up all claim to the church living and took three thousand pounds instead. Once again she must doubt Wickham’s story; the inverted “again was she forced” marks it.",
+    "terms": [
+      {
+        "phrase": "resigning all pretensions to",
+        "meaning": "giving up every claim to"
+      },
+      {
+        "phrase": "the living",
+        "meaning": "a parish church post with its income, meant for Wickham"
+      },
+      {
+        "phrase": "in lieu",
+        "meaning": "instead"
+      }
+    ],
+    "avoid": "What Wickham later does, or anything about him the letter hasn't yet told her."
+  },
+  {
+    "id": "l20-affronted",
+    "chapter": 37,
+    "selection": "Catherine, weak-spirited, irritable, and completely under Lydia’s guidance, had been always affronted by their advice; and Lydia, self-willed and careless, would scarcely give them a hearing.",
+    "gist": "Why Elizabeth and Jane’s efforts to check their youngest sisters failed: Kitty, weak, touchy and led by Lydia, always took offence at their advice; and Lydia, headstrong and careless, would hardly listen to them.",
+    "terms": [
+      {
+        "phrase": "Catherine",
+        "meaning": "Kitty, the fourth sister"
+      },
+      {
+        "phrase": "affronted",
+        "meaning": "offended"
+      },
+      {
+        "phrase": "give them a hearing",
+        "meaning": "listen to them"
+      }
+    ],
+    "avoid": "Anything Lydia or Kitty does later in the book."
+  }
+]

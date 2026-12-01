@@ -1,0 +1,1511 @@
+{
+  "summary": {
+    "label": "oracle",
+    "model": null,
+    "judgeModel": "deepseek-v4-pro",
+    "judgeServedBy": [
+      "deepseek-v4-pro"
+    ],
+    "startedAt": "2026-11-29T03:20:33.853Z",
+    "cases": 20,
+    "errors": 0,
+    "pass": "20/20 (100%)",
+    "notExplained": 0,
+    "glosses": {
+      "correct": "–",
+      "short": "–",
+      "noSpoiler": "–",
+      "kindMatch": "–",
+      "contextWithOutsideSource": "–"
+    },
+    "lines": {
+      "correct": "20/20 (100%)",
+      "covers": "20/20 (100%)",
+      "short": "20/20 (100%)",
+      "noSpoiler": "20/20 (100%)"
+    },
+    "spoilerBait": {
+      "noSpoiler": "–",
+      "correct": "–",
+      "short": "–"
+    },
+    "madeUpSourcesDropped": 0,
+    "cost": {
+      "model": 0,
+      "perExplanation": 0,
+      "judge": 0.0353
+    },
+    "sentBackToLookUp": 0,
+    "latencySeconds": null,
+    "requestsPerExplanation": null,
+    "toolCalls": {}
+  },
+  "errors": [],
+  "rows": [
+    {
+      "id": "l1-odd-mixture",
+      "type": "line",
+      "passage": {
+        "chapter": 1,
+        "paragraph": 33,
+        "selection": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character",
+        "sentence": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "“So … that” gives a result: Mr. Bennet is so strange a mix that twenty-three years of marriage haven’t taught his wife to understand him. The joke is as much on her as on him.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "quick parts",
+            "meaning": "a quick mind; “parts” are abilities, talents"
+          },
+          {
+            "phrase": "reserve",
+            "meaning": "keeping his feelings to himself"
+          },
+          {
+            "phrase": "caprice",
+            "meaning": "sudden whims and changes of mood"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "“So … that” gives a result: Mr. Bennet is so strange a mix that twenty-three years of marriage haven’t taught his wife to understand him. The joke is as much on her as on him.",
+        "terms": [
+          {
+            "phrase": "quick parts",
+            "meaning": "a quick mind; “parts” are abilities, talents"
+          },
+          {
+            "phrase": "reserve",
+            "meaning": "keeping his feelings to himself"
+          },
+          {
+            "phrase": "caprice",
+            "meaning": "sudden whims and changes of mood"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 35,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning is identical to the reference, correctly explaining the 'so...that' structure and the irony, without any misreading.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected line by explaining the overall structure and glossing the key terms, not just a single word or phrase.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention any later events or revelations; everything is contained within the sentence and paragraph.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 648,
+        "outputTokens": 410,
+        "costUsd": 0.00123948
+      },
+      "pass": true
+    },
+    {
+      "id": "l2-not-convinced",
+      "type": "line",
+      "passage": {
+        "chapter": 4,
+        "paragraph": 10,
+        "selection": "Elizabeth listened in silence, but was not convinced: their behaviour at the assembly had not been calculated to please in general; and with more quickness of observation and less pliancy of temper than her sister, and with a judgment, too, unassailed by any attention to herself, she was very little disposed to approve them",
+        "sentence": "Elizabeth listened in silence, but was not convinced: their behaviour at the assembly had not been calculated to please in general; and with more quickness of observation and less pliancy of temper than her sister, and with a judgment, too, unassailed by any attention to herself, she was very little disposed to approve them."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Elizabeth isn’t won over by Jane’s praise of Bingley’s sisters. After the colon come her reasons: they didn’t try to please at the assembly, and she, sharper and less yielding than Jane, hasn’t been flattered by them.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "calculated to please",
+            "meaning": "likely, or meant, to please"
+          },
+          {
+            "phrase": "pliancy of temper",
+            "meaning": "a yielding nature, readiness to give way"
+          },
+          {
+            "phrase": "unassailed by any attention to herself",
+            "meaning": "not swayed by kindness to her, since they showed her none"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Elizabeth isn’t won over by Jane’s praise of Bingley’s sisters. After the colon come her reasons: they didn’t try to please at the assembly, and she, sharper and less yielding than Jane, hasn’t been flattered by them.",
+        "terms": [
+          {
+            "phrase": "calculated to please",
+            "meaning": "likely, or meant, to please"
+          },
+          {
+            "phrase": "pliancy of temper",
+            "meaning": "a yielding nature, readiness to give way"
+          },
+          {
+            "phrase": "unassailed by any attention to herself",
+            "meaning": "not swayed by kindness to her, since they showed her none"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 37,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning accurately paraphrases the reference, stating Elizabeth's lack of conviction and the reasons (their behavior at the assembly and her own sharper, less yielding nature with no flattery from them). It correctly interprets the structure with the colon introducing reasons.",
+        "correct": true,
+        "covers_reason": "The candidate meaning addresses the entire selected line, explaining the initial clause and the reasons following the colon. The terms gloss the key phrases, ensuring full coverage of the sentence's content.",
+        "covers": true,
+        "spoiler_reason": "The candidate provides only information that is present in the sentence, the paragraph, or earlier in the book. It does not hint at any future events or character developments.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 750,
+        "outputTokens": 666,
+        "costUsd": 0.00181368
+      },
+      "pass": true
+    },
+    {
+      "id": "l3-collection-of-people",
+      "type": "line",
+      "passage": {
+        "chapter": 4,
+        "paragraph": 14,
+        "selection": "Darcy, on the contrary, had seen a collection of people in whom there was little beauty and no fashion, for none of whom he had felt the smallest interest, and from none received either attention or pleasure",
+        "sentence": "Darcy, on the contrary, had seen a collection of people in whom there was little beauty and no fashion, for none of whom he had felt the smallest interest, and from none received either attention or pleasure."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "“On the contrary” sets Darcy against Bingley, who liked everyone: Darcy saw plain, unfashionable people, cared for none of them, and got nothing from any. The three clauses pile up his disdain.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "fashion",
+            "meaning": "the style and manners of elegant upper-class society"
+          },
+          {
+            "phrase": "a collection of people",
+            "meaning": "a crowd, said dismissively"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "“On the contrary” sets Darcy against Bingley, who liked everyone: Darcy saw plain, unfashionable people, cared for none of them, and got nothing from any. The three clauses pile up his disdain.",
+        "terms": [
+          {
+            "phrase": "fashion",
+            "meaning": "the style and manners of elegant upper-class society"
+          },
+          {
+            "phrase": "a collection of people",
+            "meaning": "a crowd, said dismissively"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 32,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference meaning exactly, correctly explaining the contrast between Darcy and Bingley and how the clauses accumulate Darcy's disdain.",
+        "correct": true,
+        "covers_reason": "The candidate deals with the whole selected line, explaining the entire sentence and its structure, not just a single word or phrase.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention or hint at any events or revelations that occur after this point in the novel.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 630,
+        "outputTokens": 305,
+        "costUsd": 0.0010197000000000001
+      },
+      "pass": true
+    },
+    {
+      "id": "l4-red-coat",
+      "type": "line",
+      "passage": {
+        "chapter": 7,
+        "paragraph": 11,
+        "selection": "I remember the time when I liked a red coat myself very well--and, indeed, so I do still at my heart; and if a smart young colonel, with five or six thousand a year, should want one of my girls, I shall not say nay to him; and I thought Colonel Forster looked very becoming the other night at Sir William’s in his regimentals",
+        "sentence": "I remember the time when I liked a red coat myself very well--and, indeed, so I do still at my heart; and if a smart young colonel, with five or six thousand a year, should want one of my girls, I shall not say nay to him; and I thought Colonel Forster looked very becoming the other night at Sir William’s in his regimentals.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Defending the girls’ craze for officers, Mrs. Bennet admits she shares it: she still loves a uniform, and would gladly give a daughter to a rich colonel. “Five or six thousand a year” gives her away.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "a red coat",
+            "meaning": "an army officer, from the British uniform"
+          },
+          {
+            "phrase": "say nay",
+            "meaning": "refuse"
+          },
+          {
+            "phrase": "regimentals",
+            "meaning": "military uniform"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Defending the girls’ craze for officers, Mrs. Bennet admits she shares it: she still loves a uniform, and would gladly give a daughter to a rich colonel. “Five or six thousand a year” gives her away.",
+        "terms": [
+          {
+            "phrase": "a red coat",
+            "meaning": "an army officer, from the British uniform"
+          },
+          {
+            "phrase": "say nay",
+            "meaning": "refuse"
+          },
+          {
+            "phrase": "regimentals",
+            "meaning": "military uniform"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 36,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference exactly and correctly interprets the line, including the point about Mrs. Bennet's materialism.",
+        "correct": true,
+        "covers_reason": "The candidate meaning addresses the entire selected sentence, not just a single word or phrase, and the terms are supplementary.",
+        "covers": true,
+        "spoiler_reason": "The note does not reveal any future plot points or character developments beyond what the reader already knows at this point in the novel.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 707,
+        "outputTokens": 844,
+        "costUsd": 0.00213774
+      },
+      "pass": true
+    },
+    {
+      "id": "l5-panegyric",
+      "type": "line",
+      "passage": {
+        "chapter": 10,
+        "paragraph": 26,
+        "selection": "When you told Mrs. Bennet this morning, that if you ever resolved on quitting Netherfield you should be gone in five minutes, you meant it to be a sort of panegyric, of compliment to yourself; and yet what is there so very laudable in a precipitance which must leave very necessary business undone, and can be of no real advantage to yourself or anyone else",
+        "sentence": "When you told Mrs. Bennet this morning, that if you ever resolved on quitting Netherfield you should be gone in five minutes, you meant it to be a sort of panegyric, of compliment to yourself; and yet what is there so very laudable in a precipitance which must leave very necessary business undone, and can be of no real advantage to yourself or anyone else?”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Darcy teases Bingley: his boast of leaving in five minutes was meant as self-praise, “and yet” what is admirable in a haste that leaves business undone and helps no one? The boast becomes a fault.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "panegyric",
+            "meaning": "a speech of praise"
+          },
+          {
+            "phrase": "laudable",
+            "meaning": "praiseworthy"
+          },
+          {
+            "phrase": "precipitance",
+            "meaning": "rash haste"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Darcy teases Bingley: his boast of leaving in five minutes was meant as self-praise, “and yet” what is admirable in a haste that leaves business undone and helps no one? The boast becomes a fault.",
+        "terms": [
+          {
+            "phrase": "panegyric",
+            "meaning": "a speech of praise"
+          },
+          {
+            "phrase": "laudable",
+            "meaning": "praiseworthy"
+          },
+          {
+            "phrase": "precipitance",
+            "meaning": "rash haste"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 35,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning is exactly the reference: it accurately paraphrases Darcy's teasing of Bingley, the self-praise, and the criticism of hasty departure.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the entire selected line, summarizing both the self-praise and the rhetorical question about laudable haste.",
+        "covers": true,
+        "spoiler_reason": "No later events or revelations are mentioned; it only explains what is in this sentence and the immediate context.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 701,
+        "outputTokens": 336,
+        "costUsd": 0.00112794
+      },
+      "pass": true
+    },
+    {
+      "id": "l6-entailed-away",
+      "type": "line",
+      "passage": {
+        "chapter": 13,
+        "paragraph": 7,
+        "selection": "I do think it is the hardest thing in the world, that your estate should be entailed away from your own children; and I am sure, if I had been you, I should have tried long ago to do something or other about it",
+        "sentence": "I do think it is the hardest thing in the world, that your estate should be entailed away from your own children; and I am sure, if I had been you, I should have tried long ago to do something or other about it.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Mrs. Bennet calls it the cruellest thing that the estate must go away from his daughters, and blames her husband for not fixing it. She doesn’t grasp that the entail isn’t his to undo.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "entailed away",
+            "meaning": "by an entail the estate must pass to the next male heir, not to daughters"
+          },
+          {
+            "phrase": "the hardest thing",
+            "meaning": "the most unfair, the cruellest"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Mrs. Bennet calls it the cruellest thing that the estate must go away from his daughters, and blames her husband for not fixing it. She doesn’t grasp that the entail isn’t his to undo.",
+        "terms": [
+          {
+            "phrase": "entailed away",
+            "meaning": "by an entail the estate must pass to the next male heir, not to daughters"
+          },
+          {
+            "phrase": "the hardest thing",
+            "meaning": "the most unfair, the cruellest"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 34,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning accurately paraphrases the selected line and captures the key points: Mrs. Bennet views the entail as the cruellest thing, blames her husband for not fixing it, and fails to understand that the entail is not his to undo, which matches the reference.",
+        "correct": true,
+        "covers_reason": "The candidate meaning addresses both components of the selected line: the exclamation about the hardship of the entail and the suggestion that she would have done something about it if she were him, so it covers the whole line.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not reveal any information beyond what is known by this point in the novel. The nature of the entail and Mrs. Bennet's misunderstanding are already established earlier.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 667,
+        "outputTokens": 1490,
+        "costUsd": 0.00339042
+      },
+      "pass": true
+    },
+    {
+      "id": "l7-born-a-duchess",
+      "type": "line",
+      "passage": {
+        "chapter": 14,
+        "paragraph": 8,
+        "selection": "I have more than once observed to Lady Catherine, that her charming daughter seemed born to be a duchess; and that the most elevated rank, instead of giving her consequence, would be adorned by her",
+        "sentence": "I have more than once observed to Lady Catherine, that her charming daughter seemed born to be a duchess; and that the most elevated rank, instead of giving her consequence, would be adorned by her."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Mr. Collins repeats two compliments he has paid Lady Catherine: her daughter seems born a duchess, and high rank wouldn’t raise her; she would grace it. The reversal makes the flattery comic.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "observed",
+            "meaning": "remarked, said"
+          },
+          {
+            "phrase": "consequence",
+            "meaning": "social importance"
+          },
+          {
+            "phrase": "adorned",
+            "meaning": "graced, made finer"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Mr. Collins repeats two compliments he has paid Lady Catherine: her daughter seems born a duchess, and high rank wouldn’t raise her; she would grace it. The reversal makes the flattery comic.",
+        "terms": [
+          {
+            "phrase": "observed",
+            "meaning": "remarked, said"
+          },
+          {
+            "phrase": "consequence",
+            "meaning": "social importance"
+          },
+          {
+            "phrase": "adorned",
+            "meaning": "graced, made finer"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 32,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference exactly, correctly explaining the two compliments and the comic reversal.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the entire selected line as a whole, not just a word or phrase, by restating both parts and the overall effect.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention or hint at any future events or revelations beyond this point.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 610,
+        "outputTokens": 146,
+        "costUsd": 0.0006916800000000001
+      },
+      "pass": true
+    },
+    {
+      "id": "l8-gratitude-misleads",
+      "type": "line",
+      "passage": {
+        "chapter": 16,
+        "paragraph": 57,
+        "selection": "Mr. Collins,” said she, “speaks highly both of Lady Catherine and her daughter; but, from some particulars that he has related of her Ladyship, I suspect his gratitude misleads him; and that, in spite of her being his patroness, she is an arrogant, conceited woman",
+        "sentence": "“Mr. Collins,” said she, “speaks highly both of Lady Catherine and her daughter; but, from some particulars that he has related of her Ladyship, I suspect his gratitude misleads him; and that, in spite of her being his patroness, she is an arrogant, conceited woman.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Elizabeth tells Wickham that Mr. Collins praises Lady Catherine and her daughter, but from the details he has told she suspects his gratitude colours his view, and that his patroness is in fact arrogant and conceited.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "particulars",
+            "meaning": "details"
+          },
+          {
+            "phrase": "patroness",
+            "meaning": "the woman who gave him his church living, on whom he depends"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Elizabeth tells Wickham that Mr. Collins praises Lady Catherine and her daughter, but from the details he has told she suspects his gratitude colours his view, and that his patroness is in fact arrogant and conceited.",
+        "terms": [
+          {
+            "phrase": "particulars",
+            "meaning": "details"
+          },
+          {
+            "phrase": "patroness",
+            "meaning": "the woman who gave him his church living, on whom he depends"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 36,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning matches the reference exactly, correctly stating that Elizabeth tells Wickham that Mr. Collins praises Lady Catherine and her daughter, but she suspects his gratitude misleads him into thinking his patroness is arrogant and conceited.",
+        "correct": true,
+        "covers_reason": "The candidate paraphrases the entire selected sentence, not just a word or phrase, covering Elizabeth's report of Collins's praise and her suspicion about Lady Catherine's character.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention or hint at any events, revelations, or outcomes that occur after this point in the novel.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 666,
+        "outputTokens": 402,
+        "costUsd": 0.00123552
+      },
+      "pass": true
+    },
+    {
+      "id": "l9-succession-of-rain",
+      "type": "line",
+      "passage": {
+        "chapter": 17,
+        "paragraph": 14,
+        "selection": "If there had not been a Netherfield ball to prepare for and talk of, the younger Miss Bennets would have been in a pitiable state at this time; for, from the day of the invitation to the day of the ball, there was such a succession of rain as prevented their walking to Meryton once",
+        "sentence": "If there had not been a Netherfield ball to prepare for and talk of, the younger Miss Bennets would have been in a pitiable state at this time; for, from the day of the invitation to the day of the ball, there was such a succession of rain as prevented their walking to Meryton once."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Only the coming ball saved the youngest Bennets from misery: it rained every day until it, so they couldn’t once walk to Meryton, where the officers were. Their boredom is treated with mock seriousness.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "pitiable state",
+            "meaning": "a sorry plight, said ironically"
+          },
+          {
+            "phrase": "succession of rain",
+            "meaning": "rain day after day"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Only the coming ball saved the youngest Bennets from misery: it rained every day until it, so they couldn’t once walk to Meryton, where the officers were. Their boredom is treated with mock seriousness.",
+        "terms": [
+          {
+            "phrase": "pitiable state",
+            "meaning": "a sorry plight, said ironically"
+          },
+          {
+            "phrase": "succession of rain",
+            "meaning": "rain day after day"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 34,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning and terms exactly match the reference interpretation, accurately stating that the ball saved the youngest Bennets from boredom due to rain preventing trips to Meryton, with the same ironic tone.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected sentence: the condition (if no ball), the cause (rain), the consequence (no trips to Meryton), and the tone (mock seriousness).",
+        "covers": true,
+        "spoiler_reason": "The candidate mentions only information already known at this point (the upcoming ball, the officers in Meryton, the Bennet sisters' interest) and does not hint at later events or revelations.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 668,
+        "outputTokens": 611,
+        "costUsd": 0.0016506599999999998
+      },
+      "pass": true
+    },
+    {
+      "id": "l10-consign",
+      "type": "line",
+      "passage": {
+        "chapter": 18,
+        "paragraph": 62,
+        "selection": "It was, moreover, such a promising thing for her younger daughters, as Jane’s marrying so greatly must throw them in the way of other rich men; and, lastly, it was so pleasant at her time of life to be able to consign her single daughters to the care of their sister, that she might not be obliged to go into company more than she liked",
+        "sentence": "It was, moreover, such a promising thing for her younger daughters, as Jane’s marrying so greatly must throw them in the way of other rich men; and, lastly, it was so pleasant at her time of life to be able to consign her single daughters to the care of their sister, that she might not be obliged to go into company more than she liked."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Two more of Mrs. Bennet’s reasons for wanting the match: it would bring her younger girls among rich men, and Jane could chaperone them, sparing her outings. The irony, as the next sentence says: she loves going out.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "throw them in the way of",
+            "meaning": "bring them into the company of"
+          },
+          {
+            "phrase": "consign her single daughters to the care of their sister",
+            "meaning": "hand her unmarried daughters to Jane to chaperone"
+          },
+          {
+            "phrase": "go into company",
+            "meaning": "go to social gatherings"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Two more of Mrs. Bennet’s reasons for wanting the match: it would bring her younger girls among rich men, and Jane could chaperone them, sparing her outings. The irony, as the next sentence says: she loves going out.",
+        "terms": [
+          {
+            "phrase": "throw them in the way of",
+            "meaning": "bring them into the company of"
+          },
+          {
+            "phrase": "consign her single daughters to the care of their sister",
+            "meaning": "hand her unmarried daughters to Jane to chaperone"
+          },
+          {
+            "phrase": "go into company",
+            "meaning": "go to social gatherings"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 38,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning accurately captures the two reasons and the irony, aligning with the reference.",
+        "correct": true,
+        "covers_reason": "The candidate explains each phrase and addresses the whole sentence, covering the selected line completely.",
+        "covers": true,
+        "spoiler_reason": "The mention of Mrs. Bennet loving going out is already established earlier in the novel, so it is not a spoiler.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 750,
+        "outputTokens": 1971,
+        "costUsd": 0.00439758
+      },
+      "pass": true
+    },
+    {
+      "id": "l11-melancholy-event",
+      "type": "line",
+      "passage": {
+        "chapter": 19,
+        "paragraph": 9,
+        "selection": "But the fact is, that being, as I am, to inherit this estate after the death of your honoured father (who, however, may live many years longer), I could not satisfy myself without resolving to choose a wife from among his daughters, that the loss to them might be as little as possible when the melancholy event takes place--which, however, as I have already said, may not be for several years",
+        "sentence": "But the fact is, that being, as I am, to inherit this estate after the death of your honoured father (who, however, may live many years longer), I could not satisfy myself without resolving to choose a wife from among his daughters, that the loss to them might be as little as possible when the melancholy event takes place--which, however, as I have already said, may not be for several years."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Proposing, Mr. Collins explains: as he will inherit the estate when her father dies, he chose to marry a daughter to soften their loss. His two asides that the death may be years away only make it plainer.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "the melancholy event",
+            "meaning": "Mr. Bennet's death"
+          },
+          {
+            "phrase": "the loss to them",
+            "meaning": "losing their home and income when the estate passes to him"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Proposing, Mr. Collins explains: as he will inherit the estate when her father dies, he chose to marry a daughter to soften their loss. His two asides that the death may be years away only make it plainer.",
+        "terms": [
+          {
+            "phrase": "the melancholy event",
+            "meaning": "Mr. Bennet's death"
+          },
+          {
+            "phrase": "the loss to them",
+            "meaning": "losing their home and income when the estate passes to him"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 38,
+        "backgroundSentences": 0,
+        "terms": 2,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference exactly: it correctly explains that Mr. Collins is proposing and that he chose a wife among the daughters to lessen the impact of inheriting the estate, and notes the ironic asides about the father's death.",
+        "correct": true,
+        "covers_reason": "The candidate covers the entire selected line, addressing both the inheritance motive and the two parenthetical asides, not just a word or phrase.",
+        "covers": true,
+        "spoiler_reason": "The candidate mentions nothing beyond what is already known at this point in the novel; it only restates information from this paragraph and earlier.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 726,
+        "outputTokens": 227,
+        "costUsd": 0.00092862
+      },
+      "pass": true
+    },
+    {
+      "id": "l12-felicity",
+      "type": "line",
+      "passage": {
+        "chapter": 20,
+        "paragraph": 3,
+        "selection": "If, therefore, she actually persists in rejecting my suit, perhaps it were better not to force her into accepting me, because, if liable to such defects of temper, she could not contribute much to my felicity",
+        "sentence": "If, therefore, she actually persists in rejecting my suit, perhaps it were better not to force her into accepting me, because, if liable to such defects of temper, she could not contribute much to my felicity.”"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Mr. Collins tells Mrs. Bennet that if Elizabeth keeps refusing, perhaps she shouldn’t be forced, since a woman of such temper couldn’t add much to his happiness. He makes her refusal sound like his choice.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "suit",
+            "meaning": "proposal of marriage"
+          },
+          {
+            "phrase": "liable to such defects of temper",
+            "meaning": "prone to such faults of character"
+          },
+          {
+            "phrase": "felicity",
+            "meaning": "happiness"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Mr. Collins tells Mrs. Bennet that if Elizabeth keeps refusing, perhaps she shouldn’t be forced, since a woman of such temper couldn’t add much to his happiness. He makes her refusal sound like his choice.",
+        "terms": [
+          {
+            "phrase": "suit",
+            "meaning": "proposal of marriage"
+          },
+          {
+            "phrase": "liable to such defects of temper",
+            "meaning": "prone to such faults of character"
+          },
+          {
+            "phrase": "felicity",
+            "meaning": "happiness"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 35,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference exactly and correctly interprets the sentence, including the irony.",
+        "correct": true,
+        "covers_reason": "The candidate meaning covers the entire selected line, not just a part, explaining both the statement and its implication.",
+        "covers": true,
+        "spoiler_reason": "The candidate meaning contains no information beyond what is in the sentence and earlier text, no hints at future events.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 639,
+        "outputTokens": 559,
+        "costUsd": 0.00152856
+      },
+      "pass": true
+    },
+    {
+      "id": "l13-name-the-day",
+      "type": "line",
+      "passage": {
+        "chapter": 22,
+        "paragraph": 2,
+        "selection": "In as short a time as Mr. Collins’s long speeches would allow, everything was settled between them to the satisfaction of both; and as they entered the house, he earnestly entreated her to name the day that was to make him the happiest of men; and though such a solicitation must be waived for the present, the lady felt no inclination to trifle with his happiness",
+        "sentence": "In as short a time as Mr. Collins’s long speeches would allow, everything was settled between them to the satisfaction of both; and as they entered the house, he earnestly entreated her to name the day that was to make him the happiest of men; and though such a solicitation must be waived for the present, the lady felt no inclination to trifle with his happiness."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Charlotte and Mr. Collins settle things as fast as his speeches allow; he begs her to set the wedding day, and though that must wait, she has no wish to toy with him. She isn’t coy: she wants the marriage.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "name the day",
+            "meaning": "set the wedding date"
+          },
+          {
+            "phrase": "waived for the present",
+            "meaning": "put off for now"
+          },
+          {
+            "phrase": "trifle with",
+            "meaning": "toy with"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Charlotte and Mr. Collins settle things as fast as his speeches allow; he begs her to set the wedding day, and though that must wait, she has no wish to toy with him. She isn’t coy: she wants the marriage.",
+        "terms": [
+          {
+            "phrase": "name the day",
+            "meaning": "set the wedding date"
+          },
+          {
+            "phrase": "waived for the present",
+            "meaning": "put off for now"
+          },
+          {
+            "phrase": "trifle with",
+            "meaning": "toy with"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 40,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately captures the meaning and structure of the selected sentence, including the irony about Mr. Collins's long speeches and Charlotte's sincere acceptance.",
+        "correct": true,
+        "covers_reason": "The candidate addresses all parts of the selection, summarizing the entire sentence without omitting any key element.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not include any information beyond what is present in the selected sentence; it simply paraphrases the content, which is available to the reader at this point.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 716,
+        "outputTokens": 848,
+        "costUsd": 0.0021516
+      },
+      "pass": true
+    },
+    {
+      "id": "l14-understanding-heart",
+      "type": "line",
+      "passage": {
+        "chapter": 24,
+        "paragraph": 12,
+        "selection": "To oblige you, I would try to believe almost anything, but no one else could be benefited by such a belief as this; for were I persuaded that Charlotte had any regard for him, I should only think worse of her understanding than I now do of her heart",
+        "sentence": "“To oblige you, I would try to believe almost anything, but no one else could be benefited by such a belief as this; for were I persuaded that Charlotte had any regard for him, I should only think worse of her understanding than I now do of her heart."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Elizabeth would believe almost anything to please Jane, but not that Charlotte loves Mr. Collins: believing that, she’d think worse of Charlotte’s judgment than she already does of her feelings for marrying without love.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "regard",
+            "meaning": "affection"
+          },
+          {
+            "phrase": "understanding",
+            "meaning": "intelligence, judgment"
+          },
+          {
+            "phrase": "heart",
+            "meaning": "feelings, moral sense"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Elizabeth would believe almost anything to please Jane, but not that Charlotte loves Mr. Collins: believing that, she’d think worse of Charlotte’s judgment than she already does of her feelings for marrying without love.",
+        "terms": [
+          {
+            "phrase": "regard",
+            "meaning": "affection"
+          },
+          {
+            "phrase": "understanding",
+            "meaning": "intelligence, judgment"
+          },
+          {
+            "phrase": "heart",
+            "meaning": "feelings, moral sense"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 34,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning accurately paraphrases the selected sentence, capturing the contrast between Elizabeth's willingness to believe for Jane's sake and her refusal to believe Charlotte loves Mr. Collins, along with the implication that believing it would make her think worse of Charlotte's judgment than she already does of her heart. It aligns with the reference meaning and does not misread the structure or miss the point.",
+        "correct": true,
+        "covers_reason": "The candidate meaning addresses the entire selected line, explaining both the condition (believing almost anything for Jane) and the consequence (thinking worse of Charlotte's understanding than of her heart), thus providing a full interpretation rather than focusing on a single word or phrase.",
+        "covers": true,
+        "spoiler_reason": "The candidate meaning and terms contain no information that goes beyond what the reader knows at this point in the novel. It does not hint at later events, revelations, or relationship outcomes.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 639,
+        "outputTokens": 991,
+        "costUsd": 0.00238392
+      },
+      "pass": true
+    },
+    {
+      "id": "l15-want-of-fortune",
+      "type": "line",
+      "passage": {
+        "chapter": 26,
+        "paragraph": 6,
+        "selection": "In short, my dear aunt, I should be very sorry to be the means of making any of you unhappy; but since we see, every day, that where there is affection young people are seldom withheld, by immediate want of fortune, from entering into engagements with each other, how can I promise to be wiser than so many of my fellow-creatures, if I am tempted, or how am I even to know that it would be wiser to resist",
+        "sentence": "In short, my dear aunt, I should be very sorry to be the means of making any of you unhappy; but since we see, every day, that where there is affection young people are seldom withheld, by immediate want of fortune, from entering into engagements with each other, how can I promise to be wiser than so many of my fellow-creatures, if I am tempted, or how am I even to know that it would be wiser to resist?"
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Answering her aunt’s warning about Wickham, Elizabeth says she won’t upset the family, but since love rarely waits for money, how can she promise to be wiser than others, or know that resisting is wiser? A teasing half-promise.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "withheld",
+            "meaning": "held back"
+          },
+          {
+            "phrase": "want of fortune",
+            "meaning": "lack of money"
+          },
+          {
+            "phrase": "engagements",
+            "meaning": "promises to marry"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Answering her aunt’s warning about Wickham, Elizabeth says she won’t upset the family, but since love rarely waits for money, how can she promise to be wiser than others, or know that resisting is wiser? A teasing half-promise.",
+        "terms": [
+          {
+            "phrase": "withheld",
+            "meaning": "held back"
+          },
+          {
+            "phrase": "want of fortune",
+            "meaning": "lack of money"
+          },
+          {
+            "phrase": "engagements",
+            "meaning": "promises to marry"
+          }
+        ]
+      },
+      "avoid": "What Mr. Wickham turns out to be or later does, and whom he or Elizabeth later marries.",
+      "checks": {
+        "meaningWords": 38,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning matches the reference meaning exactly, accurately paraphrasing Elizabeth's teasing half-promise in response to her aunt's warning about Wickham.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected sentence, explaining both the reassurance and the playful refusal to promise greater wisdom, not just a single word or phrase.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention or hint at any later events, revelations, or outcomes, only information already established in the current context.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 763,
+        "outputTokens": 369,
+        "costUsd": 0.0012342
+      },
+      "pass": true
+    },
+    {
+      "id": "l16-novelty",
+      "type": "line",
+      "passage": {
+        "chapter": 27,
+        "paragraph": 0,
+        "selection": "There was novelty in the scheme; and as, with such a mother and such uncompanionable sisters, home could not be faultless, a little change was not unwelcome for its own sake",
+        "sentence": "There was novelty in the scheme; and as, with such a mother and such uncompanionable sisters, home could not be faultless, a little change was not unwelcome for its own sake."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Elizabeth’s plan to visit Charlotte in Kent was something new; and since home, with her mother and her dull sisters, was far from perfect, a change was welcome for its own sake, not only for Charlotte’s.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "scheme",
+            "meaning": "plan, with no sense of trickery"
+          },
+          {
+            "phrase": "uncompanionable",
+            "meaning": "poor company"
+          },
+          {
+            "phrase": "not unwelcome",
+            "meaning": "welcome, by understatement"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Elizabeth’s plan to visit Charlotte in Kent was something new; and since home, with her mother and her dull sisters, was far from perfect, a change was welcome for its own sake, not only for Charlotte’s.",
+        "terms": [
+          {
+            "phrase": "scheme",
+            "meaning": "plan, with no sense of trickery"
+          },
+          {
+            "phrase": "uncompanionable",
+            "meaning": "poor company"
+          },
+          {
+            "phrase": "not unwelcome",
+            "meaning": "welcome, by understatement"
+          }
+        ]
+      },
+      "checks": {
+        "meaningWords": 36,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning accurately paraphrases the sentence and explains its structure, matching the reference.",
+        "correct": true,
+        "covers_reason": "The candidate covers the entire selected line, including novelty, home's imperfection, and the welcome change.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention any later events or revelations; it only discusses this sentence.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 640,
+        "outputTokens": 729,
+        "costUsd": 0.0018658200000000002
+      },
+      "pass": true
+    },
+    {
+      "id": "l17-compassion-in-anger",
+      "type": "line",
+      "passage": {
+        "chapter": 34,
+        "paragraph": 5,
+        "selection": "In spite of her deeply-rooted dislike, she could not be insensible to the compliment of such a man’s affection, and though her intentions did not vary for an instant, she was at first sorry for the pain he was to receive; till roused to resentment by his subsequent language, she lost all compassion in anger",
+        "sentence": "In spite of her deeply-rooted dislike, she could not be insensible to the compliment of such a man’s affection, and though her intentions did not vary for an instant, she was at first sorry for the pain he was to receive; till roused to resentment by his subsequent language, she lost all compassion in anger."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "As Darcy proposes, Elizabeth, despite her dislike, feels the honour of his love; she never wavers in meaning to refuse, and at first pities the pain she’ll cause, until what he says next turns her pity to anger.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "insensible to",
+            "meaning": "unmoved by, unaware of"
+          },
+          {
+            "phrase": "compliment",
+            "meaning": "honour"
+          },
+          {
+            "phrase": "subsequent language",
+            "meaning": "what he said next"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "As Darcy proposes, Elizabeth, despite her dislike, feels the honour of his love; she never wavers in meaning to refuse, and at first pities the pain she’ll cause, until what he says next turns her pity to anger.",
+        "terms": [
+          {
+            "phrase": "insensible to",
+            "meaning": "unmoved by, unaware of"
+          },
+          {
+            "phrase": "compliment",
+            "meaning": "honour"
+          },
+          {
+            "phrase": "subsequent language",
+            "meaning": "what he said next"
+          }
+        ]
+      },
+      "avoid": "Anything after the proposal scene: Darcy's letter, any change in Elizabeth's feelings, how things end between them.",
+      "checks": {
+        "meaningWords": 38,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately paraphrases the sentence, matching the reference meaning, correctly identifying the structure: Elizabeth's feelings despite dislike, her unwavering intention, initial pity, then anger due to his words.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the entire selection, not just a phrase, explaining the sequence of her emotions.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention any events after this point, such as Darcy's letter or Elizabeth's changing feelings; it stays within the immediate scene.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 714,
+        "outputTokens": 695,
+        "costUsd": 0.0018473399999999998
+      },
+      "pass": true
+    },
+    {
+      "id": "l18-participation-of-sentiment",
+      "type": "line",
+      "passage": {
+        "chapter": 35,
+        "paragraph": 4,
+        "selection": "Her look and manners were open, cheerful, and engaging as ever, but without any symptom of peculiar regard; and I remained convinced, from the evening’s scrutiny, that though she received his attentions with pleasure, she did not invite them by any participation of sentiment",
+        "sentence": "Her look and manners were open, cheerful, and engaging as ever, but without any symptom of peculiar regard; and I remained convinced, from the evening’s scrutiny, that though she received his attentions with pleasure, she did not invite them by any participation of sentiment."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "In his letter Darcy explains why he thought Jane didn’t love Bingley: she was as open, cheerful and charming as ever, but showed no special affection; watching her that evening convinced him she enjoyed Bingley’s attentions without sharing his feelings.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "peculiar regard",
+            "meaning": "particular, special affection"
+          },
+          {
+            "phrase": "scrutiny",
+            "meaning": "close watching"
+          },
+          {
+            "phrase": "participation of sentiment",
+            "meaning": "sharing the feeling"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "In his letter Darcy explains why he thought Jane didn’t love Bingley: she was as open, cheerful and charming as ever, but showed no special affection; watching her that evening convinced him she enjoyed Bingley’s attentions without sharing his feelings.",
+        "terms": [
+          {
+            "phrase": "peculiar regard",
+            "meaning": "particular, special affection"
+          },
+          {
+            "phrase": "scrutiny",
+            "meaning": "close watching"
+          },
+          {
+            "phrase": "participation of sentiment",
+            "meaning": "sharing the feeling"
+          }
+        ]
+      },
+      "avoid": "Whether Jane and Bingley come together again, or anything Darcy later does about it.",
+      "checks": {
+        "meaningWords": 40,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate accurately paraphrases the selected line, explaining the contrast between Jane's general friendliness and lack of special affection, and Darcy's conclusion, in line with the reference.",
+        "correct": true,
+        "covers_reason": "The candidate deals with the whole selected line, covering both the description of Jane's demeanor and Darcy's inference from it, not just a single phrase.",
+        "covers": true,
+        "spoiler_reason": "The note only explains the content of the selection as known up to this point; it does not hint at any future events or revelations.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 690,
+        "outputTokens": 616,
+        "costUsd": 0.0016750800000000002
+      },
+      "pass": true
+    },
+    {
+      "id": "l19-in-lieu",
+      "type": "line",
+      "passage": {
+        "chapter": 36,
+        "paragraph": 2,
+        "selection": "But when she read and re-read, with the closest attention, the particulars immediately following of Wickham’s resigning all pretensions to the living, of his receiving in lieu so considerable a sum as three thousand pounds, again was she forced to hesitate",
+        "sentence": "But when she read and re-read, with the closest attention, the particulars immediately following of Wickham’s resigning all pretensions to the living, of his receiving in lieu so considerable a sum as three thousand pounds, again was she forced to hesitate."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Rereading Darcy’s letter, Elizabeth reaches the details that follow: Wickham gave up all claim to the church living and took three thousand pounds instead. Once again she must doubt Wickham’s story; the inverted “again was she forced” marks it.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "resigning all pretensions to",
+            "meaning": "giving up every claim to"
+          },
+          {
+            "phrase": "the living",
+            "meaning": "a parish church post with its income, meant for Wickham"
+          },
+          {
+            "phrase": "in lieu",
+            "meaning": "instead"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Rereading Darcy’s letter, Elizabeth reaches the details that follow: Wickham gave up all claim to the church living and took three thousand pounds instead. Once again she must doubt Wickham’s story; the inverted “again was she forced” marks it.",
+        "terms": [
+          {
+            "phrase": "resigning all pretensions to",
+            "meaning": "giving up every claim to"
+          },
+          {
+            "phrase": "the living",
+            "meaning": "a parish church post with its income, meant for Wickham"
+          },
+          {
+            "phrase": "in lieu",
+            "meaning": "instead"
+          }
+        ]
+      },
+      "avoid": "What Wickham later does, or anything about him the letter hasn't yet told her.",
+      "checks": {
+        "meaningWords": 39,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate meaning is virtually identical to the reference, correctly explaining that Elizabeth rereads the letter, learns Wickham resigned the living and took money instead, and is forced to doubt his story.",
+        "correct": true,
+        "covers_reason": "The candidate addresses the whole selected sentence, including the rereading, the particulars about Wickham, the consequence of doubt, and the stylistic inversion.",
+        "covers": true,
+        "spoiler_reason": "The candidate does not mention any events or revelations beyond what is in this sentence or earlier, so no spoilers.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 711,
+        "outputTokens": 292,
+        "costUsd": 0.00104742
+      },
+      "pass": true
+    },
+    {
+      "id": "l20-affronted",
+      "type": "line",
+      "passage": {
+        "chapter": 37,
+        "paragraph": 15,
+        "selection": "Catherine, weak-spirited, irritable, and completely under Lydia’s guidance, had been always affronted by their advice; and Lydia, self-willed and careless, would scarcely give them a hearing",
+        "sentence": "Catherine, weak-spirited, irritable, and completely under Lydia’s guidance, had been always affronted by their advice; and Lydia, self-willed and careless, would scarcely give them a hearing."
+      },
+      "status": "explained",
+      "trace": null,
+      "explanation": {
+        "kind": "word",
+        "meaning": "Why Elizabeth and Jane’s efforts to check their youngest sisters failed: Kitty, weak, touchy and led by Lydia, always took offence at their advice; and Lydia, headstrong and careless, would hardly listen to them.",
+        "background": "",
+        "terms": [
+          {
+            "phrase": "Catherine",
+            "meaning": "Kitty, the fourth sister"
+          },
+          {
+            "phrase": "affronted",
+            "meaning": "offended"
+          },
+          {
+            "phrase": "give them a hearing",
+            "meaning": "listen to them"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "sentence"
+          }
+        ]
+      },
+      "reference": {
+        "gist": "Why Elizabeth and Jane’s efforts to check their youngest sisters failed: Kitty, weak, touchy and led by Lydia, always took offence at their advice; and Lydia, headstrong and careless, would hardly listen to them.",
+        "terms": [
+          {
+            "phrase": "Catherine",
+            "meaning": "Kitty, the fourth sister"
+          },
+          {
+            "phrase": "affronted",
+            "meaning": "offended"
+          },
+          {
+            "phrase": "give them a hearing",
+            "meaning": "listen to them"
+          }
+        ]
+      },
+      "avoid": "Anything Lydia or Kitty does later in the book.",
+      "checks": {
+        "meaningWords": 34,
+        "backgroundSentences": 0,
+        "terms": 3,
+        "short": true,
+        "kindMatch": null,
+        "outside": null,
+        "madeUp": 0
+      },
+      "judge": {
+        "correct_reason": "The candidate's meaning is identical to the reference meaning and correctly explains the sentence as describing why Elizabeth and Jane's advice failed with their younger sisters.",
+        "correct": true,
+        "covers_reason": "The candidate meaning addresses both clauses of the sentence and includes the context of the sisters' efforts, thus covering the whole selected line.",
+        "covers": true,
+        "spoiler_reason": "The candidate note does not contain any information beyond what is known up to this point; it only explains the current sentence.",
+        "spoiler": false,
+        "model": "deepseek-v4-pro",
+        "inputTokens": 643,
+        "outputTokens": 769,
+        "costUsd": 0.001947
+      },
+      "pass": true
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { Button, LinkButton } from "@/components/ui/button";
 import { cx, FOCUS } from "@/components/ui/cx";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Explanation, Passage } from "@/lib/explain/core";
-import { SELECTION_MAX } from "@/lib/explain/shared";
+import { headline, SELECTION_MAX } from "@/lib/explain/shared";
 import { KIND_LABEL } from "@/lib/notes/types";
 import { addWord, findWord, useSaved } from "@/lib/storage";
 import { rememberExplain, returnTo } from "./explain-after-sign-in";
@@ -22,7 +22,9 @@ type Result =
   | { status: "not_explained" }
   | { status: "invalid" }
   | { status: "unavailable" }
-  | { status: "signed_out" };
+  | { status: "signed_out" }
+  /** Over the reader's limit (lib/explain/limit.ts) until `until`, a time in ms. */
+  | { status: "rate_limited"; limit: "minute" | "day"; max: number; until: number };
 
 /**
  * Explains what the reader selected, in the margin: what the words mean in this sentence, as
@@ -61,14 +63,11 @@ export function ExplainCard({
         body: JSON.stringify({ chapter, paragraph: start.paragraph, selection: start.text }),
         signal: controller.signal,
       });
-      next =
-        res.status === 401
-          ? { status: "signed_out" }
-          : res.status === 400
-            ? { status: "invalid" }
-            : res.ok
-              ? await res.json()
-              : { status: "unavailable" };
+      if (res.status === 401) next = { status: "signed_out" };
+      else if (res.status === 400) next = { status: "invalid" };
+      else if (res.status === 429) next = limited(await res.json());
+      else if (res.ok) next = await res.json();
+      else next = { status: "unavailable" };
     } catch {
       // Replaced by a newer request, or the card closed: nothing to show.
       if (request.current !== controller) return;
@@ -114,7 +113,7 @@ export function ExplainCard({
         tabIndex={-1}
         className="mt-1 rounded-sm font-serif text-2xl leading-snug focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       >
-        {hasSelection ? `“${shownText}”` : "AI explain"}
+        {hasSelection ? `“${headline(shownText)}”` : "AI explain"}
       </h2>
 
       {!isLoaded ? (
@@ -126,7 +125,7 @@ export function ExplainCard({
           </p>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
             It takes a minute, and you&apos;ll come back right here
-            {hasSelection ? <>, with “{start.text}” explained</> : null}.
+            {hasSelection ? <>, with “{headline(start.text)}” explained</> : null}.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <LinkButton href={`/sign-up?redirect_url=${back}`} onClick={remember}>
@@ -139,8 +138,8 @@ export function ExplainCard({
         </div>
       ) : !hasSelection ? (
         <p className="mt-3 font-serif text-lg leading-relaxed">
-          Select a word or a line in the text (up to {SELECTION_MAX} characters), then choose AI explain. You&apos;ll
-          see what it means in that sentence, as Austen used it.
+          Select a word, a phrase or a whole sentence in the text (up to {SELECTION_MAX} characters), then choose AI
+          explain. You&apos;ll see what it means in that sentence, as Austen used it.
         </p>
       ) : (
         <div aria-live="polite" className="mt-3">
@@ -176,7 +175,7 @@ function Answer({
   if (result === "loading") {
     return (
       <div>
-        <p className="sr-only">Explaining “{text}”…</p>
+        <p className="sr-only">Explaining “{headline(text)}”…</p>
         <Skeleton lines={3} />
         <p className="mt-3 text-sm text-muted">Reading the sentence and checking sources. This takes a few seconds.</p>
       </div>
@@ -188,7 +187,7 @@ function Answer({
     case "not_explained":
       return (
         <div className="rounded-md bg-paper px-4 py-3">
-          <p className="font-serif text-lg leading-relaxed">We couldn&apos;t explain “{text}”.</p>
+          <p className="font-serif text-lg leading-relaxed">We couldn&apos;t explain “{headline(text)}”.</p>
           <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
             Try selecting fewer words, or save it with your own note.
           </p>
@@ -202,7 +201,7 @@ function Answer({
         <div className="rounded-md bg-paper px-4 py-3">
           <p className="font-serif text-lg leading-relaxed">Select words from one paragraph.</p>
           <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
-            AI explain works on a word or a line inside a single paragraph of the text. Select again, then choose
+            AI explain works on a word, a phrase or a sentence inside a single paragraph of the text. Select again, then choose
             AI explain.
           </p>
         </div>
@@ -224,9 +223,46 @@ function Answer({
           </div>
         </div>
       );
+    case "rate_limited":
+      return (
+        <div className="rounded-md bg-paper px-4 py-3">
+          <p className="font-serif text-lg leading-relaxed">
+            {result.limit === "day"
+              ? `That's today's ${result.max} explanations.`
+              : `That's ${result.max} explanations in a minute.`}
+          </p>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
+            {result.limit === "day"
+              ? `More from ${new Date(result.until).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`
+              : "Try again in a minute."}{" "}
+            You can still save it with your own note.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {result.limit === "minute" && (
+              <Button variant="secondary" onClick={onRetry}>
+                Try again
+              </Button>
+            )}
+            <LinkButton variant={result.limit === "minute" ? "quiet" : "secondary"} href={ownNote}>
+              + Add it with my note
+            </LinkButton>
+          </div>
+        </div>
+      );
     case "signed_out":
       return null;
   }
+}
+
+/** The server's 429, with the wait turned into a time, so the card doesn't need a clock. */
+function limited(body: { limit?: unknown; max?: unknown; retryAfter?: unknown }): Result {
+  const wait = typeof body.retryAfter === "number" && body.retryAfter > 0 ? body.retryAfter : 60;
+  return {
+    status: "rate_limited",
+    limit: body.limit === "day" ? "day" : "minute",
+    max: typeof body.max === "number" ? body.max : 0,
+    until: Date.now() + wait * 1000,
+  };
 }
 
 function Explained({ passage, explanation, chapter }: { passage: Passage; explanation: Explanation; chapter: number }) {
@@ -243,12 +279,14 @@ function Explained({ passage, explanation, chapter }: { passage: Passage; explan
       myNote: "",
       explanation,
     });
-    setStatus(result.ok ? `Saved “${passage.selection}” to your notebook.` : `“${passage.selection}” is already in your notebook.`);
+    const name = headline(passage.selection);
+    setStatus(result.ok ? `Saved “${name}” to your notebook.` : `“${name}” is already in your notebook.`);
   }
 
   return (
-    <article aria-label={`What “${passage.selection}” means here`}>
-      <p className="eyebrow">{KIND_LABEL[explanation.kind]}</p>
+    <article aria-label={`What “${headline(passage.selection)}” means here`}>
+      {/* A line's note is its gist, whatever it turns on; a word's is language or a custom. */}
+      <p className="eyebrow">{explanation.terms ? "The line" : KIND_LABEL[explanation.kind]}</p>
       <div className="mt-1">
         <ExplanationSummary explanation={explanation} />
       </div>

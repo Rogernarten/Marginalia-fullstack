@@ -1,8 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 import base from "./playwright.config";
 
-// The core task against the live site, after a deploy: `npm run test:live`. Same test readers
-// as the local tests (.env.local); no dev server. LIVE_URL points it at a preview deploy.
+// The core task and the rate limit against the live site, after a deploy: `npm run test:live`.
+// Same test readers as the local tests (.env.local); no dev server. LIVE_URL points it at a
+// preview deploy.
 export default defineConfig({
   ...base,
   use: { ...base.use, baseURL: process.env.LIVE_URL ?? "https://marginalia-fullstack-eight.vercel.app" },
@@ -13,7 +14,7 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
-      testMatch: /explain\.spec\.ts/,
+      testMatch: /(explain|rate-limit)\.spec\.ts/,
     },
   ],
 });

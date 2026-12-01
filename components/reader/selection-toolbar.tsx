@@ -131,11 +131,16 @@ function read(chapter: number, dismissed: string | null): Picked | null {
   const first = rects[0];
   const last = rects[rects.length - 1];
   if (!first || !last) return null;
+  // Scrolled out of sight: nothing to point at.
+  if (last.bottom < 0 || first.top > window.innerHeight) return null;
   // Above the first line; below the last on touch screens, or when there's no room above.
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   const above = !coarse && first.top - GAP - HEIGHT > 0;
   const anchor = above ? first : last;
   const center = anchor.left + anchor.width / 2;
   const left = Math.min(Math.max(center, HALF_WIDTH + GAP), window.innerWidth - HALF_WIDTH - GAP);
-  return { text, paragraph, key, left, above, top: above ? first.top - GAP : last.bottom + GAP };
+  // A long sentence can run past the bottom of the screen: keep the toolbar on it.
+  const wanted = above ? first.top - GAP : last.bottom + GAP;
+  const top = above ? wanted : Math.min(Math.max(wanted, GAP), window.innerHeight - HEIGHT - GAP);
+  return { text, paragraph, key, left, above, top };
 }

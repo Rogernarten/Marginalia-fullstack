@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Lookup } from "../wikipedia-fetch";
+import { isLine } from "./shared.ts";
 
 // Explain the words a reader selected, as they are used in this sentence. Shared by
 // app/api/explain (cached Wikipedia, the book from disk) and the evals in scripts/ (plain
@@ -8,6 +9,10 @@ import type { Lookup } from "../wikipedia-fetch";
 //
 // Spoilers are kept out by construction: the model gets the book only up to the reader's
 // paragraph, and is told not to use what it remembers of the rest.
+//
+// Two shapes of selection, decided here, not by the model (shared.ts, isLine): a word or a
+// phrase gets one gloss; a line (12 words or more) gets its gist, what it says and how its
+// parts hang together, then at most three words in it glossed.
 
 export type Passage = {
   chapter: number;
@@ -26,6 +31,8 @@ export type Deps = {
   chapter: (n: number) => Promise<string[]>;
   /** A Wikipedia summary by human title ("Fee tail"). Never throws. */
   wikipedia: (title: string) => Promise<Lookup>;
+  /** Keep every message in the trace, for reading what the model did (the evals' --transcript). */
+  transcript?: boolean;
 };
 
 export type Source =
@@ -33,15 +40,19 @@ export type Source =
   | { kind: "wikipedia"; title: string; url: string }
   | { kind: "book"; chapter: number; paragraph: number };
 
+export type Term = { phrase: string; meaning: string };
+
 export type Explanation = {
   /** "word": language; "context": a custom, thing or place. Same split as the hand-written hints. */
   kind: "word" | "context";
-  /** One sentence, shown first. */
+  /** Shown first. A word: one sentence. A line: its gist, at most two sentences. */
   meaning: string;
-  /** Up to two sentences, shown under "More". Empty when nothing more is needed. */
+  /** Up to two sentences. Empty when nothing more is needed. */
   background: string;
   /** Only sources the tools really returned; at least the sentence itself. */
   sources: Source[];
+  /** A line only: the few words in it that would still stop a reader, each glossed. */
+  terms?: Term[];
 };
 
 export type Trace = {
@@ -52,9 +63,15 @@ export type Trace = {
   tools: { name: string; input: string; result: string }[];
   /** Source ids the model cited that no tool returned. Dropped from the answer. */
   droppedSources: string[];
+  /** Glossed phrases that aren't in the selection. Dropped from the answer. */
+  droppedTerms: string[];
+  /** "line" when the selection was explained as a whole line. */
+  shape: "word" | "line";
   /** The model answered a context note without Wikipedia and was sent back to look it up. */
   sentBack: boolean;
   ms: number;
+  /** The system prompt and every message, model's and tools', when Deps.transcript is set. */
+  transcript?: { system: string; messages: Anthropic.MessageParam[] };
 };
 
 export type ExplainResult =
@@ -66,7 +83,9 @@ const MAX_REQUESTS = 4;
 const SEARCH_RESULTS = 5;
 const CONTEXT_PARAGRAPHS = 2;
 
-const SYSTEM = `You write short notes in the margin of Pride and Prejudice (1813) for a modern reader. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as Austen used them: the one sense that fits here, not every sense a dictionary lists. If the meaning has changed since 1813, say what it meant then. If the words point to a custom, an institution, a thing or a place of the period, say what it was and why it matters here.
+const MAX_TERMS = 3;
+
+const SYSTEM_WORD = `You write short notes in the margin of Pride and Prejudice (1813) for a modern reader. The reader has selected some words they don't understand. Explain what those words mean in this sentence, as Austen used them: the one sense that fits here, not every sense a dictionary lists. If the meaning has changed since 1813, say what it meant then. If the words point to a custom, an institution, a thing or a place of the period, say what it was and why it matters here.
 
 Rules:
 - Explain only the selection. Never summarize the chapter or the book, retell the plot, or rewrite the whole sentence in modern English. Explain, don't just translate.
@@ -79,6 +98,21 @@ Rules:
 - For a "context" note (customs, institutions, things, money, law, real places, historical people: entail, curricle, Michaelmas, Bath), always call wikipedia_summary first, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it. Don't use it for ordinary words whose sense has changed (want, tolerable, condescension): Wikipedia returns the wrong topic for those.
 - Use search_book_so_far when the selection refers back to someone or something earlier in the book, or to see how Austen uses the same word elsewhere.
 - Most selections need one tool call or none. Answer as soon as you can.`;
+
+const SYSTEM_LINE = `You write short notes in the margin of Pride and Prejudice (1813) for a modern reader. The reader has selected a whole line, a long sentence or most of one, that they find hard to follow. Help them read it: say what it says and how its parts hang together, then gloss only the few words in it that would still stop them.
+
+Rules:
+- Explain only the selection. Never summarize the chapter or the book, or retell the plot.
+- The reader has read only up to the current paragraph. Never mention, hint at or foreshadow anything that happens after it, even if you remember the novel. Use only the passage and what the tools return.
+- meaning: what the whole line says, in at most TWO sentences and 40 words in all. Cover all of it, not one word or clause, and keep it much shorter than the line: don't go clause by clause or rewrite every word. Where the shape is what makes it hard, show it inside those sentences: who or what "it", "they", "which" refer to; what is set against what ("but", "and yet", "on the contrary"); what follows from what ("so … that", "for", "if"); an irony. Never add a sentence about the grammar itself.
+- If you say who is speaking, or to whom, check it in the passage: the speaker is usually named just before. If the passage doesn't say, don't name anyone.
+- terms: at most ${MAX_TERMS} words or short phrases from the selection that a modern reader still wouldn't understand after reading the meaning (old senses, idioms, period terms), each glossed for this sentence in at most 12 words. Copy each phrase exactly as it is in the selection. [] if none is needed.
+- background: almost always "". Only if the line can't be followed without a custom, a law or an earlier event that neither the meaning nor the terms give, ONE short sentence of at most 25 words. Never repeat a term's gloss.
+- kind: "context" if the line turns on a custom, institution, thing, money or law (an entail, a church living, a red coat); otherwise "word".
+- sources: the ids of what you relied on. "sentence" is the passage itself. Tools return other ids, like "wikipedia:Fee tail" or "book:1:4". List only ids you were given.
+- For a "context" line, call wikipedia_summary first for the custom or institution it turns on, with the most likely article title, and cite what it returns. If it has nothing that fits, answer without it.
+- Use search_book_so_far when the line refers back to someone or something earlier in the book.
+- Most lines need one tool call or none. Answer as soon as you can.`;
 
 // Sent when the model answers a "context" note without having looked it up.
 const LOOK_IT_UP = `This is a context note, so look it up first: call wikipedia_summary with the most likely article title, then answer again in the same JSON, citing the id it returns. If Wikipedia has nothing that fits, give your answer without it.`;
@@ -109,49 +143,93 @@ const TOOLS: Anthropic.Tool[] = [
   },
 ];
 
-const FORMAT: Anthropic.JSONOutputFormat = {
+const PROPERTIES = {
+  kind: { type: "string", enum: ["word", "context"] },
+  meaning: { type: "string" },
+  background: { type: "string" },
+  sources: { type: "array", items: { type: "string" } },
+};
+
+const FORMAT_WORD: Anthropic.JSONOutputFormat = {
+  type: "json_schema",
+  schema: {
+    type: "object",
+    properties: PROPERTIES,
+    required: ["kind", "meaning", "background", "sources"],
+    additionalProperties: false,
+  },
+};
+
+const FORMAT_LINE: Anthropic.JSONOutputFormat = {
   type: "json_schema",
   schema: {
     type: "object",
     properties: {
-      kind: { type: "string", enum: ["word", "context"] },
-      meaning: { type: "string" },
-      background: { type: "string" },
-      sources: { type: "array", items: { type: "string" } },
+      kind: PROPERTIES.kind,
+      meaning: PROPERTIES.meaning,
+      terms: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: { phrase: { type: "string" }, meaning: { type: "string" } },
+          required: ["phrase", "meaning"],
+          additionalProperties: false,
+        },
+      },
+      background: PROPERTIES.background,
+      sources: PROPERTIES.sources,
     },
-    required: ["kind", "meaning", "background", "sources"],
+    required: ["kind", "meaning", "terms", "background", "sources"],
     additionalProperties: false,
   },
 };
 
 export async function explain(passage: Passage, deps: Deps): Promise<ExplainResult> {
   const started = Date.now();
-  const trace: Trace = { model: deps.model, requests: 0, inputTokens: 0, outputTokens: 0, tools: [], droppedSources: [], sentBack: false, ms: 0 };
-  const done = <T extends ExplainResult>(result: T) => ((trace.ms = Date.now() - started), result);
+  const shape = isLine(passage.selection) ? "line" : "word";
+  const system = shape === "line" ? SYSTEM_LINE : SYSTEM_WORD;
+  const format = shape === "line" ? FORMAT_LINE : FORMAT_WORD;
+  const trace: Trace = {
+    model: deps.model,
+    shape,
+    requests: 0,
+    inputTokens: 0,
+    outputTokens: 0,
+    tools: [],
+    droppedSources: [],
+    droppedTerms: [],
+    sentBack: false,
+    ms: 0,
+  };
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: await prompt(passage, deps) }];
+  if (deps.transcript) trace.transcript = { system, messages };
+  const done = <T extends ExplainResult>(result: T, last?: Anthropic.Message) => {
+    trace.ms = Date.now() - started;
+    if (last && deps.transcript) messages.push({ role: "assistant", content: last.content });
+    return result;
+  };
 
   // Every source a tool handed back, by the id the model will cite.
   const known = new Map<string, Source>([["sentence", { kind: "sentence" }]]);
   const run = (block: Anthropic.ToolUseBlock) => runTool(block, passage, deps, known, trace);
-
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: await prompt(passage, deps) }];
 
   for (let i = 0; i < MAX_REQUESTS; i++) {
     const last = i === MAX_REQUESTS - 1;
     const res = await deps.client.messages.create({
       model: deps.model,
       max_tokens: 4000,
-      system: SYSTEM,
+      system,
       tools: TOOLS,
       // On the last request, no more tools: answer with what you have.
       ...(last ? { tool_choice: { type: "none" as const } } : {}),
-      output_config: { effort: "low", format: FORMAT },
+      output_config: { effort: "low", format },
       messages,
     });
     trace.requests++;
     trace.inputTokens += res.usage.input_tokens;
     trace.outputTokens += res.usage.output_tokens;
 
-    if (res.stop_reason === "refusal") return done({ status: "failed", reason: "refused", trace });
+    if (res.stop_reason === "refusal") return done({ status: "failed", reason: "refused", trace }, res);
 
     if (res.stop_reason === "tool_use") {
       const uses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
@@ -164,7 +242,7 @@ export async function explain(passage: Passage, deps: Deps): Promise<ExplainResu
       .filter((b): b is Anthropic.TextBlock => b.type === "text")
       .map((b) => b.text)
       .join("");
-    const explanation = parse(text, known, trace);
+    const explanation = parse(text, passage, known, trace);
 
     // A context note must be looked up. Once: if Wikipedia has nothing, the answer stands.
     // Needs two more requests (the lookup, then the answer), so only while they're left.
@@ -175,7 +253,7 @@ export async function explain(passage: Passage, deps: Deps): Promise<ExplainResu
       messages.push({ role: "user", content: LOOK_IT_UP });
       continue;
     }
-    return done(explanation ? { status: "explained", explanation, trace } : { status: "failed", reason: "no_answer", trace });
+    return done(explanation ? { status: "explained", explanation, trace } : { status: "failed", reason: "no_answer", trace }, res);
   }
   return done({ status: "failed", reason: "no_answer", trace });
 }
@@ -251,7 +329,7 @@ async function searchSoFar(query: string, p: Passage, deps: Deps) {
   return hits;
 }
 
-function parse(text: string, known: Map<string, Source>, trace: Trace): Explanation | null {
+function parse(text: string, passage: Passage, known: Map<string, Source>, trace: Trace): Explanation | null {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -270,7 +348,24 @@ function parse(text: string, known: Map<string, Source>, trace: Trace): Explanat
     meaning: r.meaning.trim(),
     background: typeof r.background === "string" ? r.background.trim() : "",
     sources: sources.length ? sources : [{ kind: "sentence" }],
+    ...(trace.shape === "line" ? { terms: terms(raw, passage, trace) } : {}),
   };
+}
+
+/** A line's glossed words: only phrases really in the selection, at most MAX_TERMS. */
+function terms(raw: unknown, passage: Passage, trace: Trace): Term[] {
+  const list = (raw as { terms?: unknown }).terms;
+  if (!Array.isArray(list)) return [];
+  const selection = passage.selection.toLowerCase();
+  const kept: Term[] = [];
+  for (const t of list) {
+    const phrase = typeof t?.phrase === "string" ? t.phrase.trim() : "";
+    const meaning = typeof t?.meaning === "string" ? t.meaning.trim() : "";
+    if (!phrase || !meaning) continue;
+    if (!selection.includes(phrase.toLowerCase()) || kept.length === MAX_TERMS) trace.droppedTerms.push(phrase);
+    else kept.push({ phrase, meaning });
+  }
+  return kept;
 }
 
 function plain(text: string) {

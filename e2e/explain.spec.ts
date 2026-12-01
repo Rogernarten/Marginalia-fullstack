@@ -1,5 +1,6 @@
 import { clerk } from "@clerk/testing/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { select } from "./select";
 
 // Project v1's core task, as a new reader does it: open a chapter, select a word, choose
 // AI explain, read what it means in that sentence, save it, and find it in the notebook with
@@ -13,33 +14,6 @@ const WORD = "entailed";
 const card = (page: Page) => page.locator('section[aria-labelledby="explain-heading"]');
 const saves = (r: { url(): string; request(): { method(): string } }) =>
   r.url().includes("/rest/v1/saved_words") && r.request().method() === "POST";
-
-/**
- * Select `phrase` in the chapter's text the way a reader would, with a real DOM selection.
- * Re-renders right after load (the notebook arriving) replace the text and drop a selection
- * made too early, so select again until it holds.
- */
-async function select(page: Page, phrase: string) {
-  await expect(async () => {
-    await page.locator(`[data-chapter="${CHAPTER}"]`).evaluate((root, phrase) => {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const at = node.textContent?.indexOf(phrase) ?? -1;
-        if (at < 0) continue;
-        const range = document.createRange();
-        range.setStart(node, at);
-        range.setEnd(node, at + phrase.length);
-        const selection = window.getSelection()!;
-        selection.removeAllRanges();
-        selection.addRange(range);
-        return;
-      }
-      throw new Error(`"${phrase}" isn't in the text`);
-    }, phrase);
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(phrase);
-  }).toPass({ timeout: 15_000 });
-}
 
 test("signed out, /api/explain says so and calls nothing", async ({ request }) => {
   const res = await request.post("/api/explain", { data: { chapter: CHAPTER, paragraph: 0, selection: WORD } });
@@ -63,7 +37,7 @@ test("select a word, explain it, save it, find it in the notebook", async ({ pag
   }
 
   await page.goto(`/read/${CHAPTER}`);
-  await select(page, WORD);
+  await select(page, CHAPTER, WORD);
   await page.getByRole("button", { name: "AI explain", exact: true }).click();
 
   await expect(card(page).getByRole("heading", { name: `“${WORD}”` })).toBeVisible();
@@ -83,4 +57,52 @@ test("select a word, explain it, save it, find it in the notebook", async ({ pag
   const entry = page.locator("li", { has: page.getByRole("heading", { level: 3, name: WORD, exact: true }) });
   await expect(entry.getByText("Explained", { exact: true })).toBeVisible();
   await expect(entry.getByText("Written by AI for this sentence")).toBeVisible();
+});
+
+// Project v2: a whole sentence gets its gist, then the few words in it that would still stop a
+// reader, and saves as a line of up to 600 characters. About $0.001 the first time.
+const LINE =
+  "I remember the time when I liked a red coat myself very well--and, indeed, so I do still at my heart; and if a smart young colonel, with five or six thousand a year, should want one of my girls, I shall not say nay to him; and I thought Colonel Forster looked very becoming the other night at Sir William’s in his regimentals.";
+// The cut ends in a no-break space and an ellipsis, so "…" never wraps onto a line of its own.
+const LINE_HEADING = /^“I remember the time when I liked a red coat\s…”$/;
+const REMOVE_LINE = /^Remove “I remember the time when I liked a red coat\s…”$/;
+const NOTEBOOK_LINE = /^I remember the time when I liked a red coat\s…$/;
+
+test("select a whole sentence, read its gist and the words in it, save it", async ({ page }) => {
+  test.skip(!EMAIL, "Set E2E_READER_A_EMAIL in .env.local");
+  await page.goto("/");
+  await clerk.signIn({ page, emailAddress: EMAIL });
+
+  await page.goto("/notebook");
+  await expect(page.getByRole("heading", { level: 1, name: "Notebook" })).toBeVisible();
+  const remove = page.getByRole("button", { name: REMOVE_LINE });
+  if (await remove.count()) {
+    await Promise.all([
+      page.waitForResponse((r) => r.url().includes("/rest/v1/saved_words") && r.request().method() === "DELETE"),
+      remove.click(),
+    ]);
+  }
+
+  await page.goto(`/read/${CHAPTER}`);
+  await select(page, CHAPTER, LINE);
+  await page.getByRole("button", { name: "AI explain", exact: true }).click();
+
+  // The heading is cut short: the sentence itself stays highlighted in the text.
+  await expect(card(page).getByRole("heading", { name: LINE_HEADING })).toBeVisible();
+  await expect(card(page).getByText("Written by AI for this sentence")).toBeVisible({ timeout: 30_000 });
+  await expect(card(page).getByText("The line", { exact: true })).toBeVisible();
+  // At least one word in it glossed, and only words that are really in the sentence.
+  const terms = card(page).locator("dt");
+  await expect(terms.first()).toBeVisible();
+  for (const t of await terms.allTextContents()) expect(LINE.toLowerCase()).toContain(t.toLowerCase());
+
+  const [saved] = await Promise.all([
+    page.waitForResponse(saves),
+    card(page).getByRole("button", { name: "Save to notebook" }).click(),
+  ]);
+  expect(saved.status(), "Supabase accepted a 327-character line").toBe(201);
+
+  await page.goto("/notebook");
+  const entry = page.locator("li", { has: page.getByRole("heading", { level: 3, name: NOTEBOOK_LINE }) });
+  await expect(entry.locator("dt").first()).toBeVisible();
 });
