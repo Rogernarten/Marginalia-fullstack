@@ -99,7 +99,7 @@ function AustenCard() {
           <div className="rounded-md border border-rule bg-paper p-4">
             <p className="font-serif text-[1.0625rem] leading-[1.7]">
               …a single man in possession of a good fortune must be{" "}
-              <mark className="swatch rounded-sm bg-transparent px-0.5 text-ink shadow-[0_0_0_2px_var(--color-ink)]" data-kind={EXAMPLE.kind}>
+              <mark className="swatch whitespace-nowrap rounded-sm bg-transparent px-0.5 text-ink shadow-[0_0_0_2px_var(--color-ink)]" data-kind={EXAMPLE.kind}>
                 {EXAMPLE.phrase}
               </mark>{" "}
               a wife.

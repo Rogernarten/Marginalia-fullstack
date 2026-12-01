@@ -181,7 +181,7 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
   can't be changed once added. `/api/explain-text` reads a book only with the reader's own token,
   never caches an explanation of it, and never logs its text. The model's output is shown as
   plain text: no images, no links but Wikipedia's.
-- **No copyrighted text in the repo** (Marcuse is; Austen and Baillie's 1910 Hegel aren't). Eval
+- **No copyrighted text in the repo** (Marcuse is; Austen and Sibree's 1857 Hegel aren't). Eval
   cases that quote it live in `evals/local/`, which git ignores.
 - Explanations are rate limited per reader; a new route that calls the model uses the same limit.
 
