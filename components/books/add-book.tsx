@@ -26,6 +26,8 @@ export function AddBook() {
   const [pasted, setPasted] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState(false);
+  // A new key empties the file input, so the same file can be chosen again after removing it.
+  const [fileKey, setFileKey] = useState(0);
 
   if (!isLoaded) return <Skeleton lines={8} className="max-w-[38rem]" />;
   if (!isSignedIn) {
@@ -76,6 +78,16 @@ export function AddBook() {
     }
   }
 
+  /** Back to no file: the paste box comes back, and a title or author taken from the file goes. */
+  function clearFile() {
+    if (file && title === file.title.slice(0, BOOK_TITLE_MAX)) setTitle("");
+    if (file && author === file.author.slice(0, BOOK_AUTHOR_MAX)) setAuthor("");
+    setFile(null);
+    setErrors({});
+    setFileKey((k) => k + 1);
+    requestAnimationFrame(() => document.getElementById("book-file")?.focus());
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const body = file?.body ?? fromPaste(pasted);
@@ -114,6 +126,7 @@ export function AddBook() {
 
       <form onSubmit={submit} noValidate className="space-y-6">
         <FileField
+          key={fileKey}
           id="book-file"
           label="Upload a file"
           hint="A .txt, .md, .html or .epub file. Project Gutenberg's plain text and EPUB files work."
@@ -124,6 +137,11 @@ export function AddBook() {
         <div aria-live="polite" className="font-sans text-sm">
           {reading ? <p className="text-muted">Reading the file…</p> : size && <p>{size}</p>}
         </div>
+        {(file || errors.file) && !reading && (
+          <Button type="button" variant="quiet" className="-mt-4 -ml-2" onClick={clearFile}>
+            Remove this file
+          </Button>
+        )}
 
         {!file && (
           <TextAreaField
