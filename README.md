@@ -1,24 +1,59 @@
 # Marginalia
 
-**Read *Pride and Prejudice* with a guide in the margin.** Select any word or line you don't
-understand and choose **AI explain**: the margin says what it means in that sentence, as Austen
-used it, with where that came from, and never gives away what happens next. Save it to a
-notebook that follows you to any device. Underlined words have hand-written notes too.
+**Read hard books with a guide in the margin.** Select any word or sentence that stops you and
+choose **AI explain**: the margin says what it means right there, with where that came from, and
+never gives away what comes next, in the story or in the argument. Start with *Pride and
+Prejudice*, which also has hand-written notes and a three-step tour, or the opening of Hegel's
+*Philosophy of History*, or add a book of your own: a .txt, .md, .html or .epub file, or pasted
+text. What you save from Austen goes to a notebook that follows you to any device.
 
 - **Live:** https://marginalia-fullstack-eight.vercel.app
 - **Code:** https://github.com/Rogernarten/Marginalia-fullstack
 
-Design, Build, Ship · **Project v1** (focus: AI), built on Assignment 4.
-The proposal set the core task:
+Design, Build, Ship · **Project v2** (focus: AI), built on Project v1 and Assignment 4.
+The proposal set the core task, and v2 keeps it:
 
 > A new reader signs up, opens *Pride and Prejudice*, selects a word or line they don't
 > understand, reads an explanation that fits that sentence without leaving the page, and saves
 > it to their notebook.
 
-## Project v2 (in progress, due 1 December)
+## Project v2 (1 December)
 
-The plan is in [issues #3–9](https://github.com/Rogernarten/Marginalia-fullstack/issues).
-What Changed since v1 goes here when v2 ships.
+### What Changed since v1, and why
+
+v1 was one book with AI explain in the margin. Three things shaped v2:
+- **The TA's feedback:** a new person landed on a page full of text and buttons, with nothing to
+  tell them what to do.
+- **Kim, Tom and Mike's one shared request:** a harder book, Marcuse's *One-Dimensional Man*.
+- **What the evals still got wrong:** given a whole line, AI explain glossed one word in it, and
+  the plot got in through Wikipedia.
+
+The plan became [issues #3–9](https://github.com/Rogernarten/Marginalia-fullstack/issues). The
+work is in [pull requests #10–21](https://github.com/Rogernarten/Marginalia-fullstack/pulls?q=is%3Apr).
+
+| What changed | Why | Details |
+|---|---|---|
+| **A landing page and a three-step tour** in Chapter 1's margin. Each step moves on when the reader does it. | The TA: too much on the first screen, and no walkthrough. | [#14](#a-first-visit-again-14) |
+| **Whole sentences:** a selection of 12 words or more gets the line's gist and at most three words glossed. Selections can be up to 600 characters. | All three readers' next book is hard because of its sentences. On a line, AI explain picked one word: 3 of the 20 new line cases passed before, 12 and 14 after. | [#5](#whole-sentences-5) |
+| **No spoilers from Wikipedia**, for the model's tool and for the reader's Wiki lookup. | The evals caught *Longbourn* (Jo Baker's novel) and the book's own article retelling the plot. | [#6](#no-spoilers-from-wikipedia-6) |
+| **A shelf:** Austen, a Hegel sample, and any book a reader adds (a file or a paste), private to them. AI explain works on every book, and never reads past where the reader is. | Marcuse is under copyright, so the app can't host it. Readers bring their own copy, and then any book works. | [#7](#a-shelf-any-book-7) |
+| **A rate limit** on AI explain: 10 a minute, 100 a day per reader. | Needed before sharing a link that calls a model. | [Security Pass](#security-pass) |
+| **A design pass** at 390 and 1440 px: the shelf moved higher for returning readers, Wiki lookup works on a phone, and small fixes. | Step 3 of the v2 brief. | [Design review](#design-review-390-and-1440-px) |
+
+What's different from the [plan](#plan-for-v2-1-december):
+- **The shelf.** The plan was Baillie's full *Phenomenology* on the shelf. What was built is a
+  shelf for books the readers add, plus a ten-page sample from Sibree's public-domain Hegel. The
+  book the readers asked for can't be hosted. A shelf of their own covers it and any other
+  book.
+- **"Explain a passage" is now part of Add a book.** It was built first as a paste box for
+  Marcuse ([#17](https://github.com/Rogernarten/Marginalia-fullstack/pull/17)). Then
+  [#18](https://github.com/Rogernarten/Marginalia-fullstack/issues/18) folded it into Add a
+  book, where pasting is one of the ways in, and `/paste` now redirects there.
+- **Sonnet on context notes was not tried.** The five v1 failures it was meant for passed 27 of
+  29 times across six runs: mostly noise. What does repeat is who said what, which is
+  [#9](https://github.com/Rogernarten/Marginalia-fullstack/issues/9).
+- **Not in v2:** saving words from a shelf book, PDF and Word files, and search by meaning. Also
+  Mike's daily goal and Kim's quiet mode, which the plan had already put off.
 
 ### A first visit, again ([#14](https://github.com/Rogernarten/Marginalia-fullstack/issues/14))
 
@@ -179,6 +214,43 @@ words. The answers were drafted by the coding agent; I'm checking them.
 
 Not in this version: saving words from a shelf book to the notebook, PDF and Word files, and
 search by meaning rather than keywords (#9).
+
+### Design review (390 and 1440 px)
+
+Every page was checked on the live site, signed out and signed in:
+- the landing page
+- Chapter 1 with the tour
+- the Hegel sample: reading, the toolbar, the card and the phone sheet
+- Add a book, empty and with errors
+- a book that isn't there
+- Welcome back
+- the notebook
+
+The new screens' loading, empty and error states:
+- **Add a book:** sign in first, reading the file, its size, a file that can't be read, the
+  shelf full, and errors under each field.
+- **A book's page:** loading, signed out, not found, and didn't load.
+- **The shelf:** "Your own books didn't load".
+- **The explain card:** loading, sign in, over the limit, not in the text, the book gone, and
+  explain unavailable.
+
+Found and fixed ([#21](https://github.com/Rogernarten/Marginalia-fullstack/pull/21)):
+
+| Found | Fixed |
+|---|---|
+| Welcome back had the shelf last, under the latest words: about 1,500 px down on a phone, so a reader's own book was the hardest thing to find. | The shelf is now right after Continue and This week, and the page's "Pride and Prejudice" label moved onto the Continue card. |
+| A saved line ran to nine lines in "Your latest words" on a phone. | Two lines, as in the notebook. |
+| On the landing page at 1440, the outline of "in want of" broke across two lines. | It stays on one line. |
+| Submitting Add a book empty focused Title, below the text's error. | It focuses the first error on the page. |
+| On a phone, Wiki lookup could only start from a selection: the button to type a word was in the wide margin. | A **Wiki lookup** button next to **+ Add a word**, below 1024 px. |
+
+Left as is: on a laptop, the Continue card is shorter than This week beside it.
+
+### Testing with readers (v2)
+
+⏳ Kim, Tom and Mike are trying v2 on the live site this morning, with
+[six tasks](docs/v2-test-tasks.md). The last task is adding their own copy of Marcuse. Where
+each one got stuck, and what was fixed, goes here.
 
 ### Security Pass
 
@@ -381,6 +453,7 @@ them. **Decisions I made:**
 
 ## Plan for v2 (1 December)
 
+As written after v1. What was built instead is in [What Changed](#what-changed-since-v1-and-why).
 Starting from what the readers did, and what the evals still get wrong.
 
 ### Fix first

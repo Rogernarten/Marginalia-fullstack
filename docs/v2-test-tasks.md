@@ -44,7 +44,7 @@
 
 **开始前确认：**
 
-- 线上已经是新版本：打开首页，应该看到 *Read Pride and Prejudice with a guide in the margin.* 和一个
+- 线上已经是新版本：打开首页，应该看到 *Read hard books with a guide in the margin.* 和一个
   **Start Chapter 1** 按钮。如果看到的是第一章正文，说明 #13、#15 还没合并或还没部署完。
 - 任务 4 需要 Wiki 防剧透（#6 的 PR）也已上线：在第 6 章选中 *Pemberley*，用 Wiki lookup，应该看到
   "Wikipedia’s article on “Pemberley” tells the story of the book"。如果看到的是条目摘要，就先跳过任务 4。
