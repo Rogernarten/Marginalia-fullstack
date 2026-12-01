@@ -66,6 +66,8 @@ Three reader tables, all in Supabase, plus `books` and `explain_usage` (below). 
 | `explanation` | jsonb, null | set when saved from Explain: `{ kind, meaning, background, sources }`, plus `terms` for a line, at most 4000 characters ([migration](supabase/migrations/20261117190000_add_explanation_to_saved_words.sql), applied in the SQL Editor, so it isn't in `list_migrations`) |
 | `saved_at` | timestamptz, not null | `default now()` |
 
+At most 2,000 a reader (a trigger), and `wiki_url` at most 500 characters.
+
 The Wikipedia fields are a copy taken when the word is saved, so the notebook never calls
 Wikipedia and still works when it's down.
 
@@ -88,6 +90,9 @@ Wikipedia and still works when it's down.
 | `seconds` | int, not null | ≥ 0, ≤ 86400 |
 | | | pk `(user_id, day)` |
 
+Only recent days: a trigger refuses a `day` more than three days before or two after UTC's
+date, on insert and on update, so a reader can't make a row for every date.
+
 Time is added with a `security invoker` function, `add_reading_seconds(day, seconds)`, that
 does `insert … on conflict do update set seconds = seconds + excluded.seconds`, so two devices
 reading on the same day add up instead of overwriting each other.
@@ -97,8 +102,11 @@ per reader: `user_id` (text, pk), `minute_start`, `minute_count`, `day`, `day_co
 reader tables, readers have no privileges on it and it has no policies: only
 `count_explanation()`, a `security definer` function, reads or writes it, and only the caller's
 own row. The server calls it with the reader's Clerk token before each explanation
-([migration](supabase/migrations/20261129025424_create_explain_usage.sql)). The limits are in
-that function; changing one is a new migration.
+([migration](supabase/migrations/20261129025424_create_explain_usage.sql)). It also counts
+`explain_total` (one row a day, UTC, no policies or grants either): at most 1,000 explanations a
+day for everyone together, since accounts are free on Clerk's development instance
+([migration](supabase/migrations/20261201195000_limit_storage_and_total_explanations.sql)). The
+limits are in that function; changing one is a new migration.
 
 **`books`**: the shelf, one row per book a reader added: `id` (uuid), `user_id`, `title`
 (1–120), `author` (1–80), `format` (txt, md, html, epub, paste), `body` (the whole text,
@@ -106,9 +114,15 @@ paragraphs separated by blank lines, at most 1,500,000 characters), `part` (wher
 is: `partStarts` in `lib/explain/shared.ts` splits a book into parts of about 25,000
 characters), `read_at`, `added_at`. Four own-rows policies like the reader tables; readers may
 select, insert and delete, and update only `part` and `read_at`: a book's text never changes
-once added. At most 20 a reader (a trigger). `lib/books.ts` is the only code that reads or
+once added. At most 20 a reader (a trigger, which takes a per-reader lock first, so requests
+sent together can't all pass it). `lib/books.ts` is the only code that reads or
 writes it, from the browser with the Clerk token; `/api/explain-text` reads one book with the
 reader's token ([migration](supabase/migrations/20261201080000_create_books.sql)).
+
+**Room in the database.** The Free plan turns the project read-only at 500 MB, for every reader
+and for the other app that shares this project. Past 400 MB, the `books` and `saved_words`
+triggers refuse new rows ("out of room"); reading, explaining and everything already saved keep
+working.
 
 Stays out of Supabase: the half-typed add-word form (`draft`, localStorage, cleared on sign-out),
 the first-visit tour's progress (`marginalia:tour`, localStorage, `lib/tour.ts`),
@@ -146,7 +160,12 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
   its gist, then at most three words in it glossed (`terms`). Each has its own prompt and output
   schema in `core.ts`. A glossed phrase that isn't in the selection is dropped, like a made-up source.
 - Before that, `lib/explain/limit.ts` counts the explanation against the reader's limit, cached
-  or not: 429 when they're over, 503 when the count can't be checked (no count, no model call).
+  or not: 429 when they're over, 503 when the count can't be checked (no count, no model call)
+  or today's 1,000 for everyone are used up.
+- A reader's own book can say anything to the model, so `core.ts` keeps what comes out to the
+  size of a margin note: at most 3 tools run at once, and an answer longer than any real one
+  (1,000 characters of meaning or background, 350 for a term) is dropped. `max_tokens` stays
+  4000: thinking counts, and the longest real request used 1,970.
 - `core.ts` imports nothing from Next, so the evals (`evals/run.mjs`, run with Node) test the
   same code. Keep it that way: take what it needs from the caller.
 - The model never sees text after the reader's paragraph, and `search_book_so_far` never
