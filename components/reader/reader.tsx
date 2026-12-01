@@ -3,10 +3,12 @@
 import { useAuth } from "@clerk/nextjs";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { cx } from "@/components/ui/cx";
 import { Notice } from "@/components/ui/notice";
 import type { Note } from "@/lib/notes/types";
-import { findWord, removeWord, useSaved, type Word } from "@/lib/storage";
+import { findWord, hasHistory, removeWord, useSaved, type Word } from "@/lib/storage";
 import { toRuns } from "@/lib/text";
+import { advanceTour, endTour, startTour, useTour, type Tour, type TourStep } from "@/lib/tour";
 import { AddWordButton } from "./add-word-button";
 import { ChapterNav } from "./chapter-nav";
 import { takeExplain } from "./explain-after-sign-in";
@@ -16,6 +18,7 @@ import { LookupCard } from "./lookup-card";
 import { NoteCard } from "./note-card";
 import { arrivalTarget, jumpTo, useReadingPosition, useReadingTimer } from "./reading-position";
 import { SelectionToolbar } from "./selection-toolbar";
+import { TOUR_STEPS, TourNext, TourPanel } from "./tour";
 import { useMediaQuery } from "./use-media-query";
 import { WordCard } from "./word-card";
 
@@ -30,6 +33,9 @@ const EXPLAIN = "explain";
  *
  * With `resumable`, reopening the chapter you stopped in offers to jump back to your paragraph,
  * unless you arrived with #p-N (Continue links), which jumps straight there.
+ *
+ * Chapter 1 has the first-visit tour (lib/tour.ts): it starts on its own for someone with
+ * nothing saved, and "Show me around" starts it again.
  *
  * It renders its own heading and chapter links rather than taking them as elements from the
  * server page: server-made elements placed among other children here tripped React's key check
@@ -60,6 +66,9 @@ export function Reader({
   const closeRef = useRef(() => {});
   useReadingPosition(chapter);
   useReadingTimer();
+  const tour = useTour();
+  const touring = chapter === 1 && tour && tour.step !== null && tour.step !== "off" ? tour : null;
+  const nextStep = touring && touring.step !== "finished" ? touring.step : null;
 
   // Decided once, when saved data first arrives, so the offer doesn't chase the reader's scroll.
   // No offer when this visit already opens at a paragraph (a Continue link).
@@ -101,6 +110,7 @@ export function Reader({
   }, [saved, chapter]);
 
   function open(id: string, el: HTMLElement) {
+    if (notes.some((n) => n.id === id)) advanceTour(1);
     trigger.current = el;
     setActiveId(id);
     setRemoved(null);
@@ -113,6 +123,7 @@ export function Reader({
 
   function openExplain(selection: { text: string; paragraph: number | null }, el: HTMLElement) {
     setExplaining({ ...selection, n: (explaining?.n ?? 0) + 1 });
+    advanceTour(2);
     open(EXPLAIN, el);
   }
 
@@ -134,6 +145,18 @@ export function Reader({
   useEffect(() => {
     closeRef.current = close;
   });
+
+  // A first visit to Chapter 1, with nothing saved: the tour starts on its own, once per device.
+  useEffect(() => {
+    if (chapter === 1 && saved && tour?.step === null && !hasHistory(saved)) startTour();
+  }, [chapter, saved, tour]);
+
+  // The last step is done when something is saved after it began, from any card.
+  useEffect(() => {
+    if (tour?.step !== 3 || !saved) return;
+    const since = Date.parse(tour.since);
+    if (saved.words.some((w) => Date.parse(w.savedAt) >= since)) advanceTour(3);
+  }, [saved, tour]);
 
   // Back from signing in (or up) to explain something: the same paragraph, with the card open
   // and explaining. Taken inside the frame, so React's second mount in development gets it.
@@ -219,7 +242,7 @@ export function Reader({
             <h2 className="font-serif text-2xl">Chapter {chapter}</h2>
           )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="font-sans text-sm text-muted">Select any words to explain them.</p>
+            {!touring && <p className="font-sans text-sm text-muted">Select any words to explain them.</p>}
             <AddWordButton chapter={chapter} />
           </div>
         </div>
@@ -237,7 +260,21 @@ export function Reader({
             </Button>
           </Notice>
         )}
-        {notes.length > 0 && <Legend className="mb-8 rounded-lg border border-rule bg-surface p-4 lg:hidden" />}
+        {touring ? (
+          <TourPanel
+            tour={touring}
+            signedIn={!!isSignedIn}
+            onEnd={endTour}
+            className="mb-8 rounded-lg border border-rule bg-surface p-4 lg:hidden"
+          />
+        ) : (
+          notes.length > 0 && (
+            <div className="mb-8 rounded-lg border border-rule bg-surface p-4 lg:hidden">
+              <Legend />
+              {chapter === 1 && <ShowMeAround className="mt-2" />}
+            </div>
+          )
+        )}
         <div data-chapter={chapter} className="font-serif text-[1.1875rem] leading-[1.75]">
           {paragraphs.map((text, i) => (
             <Paragraph
@@ -259,7 +296,12 @@ export function Reader({
       <aside aria-label="Notes" className="hidden lg:block">
         <div className="sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain rounded-lg border border-rule bg-surface p-5">
           {wide && card ? (
-            card
+            <>
+              {nextStep && <TourNext step={nextStep} signedIn={!!isSignedIn} />}
+              {card}
+            </>
+          ) : touring ? (
+            <TourPanel tour={touring} signedIn={!!isSignedIn} onEnd={endTour} />
           ) : (
             <>
               <p className="eyebrow">In the margin</p>
@@ -286,6 +328,7 @@ export function Reader({
               {notes.length > 0 && (
                 <p className="mt-2 font-sans text-sm text-muted">Using a keyboard? Tab to a word and press Enter.</p>
               )}
+              {chapter === 1 && <ShowMeAround className="mt-2" />}
             </>
           )}
         </div>
@@ -309,9 +352,11 @@ export function Reader({
           onClose={() => activeId && close()}
           onClick={(e) => e.target === e.currentTarget && close()}
         >
+          {nextStep && card && <TourNext step={nextStep} signedIn={!!isSignedIn} />}
           {card}
         </dialog>
       )}
+      <TourAnnouncer step={touring?.step ?? null} />
     </div>
   );
 }
@@ -411,5 +456,29 @@ function OpenableWord({
     >
       {children}
     </span>
+  );
+}
+
+/** Starts the tour again, from step 1. */
+function ShowMeAround({ className }: { className?: string }) {
+  return (
+    <Button variant="quiet" className={cx("-ml-2", className)} onClick={startTour}>
+      Show me around
+    </Button>
+  );
+}
+
+/** Tells screen readers when the tour moves on; the steps themselves are in the margin. */
+function TourAnnouncer({ step }: { step: Tour["step"] }) {
+  const message =
+    step === "finished"
+      ? "Tour done."
+      : typeof step === "number"
+        ? `Tour, step ${step} of 3: ${TOUR_STEPS[step as TourStep].title}`
+        : "";
+  return (
+    <p aria-live="polite" className="sr-only">
+      {message}
+    </p>
   );
 }
