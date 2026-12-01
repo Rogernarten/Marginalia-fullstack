@@ -20,6 +20,32 @@ The proposal set the core task:
 The plan is in [issues #3–9](https://github.com/Rogernarten/Marginalia-fullstack/issues).
 What Changed since v1 goes here when v2 ships.
 
+### A first visit, again ([#14](https://github.com/Rogernarten/Marginalia-fullstack/issues/14))
+
+The TA's feedback on v1: the home page dropped a new person straight onto Chapter 1, with a lot
+of text and calls to action and no context to act on, and a walkthrough would help. v1 had
+decided "the book is the onboarding" ([First visit](#first-visit)), but in practice its first
+screen explained four features (underlines, AI explain, Wiki lookup, Save) in five places
+before the reader had tried one.
+
+- **A landing page** for a first visit: one heading, one sentence on what it does (including
+  that it never says what happens next), one button, *Start Chapter 1*, and the book's first
+  line with its note open, so a note is clear before anything is clicked. Returning readers
+  still get Welcome back.
+- **A three-step tour in Chapter 1**: tap an underlined word, select a line and choose AI
+  explain, save it. It sits in the margin (above the text on a phone), never over the text, and
+  each step moves on when the reader *does* it, not on a Next button, so by the end they've done
+  the core task once. A one-line "Next" sits above whatever note is open. Signed out, AI explain
+  and Save send you to sign in and straight back. Skip it any time; *Show me around* starts it
+  again. It starts on its own only for someone with nothing saved, and its progress stays in this
+  browser (`lib/tour.ts`).
+- Tested in [e2e/first-visit.spec.ts](e2e/first-visit.spec.ts): signed out through all three
+  steps and Skip, and signed in, where saving finishes it. Checked at 390 and 1440 px.
+
+| Landing page (1440 px) | Tour, after step 1 |
+|---|---|
+| ![The landing page: heading, one button, and the first line with its note](docs/v2-landing.png) | ![Chapter 1 with the note for "in want of" open, and "Next, 2 of 3" above it](docs/v2-tour.png) |
+
 ### Whole sentences ([#5](https://github.com/Rogernarten/Marginalia-fullstack/issues/5))
 
 Selecting a whole line used to get one word in it explained, and a sentence over 200
@@ -380,13 +406,16 @@ with a word count, and the title back to the start).
 
 | Route | Step |
 |---|---|
-| `/` | **First visit:** Chapter 1, with notes ready. **Coming back:** Welcome back (decided once, on load) |
+| `/` | **First visit:** a landing page with one button, Start Chapter 1 (v2; v1 opened on Chapter 1 itself). **Coming back:** Welcome back (decided once, on load) |
 | `/read` | Contents, with Continue and “You're here” |
 | `/read/[chapter]` | Reading, with the margin; offers to jump back to where you stopped |
 | `/notebook/new` | The form: save a word |
 | `/notebook` | Your words, by chapter |
 
 ## First visit
+
+> Project v2 changed this after the TA's feedback: a landing page, then a tour in Chapter 1.
+> See [A first visit, again](#a-first-visit-again-14).
 
 **What someone new sees:** a one-line promise (“Read it with a guide in the margin”), then
 Chapter 1 itself, with words already underlined. One tap on *Michaelmas* shows a hint in the

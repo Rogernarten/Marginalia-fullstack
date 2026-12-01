@@ -7,14 +7,16 @@ I come back on Sunday, see my week, and pick up where I stopped.
 ```mermaid
 flowchart TD
   open(["Open Marginalia"]) --> saved{"Anything saved<br/>on this device?"}
-  saved -- No --> ch1
+  saved -- No --> land
   saved -- Yes --> home
 
-  subgraph first["1 · First visit: useful right away"]
-    ch1["/ · Chapter 1 opens with underlines on<br/>Tip: Tap an underlined word"] --> tap["Tap “Michaelmas”"]
+  subgraph first["1 · First visit: a landing page, then a tour done in the text (v2)"]
+    land["/ · One line, a picture of a note<br/>Start Chapter 1"] --> ch1["/read/1 · Tour, step 1 of 3, in the margin<br/>Tap an underlined word"]
+    ch1 --> tap["Tap “in want of”"]
     tap --> margin["Margin: one-line hint<br/>→ More → Word notes"]
-    margin --> quick["Save to notebook"]
-    quick --> toast["“In your notebook” · Undo<br/>the word turns shaded"]
+    margin --> t2["Step 2: select a line → AI explain<br/>signed out: sign in, come straight back"]
+    t2 --> quick["Step 3: Save to notebook"]
+    quick --> toast["“In your notebook” · Undo<br/>the word turns shaded · tour done"]
   end
 
   subgraph task["2 · Main task: save a word"]

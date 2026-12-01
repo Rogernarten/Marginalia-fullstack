@@ -99,6 +99,7 @@ own row. The server calls it with the reader's Clerk token before each explanati
 that function; changing one is a new migration.
 
 Stays out of Supabase: the half-typed add-word form (`draft`, localStorage, cleared on sign-out),
+the first-visit tour's progress (`marginalia:tour`, localStorage, `lib/tour.ts`),
 the book and the hints (static files), and Wikipedia results that weren't saved.
 
 Code: `supabase/migrations/20261027185911_create_marginalia_tables.sql` creates all of this;
@@ -188,3 +189,7 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - Everything works with a keyboard, with the shared `focus-visible` ring. Check new colors with
   `lib/contrast.ts` (4.5:1 for text, 3:1 for UI boundaries).
 - Never interrupt reading with pop-ups. Streaks and goals stay on the home page.
+- A first visit gets the landing page (`components/home/landing.tsx`: one heading, one button),
+  then the tour in Chapter 1's margin (`components/reader/tour.tsx`). Each step moves on when the
+  reader does it in the text, never with a Next button or an overlay; teach there, not on the
+  landing page.
