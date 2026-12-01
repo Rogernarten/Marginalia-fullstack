@@ -5,7 +5,8 @@ import { select } from "./select";
 // AI explain's per-reader limit: 10 a minute, 100 a day
 // (supabase/migrations/20261129025424_create_explain_usage.sql). Uses reader B, so reader A's
 // core-task test isn't caught by it, and a passage the server has already explained, so the
-// requests cost nothing. Each run uses 11 of B's 100 a day.
+// requests cost nothing. Each run uses 11 of B's 100 a day, so after nine runs in a (UTC) day
+// B is over the day's limit instead, and the test checks that answer.
 
 const EMAIL = process.env.E2E_READER_B_EMAIL ?? "";
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -41,17 +42,25 @@ test("the 11th explanation in a minute is turned away, and the card says so", as
     else expect(answer.status, `request ${i + 1}`).toBe(200);
   }
   expect(refused, "refused by the 11th request").toBeDefined();
-  expect(refused!.body).toMatchObject({ status: "rate_limited", limit: "minute", max: 10 });
+  const day = refused!.body.limit === "day";
+  expect(refused!.body).toMatchObject(
+    day ? { status: "rate_limited", limit: "day", max: 100 } : { status: "rate_limited", limit: "minute", max: 10 },
+  );
   expect(Number(refused!.retryAfter)).toBeGreaterThan(0);
-  expect(Number(refused!.retryAfter)).toBeLessThanOrEqual(60);
+  expect(Number(refused!.retryAfter)).toBeLessThanOrEqual(day ? 86_400 : 60);
 
   // What the reader sees: why, when, and that they can still save it.
   await page.goto(`/read/${PASSAGE.chapter}`);
   await select(page, PASSAGE.chapter, PASSAGE.selection);
   await page.getByRole("button", { name: "AI explain", exact: true }).click();
   const card = page.locator('section[aria-labelledby="explain-heading"]');
-  await expect(card.getByText("That's 10 explanations in a minute.")).toBeVisible();
-  await expect(card.getByText("Try again in a minute.", { exact: false })).toBeVisible();
+  if (day) {
+    await expect(card.getByText("That's today's 100 explanations.")).toBeVisible();
+    await expect(card.getByText(/^More from /)).toBeVisible();
+  } else {
+    await expect(card.getByText("That's 10 explanations in a minute.")).toBeVisible();
+    await expect(card.getByText("Try again in a minute.", { exact: false })).toBeVisible();
+  }
   await expect(card.getByRole("link", { name: "+ Add it with my note" })).toBeVisible();
 });
 
