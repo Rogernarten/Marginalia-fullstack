@@ -244,6 +244,10 @@ export function Reader({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {!touring && <p className="font-sans text-sm text-muted">Select any words to explain them.</p>}
             <AddWordButton chapter={chapter} />
+            {/* On a phone there's no margin, so typing a lookup starts here (CSS, so it doesn't flash on a laptop). */}
+            <Button variant="quiet" className="-ml-2 lg:hidden" onClick={(e) => openLookup({ text: "", paragraph: null }, e.currentTarget)}>
+              Wiki lookup
+            </Button>
           </div>
         </div>
         {resumeAt != null && (
