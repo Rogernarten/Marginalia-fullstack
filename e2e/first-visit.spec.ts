@@ -2,7 +2,7 @@ import { clerk } from "@clerk/testing/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { select } from "./select";
 
-// A first visit (Project v2, after the TA's feedback): a short landing page with one way in,
+// A first visit (Project v2, after the TA's feedback): a short landing page, the shelf,
 // then a three-step tour in Chapter 1's margin that moves on as the reader does each thing.
 // The tour lives in localStorage, and each test starts with a fresh browser.
 
@@ -15,12 +15,14 @@ const tourStep = (page: Page, n: number) => margin(page).getByText(`Tour · step
 
 test("signed out: the landing page, then the tour, step by step, until it's skipped", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Read Pride and Prejudice with a guide in the margin." }),
-  ).toBeVisible();
-  // One way in (and a quiet link for other texts), and none of the chapter yet.
-  await expect(page.getByRole("main").getByRole("link")).toHaveCount(2);
-  await expect(page.getByRole("main").getByRole("link", { name: "Paste a text of your own" })).toHaveAttribute("href", "/paste");
+  await expect(page.getByRole("heading", { level: 1, name: "Read hard books with a guide in the margin." })).toBeVisible();
+  // The shelf: Pride and Prejudice with one way in, the Hegel sample, and adding a book. None
+  // of the chapter yet.
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 3, name: "Pride and Prejudice" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Read the sample" })).toHaveAttribute("href", "/books/hegel");
+  await expect(main.getByRole("link", { name: "Add a book" })).toHaveAttribute("href", "/books/new");
+  await expect(main.getByRole("link")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "Chapter 1" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Start Chapter 1" }).click();

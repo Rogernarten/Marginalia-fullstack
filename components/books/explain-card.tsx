@@ -8,7 +8,6 @@ import { cx, FOCUS } from "@/components/ui/cx";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Explanation, Passage } from "@/lib/explain/core";
 import { headline } from "@/lib/explain/shared";
-import type { Pasted } from "@/lib/pasted";
 
 // The server allows the model 20 seconds, plus a Wikipedia lookup or two.
 const TIMEOUT_MS = 30_000;
@@ -19,22 +18,21 @@ type Result =
   | { status: "invalid" }
   | { status: "unavailable" }
   | { status: "signed_out" }
+  | { status: "not_found" }
   | { status: "rate_limited"; limit: "minute" | "day"; max: number; until: number };
 
 /**
- * AI explain for a pasted text: like the book's card (components/reader/explain-card.tsx),
- * but it sends the text up to the reader's paragraph to /api/explain-text, and there's no
- * notebook to save to.
+ * AI explain for a book on the shelf: like Pride and Prejudice's card
+ * (components/reader/explain-card.tsx), but it asks /api/explain-text, which reads the book
+ * itself, and there's no notebook to save to.
  */
-export function TextExplainCard({
-  pasted,
-  paragraphs,
+export function BookExplainCard({
+  bookId,
   start,
   headingRef,
   onClose,
 }: {
-  pasted: Pasted;
-  paragraphs: string[];
+  bookId: string;
   start: { text: string; paragraph: number | null };
   headingRef: React.Ref<HTMLHeadingElement>;
   onClose: () => void;
@@ -55,18 +53,13 @@ export function TextExplainCard({
       const res = await fetch("/api/explain-text", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // Never anything after the reader's paragraph.
-        body: JSON.stringify({
-          title: pasted.title,
-          author: pasted.author,
-          paragraphs: paragraphs.slice(0, start.paragraph + 1),
-          paragraph: start.paragraph,
-          selection: start.text,
-        }),
+        // Only which book and where: the server reads the book, up to this paragraph.
+        body: JSON.stringify({ book: bookId, paragraph: start.paragraph, selection: start.text }),
         signal: controller.signal,
       });
       if (res.status === 401) next = { status: "signed_out" };
       else if (res.status === 400) next = { status: "invalid" };
+      else if (res.status === 404) next = { status: "not_found" };
       else if (res.status === 429) next = limited(await res.json());
       else if (res.ok) next = await res.json();
       else next = { status: "unavailable" };
@@ -90,8 +83,8 @@ export function TextExplainCard({
 
   const signedOut = !isSignedIn || (result !== "loading" && result.status === "signed_out");
   const shownText = result !== "loading" && result.status === "explained" ? result.passage.selection : start.text;
-  // Back to /paste after signing in: the text is still in this browser; select again.
-  const back = encodeURIComponent("/paste");
+  // Back to this book after signing in; select again.
+  const back = encodeURIComponent(`/books/${bookId}`);
 
   return (
     <section aria-labelledby="explain-heading" className="font-sans">
@@ -121,7 +114,7 @@ export function TextExplainCard({
         <div className="mt-3">
           <p className="font-serif text-lg leading-relaxed">Create a free account to have it explained.</p>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-            It takes a minute. Your text stays in this browser: come back and select the sentence again.
+            It takes a minute, and you&apos;ll come back to this book. Then select the sentence again.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <LinkButton href={`/sign-up?redirect_url=${back}`}>Create an account</LinkButton>
@@ -152,7 +145,7 @@ function Answer({ result, text, onRetry }: { result: Result | "loading"; text: s
       <div>
         <p className="sr-only">Explaining “{headline(text)}”…</p>
         <Skeleton lines={3} />
-        <p className="mt-3 text-sm text-muted">Reading the text up to here. This takes a few seconds.</p>
+        <p className="mt-3 text-sm text-muted">Reading the book up to here. This takes a few seconds.</p>
       </div>
     );
   }
@@ -173,6 +166,13 @@ function Answer({ result, text, onRetry }: { result: Result | "loading"; text: s
         <div className="rounded-md bg-paper px-4 py-3">
           <p className="font-serif text-lg leading-relaxed">We couldn&apos;t explain “{headline(text)}”.</p>
           <p className="mt-1.5 text-[0.9375rem] leading-relaxed">Try selecting fewer words, or a single sentence.</p>
+        </div>
+      );
+    case "not_found":
+      return (
+        <div className="rounded-md bg-paper px-4 py-3">
+          <p className="font-serif text-lg leading-relaxed">This book isn&apos;t on your shelf any more.</p>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed">It may have been removed on another device.</p>
         </div>
       );
     case "invalid":

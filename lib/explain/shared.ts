@@ -34,17 +34,18 @@ export function savedCount(phrases: string[]) {
   return `${part(words, "word")} and ${part(lines, "line")}`;
 }
 
-/* ---------- A pasted text (/paste) ---------- */
+/* ---------- The shelf: books readers add (/books) ---------- */
 
-/** The most a reader can paste: about ten pages. Only the reader's paragraph and the two before
- * it go into the prompt; the rest is there for search_book_so_far. */
-export const PASTE_MAX = 30_000;
-export const PASTE_TITLE_MAX = 120;
-export const PASTE_AUTHOR_MAX = 80;
+/** The longest book a reader can add: about 250,000 words. books.body allows the same. */
+export const BOOK_MAX = 1_500_000;
+export const BOOK_TITLE_MAX = 120;
+export const BOOK_AUTHOR_MAX = 80;
 /** Longer paragraphs are split at sentence ends, so the prompt never has to cut one short. */
 export const PARAGRAPH_MAX = 2_000;
+/** A book is read a part at a time: about ten pages each. */
+export const PART_CHARS = 25_000;
 
-/** Pasted text as paragraphs: split at blank lines, spaces tidied, long ones split at sentences. */
+/** A book's text as paragraphs: split at blank lines, spaces tidied, long ones split at sentences. */
 export function toParagraphs(text: string): string[] {
   return text
     .replace(/\r\n?/g, "\n")
@@ -68,6 +69,20 @@ function splitLong(paragraph: string): string[] {
   }
   if (rest) parts.push(rest);
   return parts;
+}
+
+/** Where each part of a book starts: [0, 41, 87, …], about PART_CHARS each, at paragraph ends. */
+export function partStarts(paragraphs: string[]): number[] {
+  const starts = [0];
+  let size = 0;
+  paragraphs.forEach((p, i) => {
+    if (size > 0 && size + p.length > PART_CHARS) {
+      starts.push(i);
+      size = 0;
+    }
+    size += p.length;
+  });
+  return starts;
 }
 
 /** A title or author as it goes into the prompt: one line, no quotes to break out of. */

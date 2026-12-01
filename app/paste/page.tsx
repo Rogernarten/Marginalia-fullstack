@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
-import { PastePage } from "@/components/paste/paste-page";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Read any text" };
-
+// /paste was v2's first version of this: pasting one text, kept in the browser. It's now part
+// of the shelf.
 export default function Paste() {
-  return <PastePage />;
+  redirect("/books/new");
 }

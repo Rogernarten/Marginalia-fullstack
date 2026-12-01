@@ -2,12 +2,14 @@ import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { createClient } from "@supabase/supabase-js";
 import { cacheLife } from "next/cache";
 import { chapterFile, isChapter } from "@/lib/chapters";
 import { findPhrase } from "@/lib/text";
 import { lookUp, toTitle } from "@/lib/wikipedia";
 import { explain, type Explanation, type Passage, type TextMeta } from "./core";
-import { cleanLabel, PARAGRAPH_MAX, PASTE_AUTHOR_MAX, PASTE_MAX, PASTE_TITLE_MAX, SELECTION_MAX } from "./shared";
+import { HEGEL } from "@/lib/samples/hegel";
+import { BOOK_AUTHOR_MAX, BOOK_TITLE_MAX, cleanLabel, SELECTION_MAX, toParagraphs } from "./shared";
 
 // The app's side of lib/explain/core.ts: checks what the browser sent against the book, and
 // caches each explanation for every reader, so the same selection in the same paragraph
@@ -56,33 +58,64 @@ export async function explainPassage(passage: Passage): Promise<ExplainResult> {
   }
 }
 
-/** A selection in a text the reader pasted (/paste): the text up to their paragraph, never after. */
+/** A selection in a book on the shelf: the book up to the reader's paragraph, never after. */
 export type TextPassage = { text: TextMeta; paragraphs: string[]; passage: Passage };
 
+/** The built-in books readers didn't add themselves, by id. Pride and Prejudice has its own route. */
+const SAMPLES: Record<string, { title: string; author: string; text: string }> = { hegel: HEGEL };
+const BOOK_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /**
- * What the browser sent for a pasted text, or null if it doesn't hold together: a title and an
- * author, at most PASTE_MAX characters in paragraphs of at most PARAGRAPH_MAX, and a selection
- * found in the paragraph it says. Anything after that paragraph is dropped here.
+ * What the browser sent ({ book, paragraph, selection }), checked against the book itself: a
+ * sample, or a book on this reader's shelf, read with their own token, so row-level security
+ * decides whose books they can ask about. "invalid": not a book id, or the selection isn't in
+ * that paragraph. "not_found": no such book on their shelf. Everything after the reader's
+ * paragraph is dropped here.
  */
-export async function toTextPassage(input: unknown): Promise<TextPassage | null> {
-  const { title, author, paragraphs, paragraph, selection } = (input ?? {}) as Record<string, unknown>;
-  if (typeof title !== "string" || typeof author !== "string") return null;
-  const text = { title: cleanLabel(title, PASTE_TITLE_MAX), author: cleanLabel(author, PASTE_AUTHOR_MAX) };
-  if (!text.title || !text.author) return null;
-  if (!Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every((p) => typeof p === "string")) return null;
-  if (paragraphs.some((p) => p.length > PARAGRAPH_MAX)) return null;
-  if (paragraphs.reduce((n, p) => n + p.length, 0) > PASTE_MAX) return null;
-  if (typeof paragraph !== "number" || !Number.isInteger(paragraph) || paragraph < 0 || paragraph >= paragraphs.length) return null;
-  if (typeof selection !== "string") return null;
+export async function toBookPassage(
+  input: unknown,
+  token: string,
+): Promise<TextPassage | "invalid" | "not_found" | "unavailable"> {
+  const { book, paragraph, selection } = (input ?? {}) as Record<string, unknown>;
+  if (typeof book !== "string" || !(book in SAMPLES || BOOK_ID.test(book))) return "invalid";
+  if (typeof paragraph !== "number" || !Number.isInteger(paragraph) || paragraph < 0) return "invalid";
+  if (typeof selection !== "string") return "invalid";
   const wanted = selection.replace(/\s+/g, " ").trim();
-  if (!wanted || wanted.length > SELECTION_MAX) return null;
-  const upTo = (paragraphs as string[]).slice(0, paragraph + 1);
-  const found = findPhrase([upTo[paragraph]], wanted);
-  if (!found) return null;
-  return { text, paragraphs: upTo, passage: { chapter: 1, paragraph, selection: found.match, sentence: found.sentence } };
+  if (!wanted || wanted.length > SELECTION_MAX) return "invalid";
+
+  const found = book in SAMPLES ? SAMPLES[book] : await readBook(book, token);
+  if (found === "unavailable" || found === null) return found ?? "not_found";
+  const paragraphs = toParagraphs(found.text);
+  if (paragraph >= paragraphs.length) return "invalid";
+  const match = findPhrase([paragraphs[paragraph]], wanted);
+  if (!match) return "invalid";
+  return {
+    text: { title: cleanLabel(found.title, BOOK_TITLE_MAX), author: cleanLabel(found.author, BOOK_AUTHOR_MAX) },
+    paragraphs: paragraphs.slice(0, paragraph + 1),
+    passage: { chapter: 1, paragraph, selection: match.match, sentence: match.sentence },
+  };
 }
 
-/** Not cached: the text is the reader's own, and kept only in their browser. */
+/** A book on the reader's shelf, with their token: null if they have no such book. */
+async function readBook(id: string, token: string) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return "unavailable" as const;
+  const db = createClient(url, key, { accessToken: async () => token });
+  const { data, error } = await db
+    .from("books")
+    .select("title, author, body")
+    .eq("id", id)
+    .abortSignal(AbortSignal.timeout(5_000))
+    .maybeSingle();
+  if (error) {
+    console.warn(`[explain_text] couldn't read the book: ${error.message}`);
+    return "unavailable" as const;
+  }
+  return data ? { title: data.title as string, author: data.author as string, text: data.body as string } : null;
+}
+
+/** Not cached: a reader's book is theirs alone. (The Hegel sample is ten pages; it isn't either.) */
 export async function explainText({ text, paragraphs, passage }: TextPassage): Promise<ExplainResult> {
   try {
     const result = await explain(passage, { client, model: EXPLAIN_MODEL, chapter: async () => paragraphs, wikipedia, text });
