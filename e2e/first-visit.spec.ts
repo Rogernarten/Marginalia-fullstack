@@ -18,8 +18,9 @@ test("signed out: the landing page, then the tour, step by step, until it's skip
   await expect(
     page.getByRole("heading", { level: 1, name: "Read Pride and Prejudice with a guide in the margin." }),
   ).toBeVisible();
-  // One way in, and none of the chapter yet.
-  await expect(page.getByRole("main").getByRole("link")).toHaveCount(1);
+  // One way in (and a quiet link for other texts), and none of the chapter yet.
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(2);
+  await expect(page.getByRole("main").getByRole("link", { name: "Paste a text of your own" })).toHaveAttribute("href", "/paste");
   await expect(page.getByRole("heading", { name: "Chapter 1" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Start Chapter 1" }).click();

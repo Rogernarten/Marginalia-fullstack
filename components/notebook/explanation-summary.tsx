@@ -11,7 +11,14 @@ import { positionHref } from "@/lib/storage";
  * it glossed), then the background, then what it was based on and that a model wrote it. Used
  * in the margin, on a saved word and in the notebook.
  */
-export function ExplanationSummary({ explanation }: { explanation: Explanation }) {
+export function ExplanationSummary({
+  explanation,
+  inText = false,
+}: {
+  explanation: Explanation;
+  /** A pasted text (/paste): "book" sources are its own paragraphs, on the same page. */
+  inText?: boolean;
+}) {
   const sources = explanation.sources.filter(shown);
   const terms = (Array.isArray(explanation.terms) ? explanation.terms : []).filter(isTerm);
   return (
@@ -35,7 +42,7 @@ export function ExplanationSummary({ explanation }: { explanation: Explanation }
         {sources.map((s, i) => (
           <Fragment key={i}>
             {i > 0 && (i === sources.length - 1 ? " and " : ", ")}
-            <SourceLink source={s} />
+            <SourceLink source={s} inText={inText} />
           </Fragment>
         ))}
         .
@@ -44,13 +51,14 @@ export function ExplanationSummary({ explanation }: { explanation: Explanation }
   );
 }
 
-function SourceLink({ source }: { source: Source }) {
+function SourceLink({ source, inText }: { source: Source; inText: boolean }) {
   switch (source.kind) {
     case "sentence":
       return <>the sentence itself</>;
     case "wikipedia":
       return <ExternalLink href={source.url}>Wikipedia: {source.title}</ExternalLink>;
     case "book": {
+      if (inText) return <TextLink href={`#p-${source.paragraph}`}>paragraph {source.paragraph + 1} of the text</TextLink>;
       const position = { chapter: source.chapter, paragraph: source.paragraph };
       return (
         <TextLink href={positionHref(position)} onClick={() => arriveAt(position)}>
