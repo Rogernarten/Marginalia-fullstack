@@ -13,7 +13,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 A reading companion for Pride and Prejudice (Design, Build, Ship · Assignment 4: Full Stack App,
 built on Assignment 3). Readers tap underlined words and period details to see layered hints,
 look up anything else on Wikipedia, save words to a notebook, and come back on any device to
-pick up where they stopped and keep a weekly reading goal. Flows live in `flows.md`.
+pick up where they stopped and keep a weekly reading goal. Since Project v2 the home page is a
+shelf: next to Austen, a Hegel sample and any book a reader adds (an upload or a paste), read
+with AI explain. Flows live in `flows.md`.
 
 ## Stack
 
@@ -39,7 +41,7 @@ pick up where they stopped and keep a weekly reading goal. Flows live in `flows.
 
 ## Data model
 
-Three reader tables, all in Supabase, and `explain_usage` (below). Each row belongs to one person: `user_id` is the Clerk user id
+Three reader tables, all in Supabase, plus `books` and `explain_usage` (below). Each row belongs to one person: `user_id` is the Clerk user id
 (text like `user_2x…`, not a uuid), filled in by the database from the signed-in session with
 `default (auth.jwt() ->> 'sub')`. The app never sends `user_id` itself.
 
@@ -98,10 +100,20 @@ own row. The server calls it with the reader's Clerk token before each explanati
 ([migration](supabase/migrations/20261129025424_create_explain_usage.sql)). The limits are in
 that function; changing one is a new migration.
 
+**`books`**: the shelf, one row per book a reader added: `id` (uuid), `user_id`, `title`
+(1–120), `author` (1–80), `format` (txt, md, html, epub, paste), `body` (the whole text,
+paragraphs separated by blank lines, at most 1,500,000 characters), `part` (where the reader
+is: `partStarts` in `lib/explain/shared.ts` splits a book into parts of about 25,000
+characters), `read_at`, `added_at`. Four own-rows policies like the reader tables; readers may
+select, insert and delete, and update only `part` and `read_at`: a book's text never changes
+once added. At most 20 a reader (a trigger). `lib/books.ts` is the only code that reads or
+writes it, from the browser with the Clerk token; `/api/explain-text` reads one book with the
+reader's token ([migration](supabase/migrations/20261201080000_create_books.sql)).
+
 Stays out of Supabase: the half-typed add-word form (`draft`, localStorage, cleared on sign-out),
 the first-visit tour's progress (`marginalia:tour`, localStorage, `lib/tour.ts`),
-a pasted text (`marginalia:pasted`, localStorage, `lib/pasted.ts`),
-the book and the hints (static files), and Wikipedia results that weren't saved.
+Pride and Prejudice, the Hegel sample and the hints (static files), and Wikipedia results that
+weren't saved.
 
 Code: `supabase/migrations/20261027185911_create_marginalia_tables.sql` creates all of this;
 `lib/storage.ts` is the only code that reads or writes it, straight from the browser with the
@@ -113,7 +125,7 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 
 ## Row-level security
 
-- RLS is on for every table. Each reader table has four policies (select, insert, update,
+- RLS is on for every table. Each reader table, and `books`, has four policies (select, insert, update,
   delete) for the `authenticated` role, all `(select auth.jwt() ->> 'sub') = user_id`.
   Signed-out (`anon`) requests match no policy and see nothing. `explain_usage` has no policies
   and no grants on purpose: a reader who could write it could reset their own limit.
@@ -145,9 +157,13 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
   `VERSION` in `server.ts` so cached explanations aren't served from the old prompt. One run
   moves by about ±5 of the 64 word cases with nothing changed, so a smaller difference needs
   more than one run.
-- A pasted text (`/paste` → `POST /api/explain-text` → `explainText` in `server.ts`) uses the
-  same `core.ts` with `deps.text` set: its own two prompts and tool descriptions, the text as
-  chapter 1, and `offLimitsForText` for Wikipedia. The book's prompts stay as they are; a change
+- A book on the shelf (`/books/[id]` → `POST /api/explain-text { book, paragraph, selection }`
+  → `toBookPassage` and `explainText` in `server.ts`) uses the same `core.ts` with `deps.text`
+  set: its own two prompts and tool descriptions, the book up to the reader's paragraph as
+  chapter 1, and `offLimitsForText` for Wikipedia. The browser sends only the book's id; the
+  server reads the book (the sample from `lib/samples/`, a reader's from `books` with their
+  token). Files are turned into text in the browser (`lib/book-import.ts`, `lib/zip.ts` for
+  EPUB): no new package. The book's prompts stay as they are; a change
   to either set runs its own evals (`npm run eval` for the book, `npm run eval -- --texts` for
   `evals/text-cases.json`).
 - `ANTHROPIC_API_KEY` is server-only. `DEEPSEEK_API_KEY` is the eval judge's, local only.
@@ -161,11 +177,10 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - **Anything prepared ahead** (summaries, indexes, context) uses only text before the reader's place.
 - **A change to the AI** (prompt, tools, model, routing) runs the evals before and after on the
   same cases, and reports what changed case by case, with cost and latency, not just the totals.
-- **Pasted text belongs to the person who pasted it.** `/paste` keeps it in their browser only
-  (`lib/pasted.ts`), never in Supabase. `/api/explain-text` gets it only up to the reader's
-  paragraph and never caches or logs it. The model's output is shown as plain text: no images,
-  no links but Wikipedia's. Moving it into Supabase would mean a table with RLS like the others,
-  and a cache keyed by its id.
+- **A reader's books belong to them.** The `books` table has RLS like the others, and its text
+  can't be changed once added. `/api/explain-text` reads a book only with the reader's own token,
+  never caches an explanation of it, and never logs its text. The model's output is shown as
+  plain text: no images, no links but Wikipedia's.
 - **No copyrighted text in the repo** (Marcuse is; Austen and Baillie's 1910 Hegel aren't). Eval
   cases that quote it live in `evals/local/`, which git ignores.
 - Explanations are rate limited per reader; a new route that calls the model uses the same limit.
@@ -204,7 +219,7 @@ hidden. Reading position is sent at most every 10 seconds and when the tab is hi
 - Everything works with a keyboard, with the shared `focus-visible` ring. Check new colors with
   `lib/contrast.ts` (4.5:1 for text, 3:1 for UI boundaries).
 - Never interrupt reading with pop-ups. Streaks and goals stay on the home page.
-- A first visit gets the landing page (`components/home/landing.tsx`: one heading, one button),
-  then the tour in Chapter 1's margin (`components/reader/tour.tsx`). Each step moves on when the
+- A first visit gets the landing page (`components/home/landing.tsx`: one heading, one line, the
+  shelf, with Pride and Prejudice's one button first), then the tour in Chapter 1's margin (`components/reader/tour.tsx`). Each step moves on when the
   reader does it in the text, never with a Next button or an overlay; teach there, not on the
   landing page.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { showInNotebook } from "@/components/notebook/arrival";
 import { arriveAt } from "@/components/reader/reading-position";
+import { Shelf } from "./shelf";
 import { LinkButton, TextLink } from "@/components/ui/button";
 import { cx, FOCUS } from "@/components/ui/cx";
 import { SelectField } from "@/components/ui/field";
@@ -13,7 +14,7 @@ import { positionHref, setWeeklyGoal, type Saved } from "@/lib/storage";
 import { plain } from "@/lib/text";
 import { DAY_SECONDS, summarizeWeek, type Week } from "@/lib/week";
 
-/** Home for someone who has been here before: pick up the book, see the week, see your words. */
+/** Home for someone who has been here before: pick up the book, see the week, see your words, and the rest of the shelf. */
 export function WelcomeBack({ saved }: { saved: Saved }) {
   const week = summarizeWeek(saved);
   return (
@@ -30,6 +31,10 @@ export function WelcomeBack({ saved }: { saved: Saved }) {
           <WeekCard week={week} />
         </div>
         <RecentWords words={saved.words} />
+      </div>
+
+      <div className="mt-12">
+        <Shelf withAusten={false} />
       </div>
     </>
   );

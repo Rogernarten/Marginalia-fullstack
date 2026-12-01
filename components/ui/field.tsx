@@ -127,3 +127,34 @@ export function SelectField({
     </FieldShell>
   );
 }
+
+/** A file picker, with the browser's own button styled like the others (file: variant). */
+export function FileField({
+  id,
+  label,
+  hint,
+  error,
+  optional,
+  aside,
+  className,
+  ...input
+}: Shell & Omit<React.ComponentProps<"input">, "id" | "type">) {
+  return (
+    <FieldShell {...{ id, label, hint, error, optional, aside }}>
+      <input
+        id={id}
+        type="file"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, hint, error)}
+        className={cx(
+          "block w-full cursor-pointer rounded-md font-sans text-[0.9375rem] text-ink",
+          "file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-md file:border file:border-edge file:bg-surface file:px-4 file:font-medium file:text-ink hover:file:bg-paper",
+          "aria-invalid:rounded-md aria-invalid:outline-2 aria-invalid:outline-danger",
+          FOCUS,
+          className,
+        )}
+        {...input}
+      />
+    </FieldShell>
+  );
+}

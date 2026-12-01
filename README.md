@@ -125,36 +125,48 @@ a model call to every explanation, and with 2–3 spoiler flags a run, in differ
 time, telling its effect from noise would take several runs there wasn't time for. Moved to
 #9 with the speaker slips.
 
-### Any text ([#7](https://github.com/Rogernarten/Marginalia-fullstack/issues/7))
+### A shelf: any book ([#7](https://github.com/Rogernarten/Marginalia-fullstack/issues/7))
 
 After v1, Kim, Tom and Mike's one shared request was to try it on a harder book: Marcuse's
-*One-Dimensional Man*, where the long, winding sentences lose you. [/paste](https://marginalia-fullstack-eight.vercel.app/paste)
-takes any text, up to 30,000 characters (about ten pages), with its title and author. Select a
-word or a whole sentence and AI explain works as it does in the book: a gloss for a word, the
-gist and a few terms for a line.
+*One-Dimensional Man*, where the long, winding sentences lose you. Now the home page is a shelf:
+*Pride and Prejudice* (with its hand-written notes and the tour), a sample (the opening of
+Hegel's *The Philosophy of History*), the reader's own books, and **Add a book**. A book can be
+uploaded as a .txt, .md, .html or .epub file, or pasted, up to 1,500,000 characters (about
+250,000 words). It's read a part (about ten pages) at a time, and the shelf remembers which part
+on any device. Select a word or a whole sentence and AI explain works as it does in Austen: a
+gloss for a word, the gist and a few terms for a line.
 
-- **Nothing pasted is kept on the server.** The text stays in the reader's browser
-  ([lib/pasted.ts](lib/pasted.ts)). [/api/explain-text](app/api/explain-text/route.ts) gets it
-  only up to the reader's paragraph, checks sign-in, the same per-reader limit and the sizes,
-  and neither caches nor logs it (only cost and timing). No new table, no migration.
+- **Files are read in the browser** ([lib/book-import.ts](lib/book-import.ts)). EPUB is a zip of
+  XHTML pages; [lib/zip.ts](lib/zip.ts) reads it with the browser's own `DecompressionStream`,
+  so there's no new package. Title and author come from the EPUB, the HTML or a Project
+  Gutenberg header, for the reader to check. PDF and Word aren't read (they'd need a package,
+  and their text comes out broken); the form says to paste instead. Tried on two real EPUBs of
+  Marcus Aurelius (Standard Ebooks, Project Gutenberg) and Gutenberg's text of Hume's *Enquiry*:
+  275,000 to 430,000 characters, 12 to 18 parts, title and author right each time.
+- **A reader's books are theirs alone**, often under copyright. They're in a `books` table with
+  row-level security like the notebook's
+  ([migration](supabase/migrations/20261201080000_create_books.sql)): four own-rows policies,
+  no access for signed-out requests, at most 20 books a reader, and once a book is added only
+  its part can change, never its text. Tested on a throwaway Postgres (18 checks) and in
+  [e2e](e2e/books.spec.ts): reader B can't read, explain, move or remove reader A's book.
+- **The browser sends only the book's id.** [/api/explain-text](app/api/explain-text/route.ts)
+  reads the book with the reader's own token, so row-level security decides what they can ask
+  about, then the same doors as `/api/explain`: sign-in, the same per-reader limit, the
+  selection must be in its paragraph. Not cached, and the text is never logged (only cost and
+  timing).
 - **No jumping ahead, the same three ways.** The model sees the reader's paragraph and the two
-  before it; `search_book_so_far` searches the pasted text only up to there; and Wikipedia
-  articles about the author's works, this one included ("Lectures on the Philosophy of World
-  History", "1964 book by Herbert Marcuse"), are refused, while articles that merely mention the
-  author (Dialectic) are fine.
+  before; `search_book_so_far` searches the whole book, but only up to there (that's the
+  retrieval: a keyword search over the book so far, as for Austen); and Wikipedia articles
+  about the author's works, this one included ("Lectures on the Philosophy of World History",
+  "1964 book by Herbert Marcuse"), are refused, while articles that merely mention the author
+  (Dialectic) are fine.
 - **Its own two prompts** in [core.ts](lib/explain/core.ts): "where the argument goes" in place
   of "what happens next", people and schools of thought in place of customs. The book's prompts
   didn't change by a character, and a run of the book's evals after this passes 72 of the 85
   cases (70–74 in the four runs before it), with one spoiler flag.
-- **A sample to try:** the opening of Hegel's *The Philosophy of History* (tr. Sibree, 1857,
-  public domain), cleaned by hand from the Internet Archive's OCR
-  ([lib/samples/hegel.ts](lib/samples/hegel.ts)). Marcuse is under copyright, so it's never in
-  the repo: readers paste their own.
-- **Tested** in [e2e/paste.spec.ts](e2e/paste.spec.ts): the sample, a whole sentence explained,
-  only the text up to that paragraph sent, and what the route turns away.
-
-Ten pages don't need more retrieval than that: the keyword search over the text so far is the
-same tool the book uses. A whole book would (#9).
+- **The sample** is Sibree's 1857 translation (public domain), cleaned by hand from the Internet
+  Archive's OCR ([lib/samples/hegel.ts](lib/samples/hegel.ts)). Marcuse is under copyright, so
+  it's never in the repo: readers add their own.
 
 **Evals:** 10 cases on the Hegel sample ([evals/text-cases.json](evals/text-cases.json),
 `npm run eval -- --texts`): 6 words and phrases, 4 whole lines, two of them checking that the
@@ -165,20 +177,21 @@ First run: **8/10**, $0.00048 per explanation, median 2.6 s. The misses: *re-pre
 intellect* narrowed to recalling absent things, and the gist of the "boldness" line ran to 50
 words. The answers were drafted by the coding agent; I'm checking them.
 
-Not in this version: saving to the notebook, more than one text, a whole book.
+Not in this version: saving words from a shelf book to the notebook, PDF and Word files, and
+search by meaning rather than keywords (#9).
 
 ### Security Pass
 
 | Check | Status | How it was checked |
 |---|---|---|
 | Every API route checks sign-in | ✅ `/api/explain`, `/api/explain-text`, `/api/lookup` | All three return 401 before any work when signed out; e2e tests for both explain routes |
-| Every table has row-level security and only the grants it needs | ✅ `saved_words`, `reader_state`, `reading_days` | Four own-rows policies each; `authenticated` has select, insert, update, delete only ([migration](supabase/migrations/20261027193545_limit_reader_table_privileges.sql)); privacy e2e test |
+| Every table has row-level security and only the grants it needs | ✅ `saved_words`, `reader_state`, `reading_days`, `books` | Four own-rows policies each; `authenticated` has select, insert, update, delete only ([migration](supabase/migrations/20261027193545_limit_reader_table_privileges.sql)), and on `books` update of `part` alone; privacy e2e tests for the notebook and the shelf |
 | Keys out of the repo | ✅ | No `.env` file tracked; no key-shaped string in the git history (searched for Anthropic, Supabase secret, Clerk secret and JWT prefixes) |
 | Agents can't read `.env` | ✅ | Deny rules in [`.claude/settings.json`](.claude/settings.json) |
 | Only the Supabase publishable key reaches the browser | ✅ | The code reads only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; no service role key anywhere |
 | Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation; selection ≤ 600 characters (a whole sentence), two paragraphs of context |
 | Rate limit on model calls | ✅ 10 a minute, 100 a day per reader, both explain routes together | Counted in Supabase by a `security definer` function called with the reader's own token ([migration](supabase/migrations/20261129025424_create_explain_usage.sql)); readers can't read or reset the count. 429 with `Retry-After`, and the card says when it's back. If the count can't be checked, no model call. Tested on a throwaway Postgres (18 checks) and in [e2e](e2e/rate-limit.spec.ts) |
-| Pasted text (`/paste`) | ✅ never stored on the server | Kept in the reader's browser only. `/api/explain-text` takes at most 30,000 characters in paragraphs of at most 2,000, only up to the reader's paragraph; the title and author go into the prompt one line long, without quotes; the answer is shown as plain text. Not cached, not logged ([e2e](e2e/paste.spec.ts)) |
+| Readers' own books (`/books`) | ✅ theirs alone | `books` table: RLS with four own-rows policies, no grants for anon, select/insert/delete and update of `part` only for readers, at most 20 a reader ([migration](supabase/migrations/20261201080000_create_books.sql), 18 checks on a throwaway Postgres). `/api/explain-text` gets only an id and reads the book with the reader's token; reader B gets 404 for reader A's book ([e2e](e2e/books.spec.ts)). Title and author go into the prompt one line long, without quotes; answers are plain text; nothing is cached or logged |
 | Spending limits | ✅ Anthropic monthly limit; DeepSeek prepaid | To check again before the fair |
 | Anthropic key replaced | ⏳ | It was pasted in a chat with the agent; replacing it in Vercel and `.env.local` |
 | Security review of the whole project, fresh session | ⏳ | Last step before the fair |
