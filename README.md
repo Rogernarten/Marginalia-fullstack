@@ -53,7 +53,8 @@ What's different from the [plan](#plan-for-v2-1-december):
   29 times across six runs: mostly noise. What does repeat is who said what, which is
   [#9](https://github.com/Rogernarten/Marginalia-fullstack/issues/9).
 - **Not in v2:** saving words from a shelf book, PDF and Word files, and search by meaning. Also
-  Mike's daily goal and Kim's quiet mode, which the plan had already put off.
+  Mike's daily goal and Kim's quiet mode, which the plan had already put off. The shelf's next
+  version is in [Next](#next-a-real-shelf-v3).
 
 ### A first visit, again ([#14](https://github.com/Rogernarten/Marginalia-fullstack/issues/14))
 
@@ -248,9 +249,47 @@ Left as is: on a laptop, the Continue card is shorter than This week beside it.
 
 ### Testing with readers (v2)
 
-⏳ Kim, Tom and Mike are trying v2 on the live site this morning, with
-[six tasks](docs/v2-test-tasks.md). The last task is adding their own copy of Marcuse. Where
-each one got stuck, and what was fixed, goes here.
+Kim, Tom and Mike tried v2 on the live site on 1 December, with
+[six tasks](docs/v2-test-tasks.md). The last task was adding their own copy of Marcuse.
+
+| Reader | What they said | What it changes |
+|---|---|---|
+| Tom, Mike | It works well, but the home page isn't simple enough. It would be better as one bookshelf. | The v3 shelf, below |
+| Kim | On a philosophy text, some explanations don't go far enough. It may need better prompting. | The v3 explanations, below |
+
+Neither was fixed in v2. Both are bigger than a fix, and the features were frozen at noon. The
+place where a new reader really got stuck in v2 was found by walking the core task as a new
+person: on a phone, the sign-up form opened from the explain sheet couldn't be typed in. That was
+fixed in [#23](https://github.com/Rogernarten/Marginalia-fullstack/pull/23).
+
+### Next: a real shelf (v3)
+
+Tom and Mike's feedback, and mine: the home page isn't simple enough, the shelf is too bare,
+and it still puts *Pride and Prejudice* on top. A real shelf, like WeChat Read's, would be one where you open a book and find its contents
+and a search inside it. That came on the morning of the freeze, so it's the plan for v3, in
+[#9](https://github.com/Rogernarten/Marginalia-fullstack/issues/9):
+- **A shelf of covers, every book equal,** ordered by when it was last read. A first visit still
+  starts with Austen, because the tour is in her Chapter 1.
+- **Contents inside a book,** from the file's own headings: an EPUB's table of contents, and
+  Gutenberg's chapter lines. A book without headings lists its parts.
+- **Search inside a book.** Each result shows its context and jumps to its paragraph. Results
+  past the reader's place are marked as ahead.
+- **One reader for every book, *Pride and Prejudice* included,** so that words from any book can
+  be saved to the notebook.
+
+### Next: explanations that go far enough on philosophy (v3)
+
+Kim's point runs against what the evals reward. The gist of a line must be at most 45 words,
+and in the last two Hegel runs, 3 of the 4 failures were answers over that limit. So v3 starts
+with the evals, not the prompt:
+- **Cases for philosophy, written with Kim.** What a good explanation of a hard sentence has: the
+  argument it belongs to, the term of art and its special sense, and what the sentence answers.
+  A limit on length that fits those cases.
+- **Then a prompt for argument texts,** compared with today's on the same cases, as for every AI
+  change.
+- **Then search by meaning (RAG) in place of the keyword tool.** The passage where a term was
+  first explained rarely uses the reader's words. `search_book_so_far` only finds the same words.
+  The index, like the tool today, covers only the text before the reader's place.
 
 ### Security Pass
 
