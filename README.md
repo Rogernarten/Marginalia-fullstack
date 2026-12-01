@@ -144,7 +144,8 @@ gist and a few terms for a line.
   author (Dialectic) are fine.
 - **Its own two prompts** in [core.ts](lib/explain/core.ts): "where the argument goes" in place
   of "what happens next", people and schools of thought in place of customs. The book's prompts
-  didn't change by a character, so the book's eval results above still stand.
+  didn't change by a character, and a run of the book's evals after this passes 72 of the 85
+  cases (70–74 in the four runs before it), with one spoiler flag.
 - **A sample to try:** the opening of Hegel's *The Philosophy of History* (tr. Sibree, 1857,
   public domain), cleaned by hand from the Internet Archive's OCR
   ([lib/samples/hegel.ts](lib/samples/hegel.ts)). Marcuse is under copyright, so it's never in
