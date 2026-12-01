@@ -22,7 +22,9 @@ type Result =
   | { status: "not_explained" }
   | { status: "invalid" }
   | { status: "unavailable" }
-  | { status: "signed_out" };
+  | { status: "signed_out" }
+  /** Over the reader's limit (lib/explain/limit.ts) until `until`, a time in ms. */
+  | { status: "rate_limited"; limit: "minute" | "day"; max: number; until: number };
 
 /**
  * Explains what the reader selected, in the margin: what the words mean in this sentence, as
@@ -61,14 +63,11 @@ export function ExplainCard({
         body: JSON.stringify({ chapter, paragraph: start.paragraph, selection: start.text }),
         signal: controller.signal,
       });
-      next =
-        res.status === 401
-          ? { status: "signed_out" }
-          : res.status === 400
-            ? { status: "invalid" }
-            : res.ok
-              ? await res.json()
-              : { status: "unavailable" };
+      if (res.status === 401) next = { status: "signed_out" };
+      else if (res.status === 400) next = { status: "invalid" };
+      else if (res.status === 429) next = limited(await res.json());
+      else if (res.ok) next = await res.json();
+      else next = { status: "unavailable" };
     } catch {
       // Replaced by a newer request, or the card closed: nothing to show.
       if (request.current !== controller) return;
@@ -224,9 +223,46 @@ function Answer({
           </div>
         </div>
       );
+    case "rate_limited":
+      return (
+        <div className="rounded-md bg-paper px-4 py-3">
+          <p className="font-serif text-lg leading-relaxed">
+            {result.limit === "day"
+              ? `That's today's ${result.max} explanations.`
+              : `That's ${result.max} explanations in a minute.`}
+          </p>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed">
+            {result.limit === "day"
+              ? `More from ${new Date(result.until).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`
+              : "Try again in a minute."}{" "}
+            You can still save it with your own note.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {result.limit === "minute" && (
+              <Button variant="secondary" onClick={onRetry}>
+                Try again
+              </Button>
+            )}
+            <LinkButton variant={result.limit === "minute" ? "quiet" : "secondary"} href={ownNote}>
+              + Add it with my note
+            </LinkButton>
+          </div>
+        </div>
+      );
     case "signed_out":
       return null;
   }
+}
+
+/** The server's 429, with the wait turned into a time, so the card doesn't need a clock. */
+function limited(body: { limit?: unknown; max?: unknown; retryAfter?: unknown }): Result {
+  const wait = typeof body.retryAfter === "number" && body.retryAfter > 0 ? body.retryAfter : 60;
+  return {
+    status: "rate_limited",
+    limit: body.limit === "day" ? "day" : "minute",
+    max: typeof body.max === "number" ? body.max : 0,
+    until: Date.now() + wait * 1000,
+  };
 }
 
 function Explained({ passage, explanation, chapter }: { passage: Passage; explanation: Explanation; chapter: number }) {

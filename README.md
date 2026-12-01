@@ -30,7 +30,7 @@ What Changed since v1 goes here when v2 ships.
 | Agents can't read `.env` | ✅ | Deny rules in [`.claude/settings.json`](.claude/settings.json) |
 | Only the Supabase publishable key reaches the browser | ✅ | The code reads only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; no service role key anywhere |
 | Token cap on model calls | ✅ | At most 4 requests of 4000 output tokens per explanation; selection ≤ 200 characters, two paragraphs of context |
-| Rate limit on model calls | ❌ to do ([#4](https://github.com/Rogernarten/Marginalia-fullstack/issues/4)) | |
+| Rate limit on model calls | ✅ 10 a minute, 100 a day per reader | Counted in Supabase by a `security definer` function called with the reader's own token ([migration](supabase/migrations/20261129025424_create_explain_usage.sql)); readers can't read or reset the count. 429 with `Retry-After`, and the card says when it's back. If the count can't be checked, no model call. Tested on a throwaway Postgres (18 checks) and in [e2e](e2e/rate-limit.spec.ts) |
 | Spending limits | ✅ Anthropic monthly limit; DeepSeek prepaid | To check again before the fair |
 | Anthropic key replaced | ⏳ | It was pasted in a chat with the agent; replacing it in Vercel and `.env.local` |
 | Security review of the whole project, fresh session | ⏳ | Last step before the fair |
